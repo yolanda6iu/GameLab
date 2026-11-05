@@ -1,0 +1,4 @@
+Noto Serif SC
+https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..600&display=swap
+https://github.com/google/fonts/tree/main/ofl/notoserifsc
+Unmodified Google Fonts WOFF2 subsets; locally hosted for reliable loading.

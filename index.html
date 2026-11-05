@@ -3,31 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yolanda Liu · Technical Artist</title>
-<meta name="description" content="Technical Artist portfolio of Yolanda Liu: AI art pipeline tools, real-time rendering and shading in Unreal Engine 5, and gameplay systems.">
-<meta property="og:title" content="Yolanda Liu · Technical Artist">
-<meta property="og:description" content="Technical Artist portfolio of Yolanda Liu: AI art pipeline tools, real-time rendering and shading in Unreal Engine 5, and gameplay systems.">
+<title>Yolanda Liu · Technical Artist, AI Pipelines & Tools</title>
+<meta name="description" content="AI pipeline and tools technical art: DCC integration, model routing, ComfyUI, LoRA workflow research and artist tools developed at Tencent.">
+<meta property="og:title" content="Yolanda Liu · Technical Artist, AI Pipelines & Tools">
+<meta property="og:description" content="AI pipeline and tools technical art: DCC integration, model routing, ComfyUI, LoRA workflow research and artist tools developed at Tencent.">
 <meta name="theme-color" content="#F2EEE6">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23F2EEE6'/><text x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23A8412A'>YL</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/portfolio.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="assets/css/languages.css">
+<link rel="alternate" hreflang="en" href="index.html" data-language-alternate>
+<link rel="alternate" hreflang="zh-CN" href="zh/index.html" data-language-alternate>
 </head>
-<body>
+<body class="home-page">
 <nav class="nav">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <span class="brand-text">Yolanda Liu<small>TECHNICAL ARTIST &amp; PRODUCER</small></span>
+      <span class="brand-text">Yolanda Liu<small>TECHNICAL ARTIST</small></span>
     </a>
-    <button class="nav-toggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
-    <ul class="nav-links">
-      <li><a href="#professional">Professional Work</a></li>
-      <li class="has-menu"><a href="#work">Projects</a><div class="menu"><div class="grp"><small>Rendering & Shading</small><a href="projects/headspace.html">Headspace <em class="wip">Work in progress</em><span>UE 5.8 · Rendering & Destruction System</span></a><a href="projects/noWayOut.html">No Way Out<span>Unity URP · 3D art, lighting, VFX, UI</span></a><a href="projects/littleWorld.html">Little World <em class="wip">Work in progress</em><span>UE 5.8 · Maya modelling, rigging, animation</span></a><a href="projects/theFeeding.html">The Feeding<span>UE 5.6 · PCG, materials, lighting</span></a><a href="projects/rhythmEcho.html">Rhythm: Echo of the Disciple<span>Skies, lighting, rhythm engine</span></a><a href="projects/bubbleFactory.html">Bubble Factory<span>Shader Graph bubbles · URP materials</span></a></div><div class="grp"><small>Tools & AI Pipeline</small><a href="projects/sdMaterialTool.html">AI Tiling Material Generator<span>Substance 3D Designer plugin · PBR maps</span></a><a href="projects/psAiToolkit.html">AI Creative Toolkit<span>Photoshop UXP plugin · 11 features</span></a><a href="projects/travelTrove.html">TravelTrove<span>Stylized concept-art workflow</span></a></div><div class="grp"><small>Gameplay Systems</small><a href="projects/riverOfForgetting.html">River of Forgetting<span>Unity · brewing & endings</span></a><a href="projects/brokenStage.html">Broken Stage<span>Unity · puzzle systems</span></a><a href="projects/puppetMystery.html">Puppet Mystery<span>Unity · lead dev & producer</span></a></div><div class="grp"><small>Beyond the Engine</small><a href="projects/gravitas.html">Gravitas<span>Audio & narrative design</span></a><a href="projects/theVillage.html">The Village<span>Costume & makeup head · 33 characters</span></a><a href="projects/theInsanity.html">The Insanity<span>Costume design & production</span></a></div><div class="grp"><small>Shader studies</small><a href="shaders.html">Shader Lab<span>Live GLSL: fog, PBR, water, bubble, POM, dissolve</span></a></div></div></li>
+    <a class="language-switch" href="zh/index.html" hreflang="zh-CN" lang="zh-CN" aria-label="用中文阅读本页">中文</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="site-navigation">
+      <li class="has-menu"><a href="#work">Projects</a><div class="menu"><div class="grp"><small>Tools & Procedural Systems</small><a href="projects/sdMaterialTool.html">AI Tiling Material Generator<span>Designer plugin · PBR material workflow</span></a><a href="projects/psAiToolkit.html">AI Creative Toolkit<span>Photoshop tools · editable layer output</span></a><a href="projects/headspace.html">Headspace <em class="wip">Work in progress</em><span>Editor tools · materials · destruction</span></a><a href="projects/travelTrove.html">TravelTrove<span>AI art workflow · UX prototype</span></a></div><div class="grp"><small>Characters & Animation</small><a href="projects/littleWorld.html">Little World<span>Shared rigs · singing faces · VR</span></a><a href="projects/noWayOut.html">No Way Out<span>3D art · animation · engine integration</span></a></div><div class="grp"><small>Materials, Lighting & VFX</small><a href="projects/theFeeding.html">The Feeding<span>Cinematic lighting · materials · PCG</span></a><a href="projects/rhythmEcho.html">Rhythm: Echo of the Disciple<span>Rhythm systems · responsive lighting</span></a><a href="projects/bubbleFactory.html">Bubble Factory<span>Stylized materials · gameplay feedback</span></a></div><div class="grp"><small>Gameplay & Interaction</small><a href="projects/riverOfForgetting.html">River of Forgetting<span>Brewing systems · branching endings</span></a><a href="projects/brokenStage.html">Broken Stage<span>Bilingual puzzles · narrative systems</span></a><a href="projects/puppetMystery.html">Puppet Mystery<span>Room loading · puzzles · WebGL</span></a></div><div class="grp"><small>Art Direction, Theatre & Audio</small><a href="projects/gravitas.html">Gravitas<span>Original score · SFX · narrative</span></a><a href="projects/theVillage.html">The Village<span>Costume & makeup direction</span></a><a href="projects/theInsanity.html">The Insanity<span>Costume design · production</span></a></div></div></li>
+      <li><a href="experience.html">Experience</a></li>
       <li><a href="shaders.html">Shader Lab</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#about">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="about.html">About</a></li>
       <li><a href="resume.html">Resume</a></li>
       <li><a class="btn-nav" href="resume.html#contact-top">Contact</a></li>
     </ul>
@@ -40,15 +45,16 @@
     <div class="hero-grid">
       <div>
         <div class="eyebrow">Portfolio · 2026</div>
-        <h1>Yolanda Liu<span class="role">Technical Artist<br>&amp; Producer</span></h1>
-        <p class="lede">I develop DCC tools, shaders and real-time environments. My work includes AI-assisted production tools for Tencent’s Delta Force art team and game projects in Unreal Engine and Unity.</p>
+        <h1>Yolanda Liu<span class="role">Technical Artist</span></h1>
+        <p class="hero-specialty">AI pipelines &amp; artist tools</p>
+        <p class="lede">I build tools in the applications artists already use, and make characters, materials and environments for games. My work includes AI-assisted art pipelines for Tencent&#8217;s Delta Force team and projects in Unreal Engine and Unity.</p>
         <ul class="hero-meta">
           <li><span>Now</span><span>MFA, Interactive Media &amp; Games, USC (2026–2029)</span></li>
           <li><span>Recently</span><span>Technical Art Intern, Tools &amp; Pipeline · <em>Delta Force</em>, Tencent TiMi J3</span></li>
-          <li><span>Focus</span><span>DCC tools · AI art pipelines · Lighting &amp; shading · Production</span></li>
+          <li><span>Focus</span><span>AI integration · DCC tools · Model evaluation · Procedural systems</span></li>
         </ul>
         <div class="hero-actions">
-          <a class="btn primary" href="#professional"><i class="fa-solid fa-briefcase"></i> Professional work</a>
+          <a class="btn primary" href="#work"><i class="fa-solid fa-layer-group"></i> Explore projects</a>
           <a class="btn" href="shaders.html"><i class="fa-solid fa-code"></i> Shader Lab</a>
           <a class="btn" href="resume.html"><i class="fa-solid fa-file-lines"></i> Resume</a>
           <a class="btn" href="mailto:xingyan@usc.edu"><i class="fa-solid fa-envelope"></i> Email</a>
@@ -70,449 +76,107 @@
           <button data-base="0.230,0.085,0.048" data-rough="0.78" data-metal="0" data-detail="0.055" data-dscale="6.5" data-aniso="0.0" data-coat="0" data-trans="0" data-sss="0,0,0" data-thick="0" data-vein="0">Terracotta</button>
           <button data-base="0.140,0.135,0.125" data-rough="0.9" data-metal="0" data-detail="0.08" data-dscale="5.5" data-aniso="0.0" data-coat="0" data-trans="0" data-sss="0,0,0" data-thick="0" data-vein="0">Weathered stone</button>
         </div>
-        <p class="orb-note">Not a render. Every pixel is solved on your GPU each frame: GGX distribution,
+        <p class="orb-note">Rendered live on your GPU each frame: GGX distribution,
           height-correlated Smith visibility, anisotropic microfacets on the brushed metal, and
           Beer-Lambert transmission through the jade. <a href="shaders.html">Read the code &rarr;</a></p>
       </div>
     </div>
-    <nav class="jump" aria-label="Jump to section">
-      <a href="#professional"><small>01</small><b>Professional Work</b></a>
-      <a href="#work-render"><small>02 · PROJECTS</small><b>Rendering &amp; Shading</b></a>
-      <a href="#work-pipeline"><small>03 · PROJECTS</small><b>Tools &amp; AI Pipeline</b></a>
-      <a href="#work-gameplay"><small>04 · PROJECTS</small><b>Gameplay Systems</b></a>
-      <a href="#skills"><small>05</small><b>Core Skills</b></a>
-      <a href="shaders.html"><small>06</small><b>Shader Lab <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:.7em;opacity:.6"></i></b></a>
-    </nav>
   </div>
-</header>
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track"><span>Unreal Engine 5</span><span>GLSL / HLSL</span><span>Substance 3D Designer</span><span>Python</span><span>PySide / Qt</span><span>Material instances</span><span>PCG</span><span>Photoshop UXP</span><span>ComfyUI</span><span>Unity URP</span><span>C#</span><span>Shader Graph</span><span>MetaHuman</span><span>Gaea</span><span>Marvelous Designer</span><span>Blender</span><span>Movie Render Queue</span><span>Perforce</span><span>Unreal Engine 5</span><span>GLSL / HLSL</span><span>Substance 3D Designer</span><span>Python</span><span>PySide / Qt</span><span>Material instances</span><span>PCG</span><span>Photoshop UXP</span><span>ComfyUI</span><span>Unity URP</span><span>C#</span><span>Shader Graph</span><span>MetaHuman</span><span>Gaea</span><span>Marvelous Designer</span><span>Blender</span><span>Movie Render Queue</span><span>Perforce</span></div>
-</div>
-<section id="professional">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Industry experience</div>
-        <h2>Professional work</h2>
-      </div>
-      <p>Two roles at Tencent Games' TiMi Studio Group, one in technical art and one in production. The tabs below cover my contributions in each role.</p>
-    </div>
-
-    <div class="pro-head reveal">
-      <div class="co">
-        <!-- Falls back to the lettermark until the logo file is in place. -->
-        <div class="logo"><img src="assets/img/logos/tencent-games.png" alt="Tencent Games"
-             onerror="this.parentNode.classList.add('fallback');this.remove()"></div>
-        <div>
-          <h3>Tencent Games · TiMi Studio Group</h3>
-          <p>Technical Art Intern (Tools &amp; Pipeline), J3 Studio · <em>Delta Force</em> · Mar – Jul 2026<br>Project Management Intern, G1 Studio · Unannounced AAA title · Jan – Mar 2026</p>
-        </div>
-      </div>
-      <a class="btn" href="projects/sdMaterialTool.html">Full tools case study <i class="fa-solid fa-arrow-right"></i></a>
-    </div>
-    <div class="pro-body reveal">
-      <div class="tabs" role="tablist" data-tabs="pro">
-        <button class="tab active" role="tab" aria-selected="true"><small>01</small>AI tools for artists</button>
-        <button class="tab" role="tab" aria-selected="false"><small>02</small>Shader library &amp; standards</button>
-        <button class="tab" role="tab" aria-selected="false"><small>03</small>Look-dev &amp; AI R&amp;D</button>
-        <button class="tab" role="tab" aria-selected="false"><small>04</small>Production management</button>
-      </div>
-
-      <div class="panel active" data-panel-of="pro">
-        <div class="panel-grid">
-          <div>
-            <h4>AI-powered DCC tools</h4>
-            <div class="meta">J3 Studio · Delta Force · Python, PySide, SD API, Photoshop UXP, ComfyUI, ONNX</div>
-            <ul>
-              <li>Designed and built a <strong>PBR tiling-material generator for Substance Designer</strong>: AI seeding, seamless tiling, automatic Base Color / Normal / Roughness / Height / Metallic maps, de-lighting and a searchable material library.</li>
-              <li>Built a <strong>Photoshop AI toolkit</strong> with 11 features, including text-to-image, inpainting, canvas expansion, multi-view, object extraction, upscaling, VLM analysis and semantic/depth layer decomposition. Results arrive as non-destructive layers.</li>
-              <li>Designed a <strong>shared client interface and gateway routing</strong> so providers could be added without redesigning the panel.</li>
-              <li>Co-designed <strong>silent JS hotfixes + mandatory installer updates</strong> to keep a large art team on compatible builds.</li>
-            </ul>
-            <a class="btn" href="projects/sdMaterialTool.html">Substance Designer case study <i class="fa-solid fa-arrow-right"></i></a>
-            <a class="btn" href="projects/psAiToolkit.html">Photoshop case study <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-          <div class="carousel">
-          <div class="track"><figure class="slide"><img src="assets/img/psAiToolkit/ps_hero.jpg" alt="Photoshop AI toolkit: generation, editing, segmentation and analysis in one panel" loading="lazy"><figcaption>Photoshop AI toolkit: generation, editing, segmentation and analysis in one panel</figcaption></figure><figure class="slide"><img src="assets/img/sdMaterialTool/sd_hero.jpg" alt="Substance Designer plugin output: tileable PBR material sets" loading="lazy"><figcaption>Substance Designer plugin output: tileable PBR material sets</figcaption></figure><figure class="slide"><img src="assets/img/sdMaterialTool/sd_in_sd_2.jpg" alt="Plugin docked beside the material graph in Substance Designer" loading="lazy"><figcaption>Plugin docked beside the material graph in Substance Designer</figcaption></figure><figure class="slide contain"><img src="assets/img/sdMaterialTool/sd_architecture.jpg" alt="Module map: plugin → gateway → image models, plus local ONNX normal-map inference" loading="lazy"><figcaption>Module map: plugin → gateway → image models, plus local ONNX normal-map inference</figcaption></figure><figure class="slide contain"><img src="assets/img/psAiToolkit/ps_semantic.jpg" alt="AI semantic layer decomposition in Photoshop" loading="lazy"><figcaption>AI semantic layer decomposition in Photoshop</figcaption></figure><figure class="slide contain"><img src="assets/img/psAiToolkit/ps_update.jpg" alt="Two-level update strategy: silent JS hotfix vs. mandatory installer" loading="lazy"><figcaption>Two-level update strategy: silent JS hotfix vs. mandatory installer</figcaption></figure></div>
-          <div class="car-ctrl"><button class="prev" aria-label="Previous">‹</button><button class="next" aria-label="Next">›</button><span class="count"></span></div>
-        </div>
-        </div>
-      </div>
-
-      <div class="panel" data-panel-of="pro">
-        <h4>Centralized shader library</h4>
-        <div class="meta">J3 Studio · Delta Force · visuals withheld (confidential)</div>
-        <div class="wib">
-          <div><small>What</small><p>Co-developed a centralized shader library that consolidated the project’s existing shading solutions into one maintained source.</p></div>
-          <div><small>How</small><p>Established cross-platform validation benchmarks so shaders and assets could be checked against the same standard on every target platform.</p></div>
-          <div><small>Impact</small><p>Streamlined compliant asset production for both internal art teams and external vendors, with fewer one-off shaders to support.</p></div>
-        </div>
-      </div>
-
-      <div class="panel" data-panel-of="pro">
-        <h4>Look development &amp; AI research</h4>
-        <div class="meta">J3 Studio · Delta Force · LoRA, multimodal 3D AI</div>
-        <div class="wib">
-          <div><small>LoRA stylization</small><p>Prototyped LoRA-based stylization workflows to support project-specific look development and asset generation.</p></div>
-          <div><small>3D AI evaluation</small><p>Evaluated multimodal 3D AI technologies against production needs.</p></div>
-          <div><small>Recommendations</small><p>Delivered technical recommendations that informed the development of an internal AI-driven art platform.</p></div>
-        </div>
-      </div>
-
-      <div class="panel" data-panel-of="pro">
-        <div class="panel-grid">
-          <div>
-            <h4>Production pipelines for TA / VFX</h4>
-            <div class="meta">G1 Studio · Unannounced AAA title · Agile</div>
-            <ul>
-              <li>Coordinated gameplay and <strong>Technical Art / VFX production</strong>, including planning, risk tracking, asset integration, validation and milestone delivery.</li>
-              <li>Coordinated iteration planning and production schedules to keep scope, timelines and quality objectives aligned.</li>
-            </ul>
-          </div>
-          <div class="wib" style="grid-template-columns:1fr">
-            <div><small>Why it matters for TA</small><p>Production work showed me how hand-offs, validation and integration affect artists’ time. Those experiences inform the tools I build.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="work">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Selected projects</div>
-        <h2>Projects</h2>
-      </div>
-      <div class="filters" role="tablist">
-        <button class="filter active" data-filter="all">All</button>
-        <button class="filter" data-filter="render">Rendering &amp; Shading</button>
-        <button class="filter" data-filter="pipeline">Tools &amp; Pipeline</button>
-        <button class="filter" data-filter="gameplay">Gameplay Systems</button>
-        <button class="filter" data-filter="beyond">Beyond the Engine</button>
-      </div>
-    </div>
-    <div class="paths" style="margin-top:0">
-      <a class="path" href="#work-render"><small>Hiring for</small><b>Lighting / rendering TA</b><p>UE5 PCG, material instances, night &amp; firelight lighting, Shader Graph transparency and render optimization.</p><span class="go">The Feeding · Rhythm · Bubble Factory ↓</span></a>
-      <a class="path" href="#work-pipeline"><small>Hiring for</small><b>Tools &amp; pipeline TA</b><p>Python/PySide DCC plugins, AI gateways, deployment, and a concept-stage AI workflow.</p><span class="go">AI Art Tools · TravelTrove ↓</span></a>
-      <a class="path" href="#work-gameplay"><small>Hiring for</small><b>Technical designer / generalist</b><p>C# systems in Unity: interaction, puzzles, scene management, branching endings.</p><span class="go">River · Broken Stage · Puppet ↓</span></a>
-    </div>
-    <div class="work-group" data-cat="render" id="work-render">
-      <h3>Real-time Rendering, Lighting & Shading</h3>
-      <div class="cards">
-      <a class="card reveal feature" href="projects/headspace.html">
-        <div class="card-media"><img src="assets/img/headspace/cover.jpg" alt="Headspace key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag render">Rendering & Shading</span><span class="when">2026 · Team of 14</span></div>
-          <em class="wip">Work in progress</em>
-          <h4>Headspace</h4>
-          <p class="hook">Materials, editor tools and Houdini destruction workflows for a 14-person Unreal Engine team. In development.</p>
-          <p class="role">Technical Artist</p>
-          <div class="tags"><span class="tag">Unreal 5.8</span><span class="tag">Houdini</span><span class="tag">Substrate</span><span class="tag">RBD</span><span class="tag">VEX</span><span class="tag">Niagara</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a class="card reveal" href="projects/noWayOut.html">
-        <div class="card-media"><img src="assets/img/noWayOut/cover.jpg" alt="No Way Out key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag render">Rendering & Shading</span><span class="when">2026 · Team of 2</span></div>
-          
-          <h4>No Way Out</h4>
-          <p class="hook">Environment art, lighting and effects for a campus escape game, with Maya prop and character work and an AI-assisted Blender workflow.</p>
-          <p class="role">3D Art · Lighting · VFX · UI · Rigging</p>
-          <div class="tags"><span class="tag">Unity URP</span><span class="tag">Blender + AI (MCP)</span><span class="tag">Maya</span><span class="tag">Rigging</span><span class="tag">Lighting</span><span class="tag">Particle VFX</span><span class="tag">UI Toolkit</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a class="card reveal" href="projects/littleWorld.html">
-        <div class="card-media"><img src="assets/img/littleWorld/cover.jpg" alt="Little World key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag render">Rendering & Shading</span><span class="when">2026 · Team of 2</span></div>
-          <em class="wip">Work in progress</em>
-          <h4>Little World</h4>
-          <p class="hook">Maya modelling, materials, rigging and animation for a stylised boat ride in Unreal Engine 5.8. Work in progress.</p>
-          <p class="role">3D Art · Texturing · Rigging · Animation</p>
-          <div class="tags"><span class="tag">Maya</span><span class="tag">Unreal 5.8</span><span class="tag">Rigging</span><span class="tag">Skinning</span><span class="tag">Animation</span><span class="tag">Material instances</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a class="card reveal" href="projects/theFeeding.html">
-        <div class="card-media"><img src="assets/img/theFeeding/cover.jpg" alt="The Feeding key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag render">Rendering & Shading</span><span class="when">2025 · Solo</span></div>
-          
-          <h4>The Feeding</h4>
-          <p class="hook">A solo Unreal Engine short film combining environment art, procedural placement, character animation and cinematic lighting.</p>
-          <p class="role">Solo: environment, materials, lighting, characters, cinematics</p>
-          <div class="tags"><span class="tag">Unreal 5.6</span><span class="tag">PCG</span><span class="tag">Materials</span><span class="tag">MetaHuman</span><span class="tag">Gaea</span><span class="tag">Sequencer / MRQ</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a class="card reveal" href="projects/rhythmEcho.html">
-        <div class="card-media"><img src="assets/img/rhythmEcho/cover.jpg" alt="Rhythm: Echo of the Disciple key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag render">Rendering & Shading</span><span class="when">2025 · Team of 9</span></div>
-          
-          <h4>Rhythm: Echo of the Disciple</h4>
-          <p class="hook">Lighting, rhythm programming and production for a nine-person Unreal Engine game-jam team.</p>
-          <p class="role">Producer · Developer · Technical Artist</p>
-          <div class="tags"><span class="tag">Unreal 5.6</span><span class="tag">Lumen</span><span class="tag">Skies & lighting</span><span class="tag">Quartz</span><span class="tag">Blueprints</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a class="card reveal" href="projects/bubbleFactory.html">
-        <div class="card-media"><img src="assets/img/bubbleFactory/cover.jpg" alt="Bubble Factory key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag render">Rendering & Shading</span><span class="when">2025 · Global Game Jam</span></div>
-          
-          <h4>Bubble Factory</h4>
-          <p class="hook">Unity gameplay programming, level design and stylised materials for a 48-hour Global Game Jam project.</p>
-          <p class="role">Lead Developer · Level Designer · Technical Artist</p>
-          <div class="tags"><span class="tag">Unity URP</span><span class="tag">Shader Graph</span><span class="tag">Fresnel</span><span class="tag">Transparency</span><span class="tag">HDR emission</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      </div>
-    </div>
-    <div class="work-group" data-cat="pipeline" id="work-pipeline">
-      <h3>Tools & AI Pipeline</h3>
-      <div class="cards">
-      <a class="card reveal feature" href="projects/sdMaterialTool.html">
-        <div class="card-media"><img src="assets/img/sdMaterialTool/cover.jpg" alt="AI Tiling Material Generator for Substance 3D Designer key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag pipeline">Tools & Pipeline</span><span class="when">2026 · Tencent Games</span></div>
-          
-          <h4>AI Tiling Material Generator for Substance 3D Designer</h4>
-          <p class="hook">A Substance Designer plugin for generating, tiling and processing PBR materials, developed for the Delta Force art team.</p>
-          <p class="role">Technical Artist (Tools & Pipeline) · Delta Force, TiMi J3 Studio</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">PySide</span><span class="tag">Substance Designer API</span><span class="tag">PBR maps</span><span class="tag">ONNX</span><span class="tag">Seamless tiling</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a class="card reveal feature rev" href="projects/psAiToolkit.html">
-        <div class="card-media"><img src="assets/img/psAiToolkit/cover.jpg" alt="AI Creative Toolkit for Photoshop key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag pipeline">Tools & Pipeline</span><span class="when">2026 · Tencent Games</span></div>
-          
-          <h4>AI Creative Toolkit for Photoshop</h4>
-          <p class="hook">A Photoshop extension with eleven AI-assisted image tools, editable layer output and centralised updates for the art team.</p>
-          <p class="role">Technical Artist (Tools & Pipeline) · Delta Force, TiMi J3 Studio</p>
-          <div class="tags"><span class="tag">Photoshop UXP API</span><span class="tag">JavaScript</span><span class="tag">ComfyUI</span><span class="tag">Multimodal VLM</span><span class="tag">Depth masks</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a class="card reveal feature" href="projects/travelTrove.html">
-        <div class="card-media"><img src="assets/img/travelTrove/cover.jpg" alt="TravelTrove key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag pipeline">Tools & Pipeline</span><span class="when">2025 · Solo</span></div>
-          
-          <h4>TravelTrove</h4>
-          <p class="hook">A travel-app concept with a shared AI-assisted souvenir-art workflow and an interactive Figma prototype.</p>
-          <p class="role">Solo: research, UX, concept art pipeline, hi-fi prototype</p>
-          <div class="tags"><span class="tag">Figma</span><span class="tag">Sora</span><span class="tag">Prompt design</span><span class="tag">User research</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      </div>
-    </div>
-    <div class="work-group" data-cat="gameplay" id="work-gameplay">
-      <h3>Gameplay Systems & Engine Scripting</h3>
-      <div class="cards c3">
-      <a class="card reveal" href="projects/riverOfForgetting.html">
-        <div class="card-media"><img src="assets/img/riverOfForgetting/cover.jpg" alt="River of Forgetting key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag gameplay">Gameplay Systems</span><span class="when">2025 · Solo</span></div>
-          
-          <h4>River of Forgetting</h4>
-          <p class="hook">A solo Unity narrative game with a brewing system, lantern-lit environments and endings based on player choices.</p>
-          <p class="role">Solo: design, C# systems, environment assets</p>
-          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">3D</span><span class="tag">Narrative systems</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a class="card reveal" href="projects/brokenStage.html">
-        <div class="card-media"><img src="assets/img/brokenStage/cover.jpg" alt="Broken Stage key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag gameplay">Gameplay Systems</span><span class="when">2024 · Solo</span></div>
-          
-          <h4>Broken Stage</h4>
-          <p class="hook">Interaction, puzzle and branching-ending systems for a solo bilingual mystery game in Unity.</p>
-          <p class="role">Solo: design, C# systems, UI, narrative</p>
-          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">2D</span><span class="tag">Puzzle systems</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a class="card reveal" href="projects/puppetMystery.html">
-        <div class="card-media"><img src="assets/img/puppetMystery/cover.jpg" alt="Puppet Mystery key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag gameplay">Gameplay Systems</span><span class="when">2025 · Team of 7</span></div>
-          
-          <h4>Puppet Mystery</h4>
-          <p class="hook">Unity room-loading and puzzle systems for a browser-playable deduction game, developed with a seven-person team.</p>
-          <p class="role">Lead Developer · Producer · Level Designer</p>
-          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">WebGL</span><span class="tag">Scene management</span><span class="tag">Team lead</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      </div>
-    </div>
-    <div class="work-group" data-cat="beyond" id="work-beyond">
-      <h3>Beyond the Engine · Audio, Narrative & Art Direction</h3>
-      <div class="cards c3">
-      <a class="card reveal" href="projects/gravitas.html">
-        <div class="card-media"><img src="assets/img/gravitas/cover.jpg" alt="Gravitas key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag ">Beyond the Engine</span><span class="when">2024 · Team game</span></div>
-          
-          <h4>Gravitas</h4>
-          <p class="hook">Original music, sound effects and narrative design for a pixel-art tower-defense game.</p>
-          <p class="role">Audio Designer · Narrative Designer</p>
-          <div class="tags"><span class="tag">Original soundtrack</span><span class="tag">SFX</span><span class="tag">Narrative pacing</span><span class="tag">Unity</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a class="card reveal" href="projects/theVillage.html">
-        <div class="card-media"><img src="assets/img/theVillage/cover.jpg" alt="The Village key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag ">Beyond the Engine</span><span class="when">2024 · NUS</span></div>
-          
-          <h4>The Village</h4>
-          <p class="hook">Costume and makeup direction for 33 characters, leading a 29-person theatre team.</p>
-          <p class="role">Costume & Makeup Head</p>
-          <div class="tags"><span class="tag">Art direction</span><span class="tag">Costume design</span><span class="tag">Character styling</span><span class="tag">Team lead</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      <a class="card reveal" href="projects/theInsanity.html">
-        <div class="card-media"><img src="assets/img/theInsanity/cover.jpg" alt="The Insanity key visual" loading="lazy"></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag ">Beyond the Engine</span><span class="when">2023 · NUS</span></div>
-          
-          <h4>The Insanity</h4>
-          <p class="hook">Costume design, sponsorship and production coordination for a contemporary ensemble play.</p>
-          <p class="role">Costume Designer · Assistant Producer</p>
-          <div class="tags"><span class="tag">Costume design</span><span class="tag">Production</span><span class="tag">Sponsorship</span><span class="tag">Budget management</span></div>
-          <span class="more">Read the breakdown <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="skills">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">What I bring</div>
-        <h2>Core skills</h2>
-      </div>
-      <p>My experience spans rendering, DCC tools, gameplay scripting and production coordination.</p>
-    </div>
-    <div class="tabs skills-tabs" role="tablist" data-tabs="skills">
-      <button class="tab active" role="tab" aria-selected="true"><small>A</small>Hard skills</button>
-      <button class="tab" role="tab" aria-selected="false"><small>B</small>Soft skills</button>
-      <button class="tab" role="tab" aria-selected="false"><small>C</small>Software</button>
-    </div>
-    <div class="skill-panel active" data-panel-of="skills"><div class="skills-grid">
-      <div class="skill-card render">
-        <div class="ico"><i class="fa-solid fa-palette"></i></div>
-        <h4>Shaders & materials</h4>
-        <div class="tags"><span class="tag">HLSL custom nodes</span><span class="tag">GLSL</span><span class="tag">Master / instance architecture</span><span class="tag">PBR authoring</span><span class="tag">Translucency & refraction</span><span class="tag">Flow maps</span><span class="tag">Shader libraries & standards</span><span class="tag">Shader profiling & optimization</span></div>
-        <p class="proof"><i class="fa-solid fa-check" style="color:var(--accent);margin-right:6px"></i>Tear path material for <a href='projects/headspace.html#materials' style='color:var(--accent)'>Headspace</a> and six live shaders in the <a href='shaders.html' style='color:var(--accent)'>Shader Lab</a>.</p>
-      </div>
-      <div class="skill-card render">
-        <div class="ico"><i class="fa-solid fa-lightbulb"></i></div>
-        <h4>Lighting, rendering & look-dev</h4>
-        <div class="tags"><span class="tag">Real-time lighting</span><span class="tag">Lumen & Nanite</span><span class="tag">Fog & atmosphere</span><span class="tag">Skybox design</span><span class="tag">Post-process</span><span class="tag">Cinematic rendering</span><span class="tag">Asset &amp; shader validation</span><span class="tag">GPU profiling</span><span class="tag">Performance & build-size optimization</span></div>
-        <p class="proof"><i class="fa-solid fa-check" style="color:var(--accent);margin-right:6px"></i>Lit eight cinematic scenes in <a href='projects/theFeeding.html#renders' style='color:var(--accent)'>The Feeding</a>, and cut build size in <a href='projects/rhythmEcho.html#challenges' style='color:var(--accent)'>Rhythm</a>.</p>
-      </div>
-      <div class="skill-card render">
-        <div class="ico"><i class="fa-solid fa-burst"></i></div>
-        <h4>VFX, destruction & procedural</h4>
-        <div class="tags"><span class="tag">Rigid-body fracture</span><span class="tag">VEX choreography</span><span class="tag">Sim-to-engine baking</span><span class="tag">Niagara VFX</span><span class="tag">Houdini Digital Assets</span><span class="tag">PCG</span><span class="tag">Procedural terrain</span><span class="tag">Mesh processing</span></div>
-        <p class="proof"><i class="fa-solid fa-check" style="color:var(--accent);margin-right:6px"></i>Houdini-driven screen shatter and piano collapse for <a href='projects/headspace.html#destruction' style='color:var(--accent)'>Headspace</a>, and PCG cliffs and moss in The Feeding.</p>
-      </div>
-      <div class="skill-card pipeline">
-        <div class="ico"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-        <h4>Tools & pipeline</h4>
-        <div class="tags"><span class="tag">DCC plugin development</span><span class="tag">Editor scripting</span><span class="tag">Tool UI (PySide / Qt)</span><span class="tag">Service & API integration</span><span class="tag">Cross-DCC data pipelines</span><span class="tag">Asset validation & batch automation</span><span class="tag">C++ editor extensions</span><span class="tag">Deployment & updates</span></div>
-        <p class="proof"><i class="fa-solid fa-check" style="color:var(--accent);margin-right:6px"></i>Two AI plugins shipped to the Delta Force art team, and the <a href='projects/headspace.html#materials' style='color:var(--accent)'>Headspace Tools</a> editor plugin.</p>
-      </div>
-      <div class="skill-card pipeline">
-        <div class="ico"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-        <h4>AI for art pipelines</h4>
-        <div class="tags"><span class="tag">ComfyUI workflows</span><span class="tag">Open-source model research & benchmarking</span><span class="tag">LoRA fine-tuning</span><span class="tag">Multimodal & 3D generative AI</span><span class="tag">Local ONNX inference</span><span class="tag">AI-assisted development</span></div>
-        <p class="proof"><i class="fa-solid fa-check" style="color:var(--accent);margin-right:6px"></i>Evaluated multimodal 3D AI and wrote the recommendations behind an internal AI art platform at Tencent.</p>
-      </div>
-      <div class="skill-card gameplay">
-        <div class="ico"><i class="fa-solid fa-gamepad"></i></div>
-        <h4>Gameplay scripting & animation</h4>
-        <div class="tags"><span class="tag">Blueprints</span><span class="tag">C# systems</span><span class="tag">Audio-synced timing</span><span class="tag">Scene management</span><span class="tag">Animation Blueprints</span><span class="tag">Rigging & skinning</span><span class="tag">Animation retargeting</span></div>
-        <p class="proof"><i class="fa-solid fa-check" style="color:var(--accent);margin-right:6px"></i>Rhythm engine and level flow in <a href='projects/rhythmEcho.html' style='color:var(--accent)'>Rhythm</a>, puzzle systems in <a href='projects/puppetMystery.html' style='color:var(--accent)'>Puppet Mystery</a>.</p>
-      </div>
-    </div></div>
-    <div class="skill-panel" data-panel-of="skills"><div class="skills-grid">
-      <div class="skill-card"><div class="ico"><i class="fa-solid fa-lightbulb"></i></div><h4>Product mindset for tools</h4><p style="font-size:14px;margin:0">Interview artists, define an initial scope and revise tools based on how the team uses them.</p></div>
-      <div class="skill-card"><div class="ico"><i class="fa-solid fa-arrows-left-right"></i></div><h4>Cross-discipline communication</h4><p style="font-size:14px;margin:0">Translate artists’ requests into technical requirements and explain engine or model constraints in practical terms.</p></div>
-      <div class="skill-card"><div class="ico"><i class="fa-solid fa-sliders"></i></div><h4>User-centered tool design</h4><p style="font-size:14px;margin:0">Group controls by task, choose useful defaults and preserve source assets during editing.</p></div>
-      <div class="skill-card"><div class="ico"><i class="fa-solid fa-life-ring"></i></div><h4>Artist &amp; vendor enablement</h4><p style="font-size:14px;margin:0">Document shading standards for vendors, prepare onboarding guides and support tool updates.</p></div>
-      <div class="skill-card"><div class="ico"><i class="fa-solid fa-file-pen"></i></div><h4>Technical documentation</h4><p style="font-size:14px;margin:0">Architecture diagrams, team guides and usage examples. Published research at DiGRA 2026.</p></div>
-      <div class="skill-card"><div class="ico"><i class="fa-solid fa-list-check"></i></div><h4>Production &amp; planning</h4><p style="font-size:14px;margin:0">Agile sprints, estimation, risk and milestone tracking for TA / VFX pipelines on a AAA title; producer for teams of 7 and 9.</p></div>
-    </div></div>
-    <div class="skill-panel" data-panel-of="skills"><div class="skills-grid">
-      <div class="skill-card render"><div class="ico"><i class="fa-solid fa-cube"></i></div><h4>Engines &amp; profiling</h4><div class="tags"><span class="tag">Unreal Engine 5</span><span class="tag">Unity</span><span class="tag">Niagara</span><span class="tag">Sequencer · Movie Render Queue</span><span class="tag">MetaHuman · Live Link</span><span class="tag">Unreal Insights</span><span class="tag">RenderDoc</span></div></div>
-      <div class="skill-card render"><div class="ico"><i class="fa-solid fa-shapes"></i></div><h4>3D &amp; procedural</h4><div class="tags"><span class="tag">Houdini</span><span class="tag">Maya</span><span class="tag">Blender</span><span class="tag">ZBrush</span><span class="tag">Gaea</span><span class="tag">Marvelous Designer</span><span class="tag">Mixamo</span></div></div>
-      <div class="skill-card render"><div class="ico"><i class="fa-solid fa-brush"></i></div><h4>Texturing &amp; 2D</h4><div class="tags"><span class="tag">Substance Painter</span><span class="tag">Substance Designer</span><span class="tag">Photoshop</span><span class="tag">Illustrator</span><span class="tag">Figma</span></div></div>
-      <div class="skill-card pipeline"><div class="ico"><i class="fa-solid fa-code"></i></div><h4>Languages</h4><div class="tags"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">HLSL</span><span class="tag">GLSL</span><span class="tag">VEX</span><span class="tag">C#</span><span class="tag">JavaScript</span></div></div>
-      <div class="skill-card pipeline"><div class="ico"><i class="fa-solid fa-code-branch"></i></div><h4>Pipeline &amp; version control</h4><div class="tags"><span class="tag">Perforce</span><span class="tag">Git</span><span class="tag">PySide / Qt</span><span class="tag">Unreal Python API</span><span class="tag">Geometry Script</span><span class="tag">Jira · Confluence</span></div></div>
-      <div class="skill-card pipeline"><div class="ico"><i class="fa-solid fa-microchip"></i></div><h4>AI tooling &amp; research</h4><div class="tags"><span class="tag">ComfyUI</span><span class="tag">Hugging Face</span><span class="tag">Open-source model benchmarking</span><span class="tag">LoRA fine-tuning</span><span class="tag">Codex</span><span class="tag">Claude Code</span></div></div>
-    </div></div>
-  </div>
-</section>
-<section id="about">
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="about-photo reveal"><img src="assets/img/profile.jpg" alt="Portrait of Yolanda Liu"></div>
-      <div class="about-text reveal">
-        <div class="eyebrow">About</div>
-        <h2>Art, tools and production</h2>
-        <p>I’m Yolanda (Liu Xingyan), a Technical Artist pursuing an MFA in Interactive Media &amp; Games at the University of Southern California. Before USC, I was a Technical Art Intern at Tencent Games' TiMi J3 Studio on <em>Delta Force</em>, working on shader development, art pipelines, production tools and AI-assisted workflows.</p>
-        <p>My main interests are shaders, real-time VFX, procedural systems and rendering tools. I enjoy working with artists to turn a visual idea into something the team can use and maintain.</p>
-        <p>I also work in theatre, music and production:</p>
-
-        <details class="acc">
-          <summary><span class="ico"><i class="fa-solid fa-shirt"></i></span><div><b>Costume &amp; makeup design</b><span class="s">→ character readability, palette and visual systems</span></div></summary>
-          <div class="acc-body">
-            <p>As Costume &amp; Makeup Head for <em>The Village</em>, I led 29 people to style 33 characters in one period look. As costume designer for <em>The Insanity</em>, I used silhouette and color to separate personalities that still read as one ensemble. Both projects taught me to balance a consistent overall style with distinct characters.</p>
-            <div class="thumbs"><img src="assets/img/theVillage/village_01.jpg" alt="Costume portrait" loading="lazy"><img src="assets/img/theVillage/village_03.jpg" alt="Costume portrait" loading="lazy"><img src="assets/img/theVillage/village_05.jpg" alt="Costume portrait" loading="lazy"><img src="assets/img/theInsanity/insanity_04.jpg" alt="Costume portrait" loading="lazy"><img src="assets/img/theInsanity/insanity_10.jpg" alt="Costume portrait" loading="lazy"><img src="assets/img/theInsanity/insanity_11.jpg" alt="Costume portrait" loading="lazy"></div>
-            <a class="btn" href="projects/theVillage.html">See the costume work <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </details>
-
-        <details class="acc">
-          <summary><span class="ico"><i class="fa-solid fa-music"></i></span><div><b>Music &amp; sound</b><span class="s">→ rhythm systems, pacing and feedback</span></div></summary>
-          <div class="acc-body">
-            <p>I composed the original soundtrack and sound effects for <em>Gravitas</em>, a Featured Game at UCSD Triton Ware 2024. Thinking in cues and tempo helped me design rhythm mechanics in <em>Rhythm: Echo of the Disciple</em> and pace a cinematic in <em>The Feeding</em>.</p>
-            <div class="tracks">
-            <div class="track-row"><button class="play" data-audio="assets/audio/gravitas_003_main_menu.mp3" aria-label="Play Main Menu">▶</button><div><b>Main Menu</b><span>Gravitas · original score</span><div class="bar"><i></i></div></div><span class="t"></span></div>
-            <div class="track-row"><button class="play" data-audio="assets/audio/gravitas_005_combat_1.mp3" aria-label="Play Combat I">▶</button><div><b>Combat I</b><span>Gravitas · battle cue</span><div class="bar"><i></i></div></div><span class="t"></span></div>
-            <div class="track-row"><button class="play" data-audio="assets/audio/gravitas_001_interlude.mp3" aria-label="Play Interlude">▶</button><div><b>Interlude</b><span>Gravitas · story beat</span><div class="bar"><i></i></div></div><span class="t"></span></div>
-            </div>
-            <a class="btn" href="projects/gravitas.html">All tracks &amp; SFX <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </details>
-
-        <details class="acc">
-          <summary><span class="ico"><i class="fa-solid fa-masks-theater"></i></span><div><b>Theatre production</b><span class="s">→ budgets, risk and shipping on a fixed date</span></div></summary>
-          <div class="acc-body">
-            <p>As assistant producer for <em>The Insanity</em>, I secured SGD 7,000 in sponsorship, managed the budget and coordinated timelines, resources and risk for a show seen by 600 people. This involved planning around a fixed performance date and coordinating several departments.</p>
-            <a class="btn" href="projects/theInsanity.html">Production details <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </details>
-      </div>
-    </div>
-  </div>
-</section><script type="x-shader/x-fragment" id="frag-hero">precision highp float;
+</header><main><section id="work" class="project-section"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Industry tools · Games · Creative practice</div><h2>Projects</h2></div><p>Tools made for artists, team and solo games, and work for the stage. Each project includes what I made and how it developed.</p></div>
+      <span id="work-ai" class="filter-anchor" aria-hidden="true"></span><span id="work-pipeline" class="filter-anchor" aria-hidden="true"></span><span id="work-character" class="filter-anchor" aria-hidden="true"></span><span id="work-render" class="filter-anchor" aria-hidden="true"></span><span id="work-gameplay" class="filter-anchor" aria-hidden="true"></span><span id="work-beyond" class="filter-anchor" aria-hidden="true"></span><div class="gallery-controls"><div class="filters" role="group" aria-label="Filter projects by discipline"><button class="filter active" data-project-filter="all" aria-pressed="true" aria-controls="project-gallery">All projects</button><button class="filter" data-project-filter="ai" aria-pressed="false" aria-controls="project-gallery">AI pipelines & tools</button><button class="filter" data-project-filter="pipeline" aria-pressed="false" aria-controls="project-gallery">Tools & procedural</button><button class="filter" data-project-filter="character" aria-pressed="false" aria-controls="project-gallery">Characters & animation</button><button class="filter" data-project-filter="render" aria-pressed="false" aria-controls="project-gallery">Materials, lighting & VFX</button><button class="filter" data-project-filter="gameplay" aria-pressed="false" aria-controls="project-gallery">Gameplay & interaction</button><button class="filter" data-project-filter="beyond" aria-pressed="false" aria-controls="project-gallery">Art direction & audio</button></div><p id="project-count" role="status" aria-live="polite">15 of 15 projects</p></div>
+      <div class="project-gallery" id="project-gallery"><article class="project-tile" data-disciplines="ai pipeline">
+          <a class="project-link" href="projects/sdMaterialTool.html" aria-labelledby="title-sdMaterialTool">
+            <div class="project-image"><img src="assets/img/sdMaterialTool/cover.jpg" alt="AI Tiling Material Generator for Substance 3D Designer key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">Artist tools · Tencent</span><h3 id="title-sdMaterialTool">AI Tiling Material Generator</h3><p>Built a Substance Designer plugin that turns generated images into tileable PBR map sets and a reusable material library.</p><span class="project-date">2026 · Tencent Games</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Technical Artist (Tools & Pipeline) · Delta Force, TiMi J3 Studio</p><div class="tags"><span class="tag">Python</span><span class="tag">PySide</span><span class="tag">Substance Designer API</span><span class="tag">PBR maps</span><span class="tag">ONNX</span><span class="tag">Seamless tiling</span></div></details>
+        </article><article class="project-tile" data-disciplines="ai pipeline">
+          <a class="project-link" href="projects/psAiToolkit.html" aria-labelledby="title-psAiToolkit">
+            <div class="project-image"><img src="assets/img/psAiToolkit/cover.jpg" alt="AI Creative Toolkit for Photoshop key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">Artist tools · Tencent</span><h3 id="title-psAiToolkit">AI Creative Toolkit</h3><p>Built eleven AI-assisted Photoshop tools that return editable layers, with shared model routing and centralized updates.</p><span class="project-date">2026 · Tencent Games</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Technical Artist (Tools & Pipeline) · Delta Force, TiMi J3 Studio</p><div class="tags"><span class="tag">Photoshop UXP API</span><span class="tag">JavaScript</span><span class="tag">ComfyUI</span><span class="tag">Multimodal VLM</span><span class="tag">Depth masks</span></div></details>
+        </article><article class="project-tile" data-disciplines="pipeline render character">
+          <a class="project-link" href="projects/headspace.html" aria-labelledby="title-headspace">
+            <div class="project-image"><img src="assets/img/headspace/cover.jpg" alt="Headspace key visual" loading="lazy"><em class="wip">Work in progress</em></div>
+            <div class="project-copy"><span class="project-label">Procedural systems · Unreal</span><h3 id="title-headspace">Headspace</h3><p>Built tear-path editor tools and Houdini destruction workflows, connecting mesh data, materials, motion and sound.</p><span class="project-date">2026 · Team of 14</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Technical Artist</p><div class="tags"><span class="tag">Unreal 5.8</span><span class="tag">Houdini</span><span class="tag">Substrate</span><span class="tag">RBD</span><span class="tag">VEX</span><span class="tag">Niagara</span></div></details>
+        </article><article class="project-tile" data-disciplines="character render pipeline">
+          <a class="project-link" href="projects/littleWorld.html" aria-labelledby="title-littleWorld">
+            <div class="project-image"><img src="assets/img/littleWorld/cover.jpg" alt="Little World key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">Characters & interaction · VR</span><h3 id="title-littleWorld">Little World</h3><p>Built a shared doll rig, reusable animation and gameplay-driven singing faces for a two-person horror boat ride.</p><span class="project-date">2026 · Team of 2</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>3D Art · Tech Art · Lighting · VFX</p><div class="tags"><span class="tag">Maya</span><span class="tag">Unreal 5.8</span><span class="tag">VR</span><span class="tag">Rigging</span><span class="tag">Material authoring</span><span class="tag">Niagara</span></div></details>
+        </article><article class="project-tile" data-disciplines="ai character render pipeline">
+          <a class="project-link" href="projects/noWayOut.html" aria-labelledby="title-noWayOut">
+            <div class="project-image"><img src="assets/img/noWayOut/cover.jpg" alt="No Way Out key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">3D art & integration · Unity</span><h3 id="title-noWayOut">No Way Out</h3><p>Created environment art, lighting, VFX and UI, with Maya prop and character work and an AI-assisted Blender workflow.</p><span class="project-date">2026 · Team of 2</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>3D Art · Lighting · VFX · UI · Rigging</p><div class="tags"><span class="tag">Unity URP</span><span class="tag">Blender + AI (MCP)</span><span class="tag">Maya</span><span class="tag">Rigging</span><span class="tag">Lighting</span><span class="tag">Particle VFX</span><span class="tag">UI Toolkit</span></div></details>
+        </article><article class="project-tile" data-disciplines="render character">
+          <a class="project-link" href="projects/theFeeding.html" aria-labelledby="title-theFeeding">
+            <div class="project-image"><img src="assets/img/theFeeding/cover.jpg" alt="The Feeding key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">Look development · Unreal</span><h3 id="title-theFeeding">The Feeding</h3><p>Created a solo short film through procedural environment placement, material authoring, character animation and cinematic lighting.</p><span class="project-date">2025 · Solo</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Solo: environment, materials, lighting, characters, cinematics</p><div class="tags"><span class="tag">Unreal 5.6</span><span class="tag">PCG</span><span class="tag">Materials</span><span class="tag">MetaHuman</span><span class="tag">Gaea</span><span class="tag">Sequencer / MRQ</span></div></details>
+        </article><article class="project-tile" data-disciplines="gameplay render">
+          <a class="project-link" href="projects/rhythmEcho.html" aria-labelledby="title-rhythmEcho">
+            <div class="project-image"><img src="assets/img/rhythmEcho/cover.jpg" alt="Rhythm: Echo of the Disciple key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">Rhythm & visual feedback · Unreal</span><h3 id="title-rhythmEcho">Rhythm: Echo of the Disciple</h3><p>Programmed rhythm systems, authored lighting and co-led a nine-person team, connecting musical timing with the game experience.</p><span class="project-date">2025 · Team of 9</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Producer · Developer · Technical Artist</p><div class="tags"><span class="tag">Unreal 5.6</span><span class="tag">Lumen</span><span class="tag">Skies & lighting</span><span class="tag">Quartz</span><span class="tag">Blueprints</span></div></details>
+        </article><article class="project-tile" data-disciplines="gameplay render">
+          <a class="project-link" href="projects/bubbleFactory.html" aria-labelledby="title-bubbleFactory">
+            <div class="project-image"><img src="assets/img/bubbleFactory/cover.jpg" alt="Bubble Factory key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">Materials & interaction · Unity</span><h3 id="title-bubbleFactory">Bubble Factory</h3><p>Built gameplay systems, levels and stylized bubble materials for a 48-hour jam, using visual feedback to communicate interaction.</p><span class="project-date">2025 · Team of 5 · Global Game Jam</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Lead Developer · Level Designer · Technical Artist</p><div class="tags"><span class="tag">Unity URP</span><span class="tag">Shader Graph</span><span class="tag">Fresnel</span><span class="tag">Transparency</span><span class="tag">HDR emission</span></div></details>
+        </article><article class="project-tile" data-disciplines="ai pipeline">
+          <a class="project-link" href="projects/travelTrove.html" aria-labelledby="title-travelTrove">
+            <div class="project-image"><img src="assets/img/travelTrove/cover.jpg" alt="TravelTrove key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">AI art research · UX prototype</span><h3 id="title-travelTrove">TravelTrove</h3><p>Developed a souvenir-art workflow and interactive Figma travel-app prototype, exploring visual consistency across generated subjects.</p><span class="project-date">2025 · Solo</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Solo: research, UX, concept art pipeline, hi-fi prototype</p><div class="tags"><span class="tag">Figma</span><span class="tag">Sora</span><span class="tag">Prompt design</span><span class="tag">User research</span></div></details>
+        </article><article class="project-tile" data-disciplines="gameplay render">
+          <a class="project-link" href="projects/riverOfForgetting.html" aria-labelledby="title-riverOfForgetting">
+            <div class="project-image"><img src="assets/img/riverOfForgetting/cover.jpg" alt="River of Forgetting key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">Narrative systems · Unity</span><h3 id="title-riverOfForgetting">River of Forgetting</h3><p>Designed and built a solo narrative game with a brewing system, lantern-lit environments and endings driven by player choices.</p><span class="project-date">2025 · Solo</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Solo: design, C# systems, environment assets</p><div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">3D</span><span class="tag">Narrative systems</span></div></details>
+        </article><article class="project-tile" data-disciplines="gameplay">
+          <a class="project-link" href="projects/brokenStage.html" aria-labelledby="title-brokenStage">
+            <div class="project-image"><img src="assets/img/brokenStage/cover.jpg" alt="Broken Stage key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">Puzzle systems · Unity</span><h3 id="title-brokenStage">Broken Stage</h3><p>Built interaction, puzzle and branching-ending systems for a solo bilingual mystery, including its UI and narrative.</p><span class="project-date">2024 · Solo</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Solo: design, C# systems, UI, narrative</p><div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">2D</span><span class="tag">Puzzle systems</span></div></details>
+        </article><article class="project-tile" data-disciplines="gameplay">
+          <a class="project-link" href="projects/puppetMystery.html" aria-labelledby="title-puppetMystery">
+            <div class="project-image"><img src="assets/img/puppetMystery/cover.jpg" alt="Puppet Mystery key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">Team development · Unity WebGL</span><h3 id="title-puppetMystery">Puppet Mystery</h3><p>Built room-loading and puzzle systems and led development for a seven-person team’s browser-playable deduction game.</p><span class="project-date">2025 · Team of 7</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Lead Developer · Producer · Level Designer</p><div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">WebGL</span><span class="tag">Scene management</span><span class="tag">Team lead</span></div></details>
+        </article><article class="project-tile" data-disciplines="beyond">
+          <a class="project-link" href="projects/gravitas.html" aria-labelledby="title-gravitas">
+            <div class="project-image"><img src="assets/img/gravitas/cover.jpg" alt="Gravitas key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">Original music & narrative</span><h3 id="title-gravitas">Gravitas</h3><p>Composed the soundtrack and sound effects and co-designed narrative pacing for a pixel-art tower-defense game.</p><span class="project-date">2024 · Team of 3</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Audio Designer · Narrative Designer</p><div class="tags"><span class="tag">Original soundtrack</span><span class="tag">SFX</span><span class="tag">Narrative pacing</span><span class="tag">Unity</span></div></details>
+        </article><article class="project-tile" data-disciplines="beyond">
+          <a class="project-link" href="projects/theVillage.html" aria-labelledby="title-theVillage">
+            <div class="project-image"><img src="assets/img/theVillage/cover.jpg" alt="The Village key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">Costume & makeup direction</span><h3 id="title-theVillage">The Village</h3><p>Developed 29 costume and makeup designs and led a 9-person makeup team, balancing period style with distinct character identities.</p><span class="project-date">2024 · NUS</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Costume & Makeup Head</p><div class="tags"><span class="tag">Art direction</span><span class="tag">Costume design</span><span class="tag">Character styling</span><span class="tag">Team lead</span></div></details>
+        </article><article class="project-tile" data-disciplines="beyond">
+          <a class="project-link" href="projects/theInsanity.html" aria-labelledby="title-theInsanity">
+            <div class="project-image"><img src="assets/img/theInsanity/cover.jpg" alt="The Insanity key visual" loading="lazy"></div>
+            <div class="project-copy"><span class="project-label">Costume design & production</span><h3 id="title-theInsanity">The Insanity</h3><p>Designed ensemble costumes, secured sponsorship and coordinated the budget and production of a contemporary play.</p><span class="project-date">2023 · Team of 37 · NUS</span><span class="project-more">View project</span></div>
+          </a>
+          <details class="project-meta"><summary>Role &amp; tools</summary><p>Costume Designer · Assistant Producer</p><div class="tags"><span class="tag">Costume design</span><span class="tag">Production</span><span class="tag">Sponsorship</span><span class="tag">Budget management</span></div></details>
+        </article></div>
+    </div></section><section id="professional" class="home-bridge"><div class="wrap bridge-grid"><div><div class="eyebrow">Industry experience</div><h2>Working with an art team</h2></div><div><p>At TiMi J3 Studio, I worked on artist tools, a shared shader library and AI-assisted workflows for <em>Delta Force</em>. My earlier G1 production role covered schedules, integration and delivery for gameplay and TA/VFX teams.</p><div class="bridge-links"><a href="experience.html">My time at Tencent</a></div></div></div></section><section id="skills" class="home-bridge"><span id="ai-pipeline"></span><div class="wrap bridge-grid"><div><div class="eyebrow">Methods &amp; tools</div><h2>How I work</h2></div><div><p>My AI work includes model integration, editable output and repeatable ComfyUI workflows. The same attention to the artist’s next step carries into my procedural tools, shared rigs and engine handoffs.</p><div class="bridge-links"><a href="skills.html">Skills, examples and working methods</a></div></div></div></section><section id="about" class="home-bridge"><div class="wrap home-about"><img src="assets/img/profile.jpg" alt="Portrait of Yolanda Liu" loading="lazy"><div><div class="eyebrow">A little about me</div><h2>Hi, I’m Yolanda.</h2><p>I’m a technical artist and USC MFA student, with experience at Tencent TiMi. My focus is AI pipelines and artist tools, alongside real-time art and procedural systems.</p><a class="text-link" href="about.html">More about me</a></div></div></section></main><script type="x-shader/x-fragment" id="frag-hero">precision highp float;
 
 uniform vec2  u_resolution;
 uniform float u_time;
@@ -829,7 +493,6 @@ void main() {
         <a href="mailto:xingyan@usc.edu" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
         <a href="https://www.linkedin.com/in/liu-xingyan-yolanda6" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
         <a href="https://yollienarae.itch.io" target="_blank" rel="noopener" aria-label="itch.io"><i class="fa-brands fa-itch-io"></i></a>
-        <a href="resume.html" aria-label="Resume"><i class="fa-solid fa-file-lines"></i></a>
       </div>
     </div>
     <div class="copyright">© 2026 Yolanda Liu · All rights reserved</div>

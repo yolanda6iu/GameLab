@@ -812,17 +812,17 @@ def build():
     </div>
     <pre class="code glsl" data-src="{s['shader']}"></pre>
     <span class="code-hint">scroll for the rest</span>
-    <textarea class="code-edit" data-editor="{s['shader']}" spellcheck="false" hidden></textarea>
+    <textarea class="code-edit" wrap="off" aria-label="GLSL source editor" data-editor="{s['shader']}" spellcheck="false" hidden></textarea>
     <div class="code-err" data-err="{s['shader']}" hidden></div>
   </div>
 </article>"""
 
     html = head("Shader Lab · Yolanda Liu, Technical Artist",
                 "Hand-written GLSL studies running live in the browser: volumetric fog, a Cook-Torrance PBR sphere, water, and a soap bubble.")
-    html += "<body>\n" + nav("", home=False)
+    html = html.replace("</head>", '<link rel="stylesheet" href="assets/css/shaderlab.css">\n</head>')
+    html += '<body class="shader-lab">\n' + nav("", home=False)
     html += f"""
 <header class="lab-hero">
-  <div class="gl-stage lab-hero-bg" aria-hidden="true"><canvas data-shader="frag-water" data-dpr="1"></canvas></div>
   <div class="wrap">
     <div class="crumbs"><a href="index.html">Home</a> / Shader Lab</div>
     <div class="eyebrow">Shader Lab</div>
@@ -833,6 +833,7 @@ def build():
       <a class="btn" href="index.html#work"><i class="fa-solid fa-layer-group"></i> Production work</a>
     </div>
   </div>
+  <div class="gl-stage lab-hero-bg" aria-hidden="true"><canvas data-shader="frag-water" data-dpr="1"></canvas></div>
 </header>
 
 <div class="wrap">

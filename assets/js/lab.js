@@ -5,6 +5,7 @@
    ========================================================================== */
 (() => {
   'use strict';
+  const isChinese = document.documentElement.lang === 'zh-CN';
 
   const KW = 'attribute|uniform|varying|const|precision|highp|mediump|lowp|if|else|for|while|return|break|continue|discard|void|struct|in|out|inout';
   const TY = 'float|int|bool|vec2|vec3|vec4|mat2|mat3|mat4|sampler2D';
@@ -61,7 +62,7 @@
         try {
           await navigator.clipboard.writeText(el.textContent.trim());
           const was = btn.innerHTML;
-          btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+          btn.innerHTML = '<i class="fa-solid fa-check"></i> ' + (isChinese ? '已复制' : 'Copied');
           setTimeout(() => { btn.innerHTML = was; }, 1600);
         } catch (e) { /* clipboard blocked; ignore */ }
       });
@@ -74,7 +75,7 @@
       const pre = wrap.querySelector('pre.glsl');
       const ta = wrap.querySelector(`[data-editor="${id}"]`);
       const err = wrap.querySelector(`[data-err="${id}"]`);
-      const canvas = document.querySelector(`canvas[data-shader="${id}"]`);
+      const canvas = wrap.closest('[data-study]')?.querySelector(`canvas[data-shader="${id}"]`);
       let timer = null;
 
       const setError = msg => {
@@ -91,14 +92,14 @@
           ta.hidden = false;
           pre.hidden = true;
           ta.style.height = Math.min(pre.scrollHeight || 480, 620) + 'px';
-          btn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> Reset';
+          btn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> ' + (isChinese ? '重置' : 'Reset');
           ta.focus();
         } else {
           // Reset back to the shipped shader
           ta.hidden = true;
           pre.hidden = false;
           setError(null);
-          btn.innerHTML = '<i class="fa-solid fa-pen"></i> Edit live';
+          btn.innerHTML = '<i class="fa-solid fa-pen"></i> ' + (isChinese ? '实时编辑' : 'Edit live');
           if (canvas && canvas.__gl) canvas.__gl.compile(pre.dataset.original);
         }
       });

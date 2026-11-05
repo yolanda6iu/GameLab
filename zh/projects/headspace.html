@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Headspace · Yolanda Liu，技术美术</title>
+<meta name="description" content="为 14 人 Unreal Engine 团队制作材质、编辑器工具与 Houdini 破碎流程。项目开发中。">
+<meta property="og:title" content="Headspace · Yolanda Liu，技术美术">
+<meta property="og:description" content="为 14 人 Unreal Engine 团队制作材质、编辑器工具与 Houdini 破碎流程。项目开发中。">
+<meta name="theme-color" content="#F2EEE6">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;&gt;&lt;rect width=&#x27;64&#x27; height=&#x27;64&#x27; fill=&#x27;%23F2EEE6&#x27;/&gt;&lt;text x=&#x27;32&#x27; y=&#x27;44&#x27; font-family=&#x27;Georgia,serif&#x27; font-size=&#x27;34&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;%23A8412A&#x27;&gt;YL&lt;/text&gt;&lt;/svg&gt;">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Inter:wght@300..600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/portfolio.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../../assets/css/languages.css">
+<link rel="alternate" hreflang="en" href="../../projects/headspace.html" data-language-alternate>
+<link rel="alternate" hreflang="zh-CN" href="headspace.html" data-language-alternate>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-text">Yolanda Liu<small>技术美术</small></span>
+    </a>
+    <a class="language-switch" href="../../projects/headspace.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="site-navigation"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="site-navigation">
+      <li class="has-menu"><a href="../index.html#work">项目</a><div class="menu"><div class="grp"><small>工具与程序化系统</small><a href="sdMaterialTool.html">AI 无缝材质生成器<span>Designer 插件 · PBR 材质工作流</span></a><a href="psAiToolkit.html">AI 创作工具集<span>Photoshop 工具 · 可编辑图层输出</span></a><a href="headspace.html">Headspace <em class="wip">开发中</em><span>编辑器工具 · 材质 · 破碎系统</span></a><a href="travelTrove.html">TravelTrove<span>AI 美术工作流 · UX 原型</span></a></div><div class="grp"><small>角色与动画</small><a href="littleWorld.html">Little World<span>共用骨架 · 歌唱表情 · VR</span></a><a href="noWayOut.html">No Way Out<span>3D 美术 · 动画 · 引擎集成</span></a></div><div class="grp"><small>材质、灯光与特效</small><a href="theFeeding.html">The Feeding<span>影视灯光 · 材质 · PCG</span></a><a href="rhythmEcho.html">Rhythm: Echo of the Disciple<span>节奏系统 · 响应式灯光</span></a><a href="bubbleFactory.html">Bubble Factory<span>风格化材质 · 玩法反馈</span></a></div><div class="grp"><small>玩法与交互</small><a href="riverOfForgetting.html">River of Forgetting<span>熬药系统 · 分支结局</span></a><a href="brokenStage.html">Broken Stage<span>双语解谜 · 叙事系统</span></a><a href="puppetMystery.html">Puppet Mystery<span>房间加载 · 解谜 · WebGL</span></a></div><div class="grp"><small>美术指导、戏剧与音频</small><a href="gravitas.html">Gravitas<span>原创配乐 · 音效 · 叙事</span></a><a href="theVillage.html">宝岛一村<span>妆造统筹</span></a><a href="theInsanity.html">你好疯子<span>服装设计 · 制作统筹</span></a></div></div></li>
+      <li><a href="../experience.html">工作经历</a></li>
+      <li><a href="../shaders.html">着色器实验室</a></li>
+      <li><a href="../skills.html">技能</a></li>
+      <li><a href="../about.html">关于我</a></li>
+      <li><a href="../resume.html">简历</a></li>
+      <li><a class="btn-nav" href="../resume.html#contact-top">联系</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero h-full">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html#work">作品</a> / <a href="../index.html#work-render">渲染与着色</a> / Headspace</div>
+    <span class="tag render">渲染与着色</span> <em class="wip">开发中</em>
+    <h1>Headspace</h1>
+    <p class="q">为 14 人 Unreal Engine 团队制作材质、编辑器工具与 Houdini 破碎流程。项目开发中。</p>
+    <div class="tags"><span class="tag">Unreal Engine 5.8</span><span class="tag">Houdini</span><span class="tag">Substrate</span><span class="tag">材质制作</span><span class="tag">RBD / Bullet</span><span class="tag">VEX</span><span class="tag">Niagara</span><span class="tag">Python 工具</span></div>
+  </div>
+  <div class="bg"><img src="../../assets/img/headspace/tearpath_path.jpg" alt="Headspace 主视觉"></div>
+</header>
+<div class="wrap">
+  <div class="facts"><div><small>职责</small><span>技术美术</span></div><div><small>团队</small><span>14 人</span></div><div><small>年份</small><span>2026 年 · 开发中</span></div><div><small>引擎</small><span>Unreal 5.8、Houdini、Blender、Python</span></div><div><small>项目课程</small><span>USC CTIN 594</span></div></div>
+  <div class="p-links"></div>
+  <div class="p-layout">
+    <aside class="toc">
+      <h4>本页目录</h4>
+      <ol><li><a href="#overview">项目概述</a></li><li><a href="#materials">材质 · 泪水路径</a></li><li><a href="#destruction">破碎系统 · 管线</a></li><li><a href="#mia-screen">破碎 · 屏幕崩解</a></li><li><a href="#piano">破碎 · 不可能的钢琴阶梯</a></li><li><a href="#challenges">挑战与解决方案</a></li></ol>
+      <div class="next-proj"><a href="noWayOut.html"><small>下一个项目</small>No Way Out →</a></div>
+    </aside>
+    <main class="p-content">
+      <div class="ta-box reveal"><h3><i class="fa-solid fa-bolt"></i> 项目亮点</h3><ul><li>材质：明确主材质与实例的使用规范，按设计任务分组参数</li><li>以烘焙网格数据驱动的半透明 Substrate 泪水材质</li><li>项目插件中的两款编辑器工具：根据样条生成、向网格烘焙</li><li>适用于 Houdini Apprentice 的破碎管线：OBJ + JSON → Python → Blender → Unreal</li><li>带定时释放波的 Bullet 玻璃破碎，验证误差不超过 0.001 mm</li><li>可行走的不可能钢琴阶梯：VEX 崩解、HLSL 溶解与逐级音符</li></ul></div>
+      
+<section class="p-sec" id="overview"><h2><span class="n">01</span>项目概述</h2>
+
+<p class="lead"><em>Headspace</em> 是使用 Unreal Engine 5.8 制作的叙事游戏，由 14 人团队在 USC CTIN 594 课程中开发。玩家跟随 Mia 进入她的内心世界：开场从眼睛沿泪水路径向外行走，每一幕都以一段记忆的崩解收尾。</p>
+<p>我担任团队的 <strong>技术美术</strong>，负责可调节的材质、编辑器工具，以及将 Houdini 动画导入 Unreal 的 <strong>破碎工作流</strong> 。目前的实例包括泪水路径、破碎屏幕和崩解的钢琴阶梯。</p>
+<div class="stat-row"><div><b>14</b><span>团队人数</span></div><div><b>2</b><span>负责系统：材质与破碎</span></div><div><b>2</b><span>已交付团队的编辑器工具</span></div><div><b>0.001 mm</b><span>Houdini → Unreal 最大误差</span></div></div>
+<figure class="fig reveal"><img src="../../assets/img/headspace/tearpath_eye.jpg" alt="&lt;b&gt;入口。&lt;/b&gt; 玩家从眼睛下方出发，沿泪水路径进入内心世界。" width="1600" height="900" loading="lazy"><figcaption><b>入口。</b> 玩家从眼睛下方出发，沿泪水路径进入内心世界。</figcaption></figure>
+<p class="note">项目持续开发中：更多材质和第三幕的破碎效果仍在制作。角色与眼睛目前使用团队美术流程中的占位资产。</p>
+
+</section>
+<section class="p-sec" id="materials"><h2><span class="n">02</span>材质 · 泪水路径</h2>
+
+<p>我将着色逻辑集中在 <strong>主材质</strong> 中，通过材质实例开放视觉控制。泪水路径还使用编辑器工具准备的网格数据，让关卡设计师调整形状时无需重建材质设置。</p>
+<p>泪水需要在不同距离下保持可辨识，沿坡面流动，在陡峭脸颊上形成水珠，从边缘落成瀑布，并对玩家脚步产生涟漪；这些都不依赖流体模拟。</p>
+<figure class="fig reveal"><video src="../../assets/img/headspace/tearpath_walk.mp4" poster="../../assets/img/headspace/tearpath_walk_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>实机展示：沿泪水路径行走。脚步留下环形涟漪，水流向下，高光沿水面移动。</figcaption></figure>
+<div class="gallery g3  reveal" style="--ar:16/9"><figure><img src="../../assets/img/headspace/tearpath_cheek.jpg" alt="陡峭脸颊：拉长的流动波纹与滑落水珠" width="1600" height="900" loading="lazy"><figcaption>陡峭脸颊：拉长的流动波纹与滑落水珠</figcaption></figure><figure><img src="../../assets/img/headspace/tearpath_waterfall.jpg" alt="路径边缘形成的瀑布" width="1600" height="900" loading="lazy"><figcaption>路径边缘形成的瀑布</figcaption></figure><figure><img src="../../assets/img/headspace/tearpath_preview.jpg" alt="水面与岸边交界的轮廓线" width="1600" height="900" loading="lazy"><figcaption>水面与岸边交界的轮廓线</figcaption></figure></div>
+<h3>主材质</h3>
+<p><code>M_TearPath_Tear</code> 使用半透明 <strong>Substrate</strong> Slab，并以有色透射表现水体：光线穿过深水时染上红色，浅水保持清透。材质图由九个小型 HLSL 自定义节点组成，每个节点负责一项物理属性，便于独立阅读、测试和复用。从左到右依次为：</p>
+<div class="mgraph reveal"><div class="col"><small>输入</small><div class="mnode "><b>TexCoord 0 · 1</b><span>流向 × 速度 · 深度、坡度</span></div><div class="mnode fn"><b>TearFilm_<wbr>Masks</b><span>UV2/UV3 → 水滴、岸边、瀑布、进度</span></div><div class="mnode "><b>MPC Contact0–3</b><span>脚步 XYZ + 时间、ContactClock</span></div><div class="mnode "><b>WorldPosition · Time</b><span>图案坐标空间与动画</span></div><div class="mnode "><b>SceneDepth · PixelDepth</b><span>水面与岸边接触</span></div></div><div class="col"><small>表面</small><div class="mnode fn"><b>TearFilm_<wbr>Waves</b><span>水流、水珠、涟漪、水滴 → 梯度、环形能量、水珠遮罩</span></div><div class="mnode fn"><b>TearFilm_<wbr>NormalWS</b><span>梯度 → 世界空间法线；瀑布段转为竖直方向</span></div><div class="mnode fn"><b>TearFilm_<wbr>Roughness</b><span>深水与边缘粗糙度；水珠更光滑</span></div><div class="mnode fn"><b>TearFilm_<wbr>Transmittance</b><span>颜色随深度增强</span></div></div><div class="col"><small>覆盖与边缘</small><div class="mnode fn"><b>TearFilm_<wbr>Coverage</b><span>深度渐隐 × Opacity，叠加涟漪与水珠</span></div><div class="mnode fn"><b>TearFilm_<wbr>SilhouetteBand</b><span>岸边色带 + 基于深度的接触边缘</span></div><div class="mnode sw"><b>ShowSilhouette</b><span>静态开关；唯一会触发重新编译的控制项</span></div><div class="mnode fn"><b>TearFilm_<wbr>CoverageWithSilhouette</b><span>最终权重；交界处柔化</span></div><div class="mnode fn"><b>TearFilm_<wbr>RefractionByCoverage</b><span>薄水层处的 IOR 渐变至 1</span></div></div><div class="col"><small>Substrate 输出</small><div class="mnode out"><b>TransmittanceToMFP</b><span>颜色 → 平均自由程</span></div><div class="mnode out"><b>Slab BSDF</b><span>法线、粗糙度、MFP、乳浊散射</span></div><div class="mnode out"><b>Substrate Weight</b><span>Slab × 覆盖率</span></div><div class="mnode out"><b>Front Material · Refraction</b><span>半透明有色透射</span></div></div></div>
+<div class="code-wrap full reveal"><div class="code-bar"><b>TearFilm 着色器</b><span>HLSL · 自定义节点</span></div><pre class="code">// TearFilm_Waves (excerpt). One custom node:
+// returns float4(dh/dx, dh/dy, ring energy, bead mask)
+
+// soft expanding ring: height + radial derivative, fading with age
+float2 ring(float r, float age, float spd, float lam, float life) {
+  if (age &lt;= 0.0 || age &gt;= life) return float2(0, 0);
+  float front = spd * age;   float w = lam * (0.8 + 0.9 * age);
+  float x = r - front;       float env = exp(-(x * x) / (w * w));
+  float a = 1.0 - age / life;  a *= a;
+  a *= 1.0 / (1.0 + front * 0.035) * smoothstep(0.0, 0.025, age);
+  float k = 6.2831853 / lam; float s = sin(k * x); float c = cos(k * x);
+  return float2(env * s * a,
+                (env * k * c + s * env * (-2.0 * x / (w * w))) * a);
+}
+
+// 1) two-phase flow map: two copies of the wave field,
+//    offset by half a cycle and cross-faded, so it never smears
+float ph0 = frac(Tm / FlowCycle);  float ph1 = frac(Tm / FlowCycle + 0.5);
+float w0  = 1.0 - abs(1.0 - 2.0 * ph0);
+float2 vel = dir * spd * FlowSpeed;             // dir, spd from UV0
+
+// 3) footstep ripples from the parameter collection,
+//    only on the path, never on the waterfall
+float4 cs[4] = { C0, C1, C2, C3 };
+for (int i = 0; i &lt; 4; i++) {
+  float  age = CC - cs[i].w;
+  float2 dv  = RealP.xy - cs[i].xy;  float r = length(dv) + 0.001;
+  float  zk  = (1.0 - smoothstep(12.0, 28.0, abs(RealP.z - cs[i].z)))
+             * (1.0 - VC.b);
+  float2 rw  = ring(r, age, RippleSpeed, RippleWavelength, RippleLife);
+  g += (dv / r) * rw.y * RippleHeight * zk;
+}
+
+// TearFilm_Transmittance: shallow stays clear, deep takes the tint
+float d = UV1.x * 10.0;
+return lerp(float3(1, 1, 1), Tint, saturate(d / TintDepth));
+
+// TearFilm_RefractionByCoverage: no distortion where there is no water
+return lerp(1.0, IOR, saturate(Cov * 2.0));
+</pre></div>
+<h3>参数设计</h3>
+<p>我按颜色、水流、脚步响应等任务分组控制项，适用时使用厘米与秒作为单位。下表对照主材质默认值与游戏中红色材质实例的参数：</p>
+<div class="ptable-wrap reveal"><table class="ptable"><thead><tr><th>参数</th><th style="text-align:right">主材质</th><th style="text-align:right">MI_Red</th><th>作用</th></tr></thead><tbody><tr class="g"><td colspan="4">1 · 水流</td></tr><tr><td class="p">FlowSpeed</td><td class="v">16</td><td class="v mi">38</td><td class="d">表面图案沿路径移动的速度（cm/s）</td></tr><tr><td class="p">FlowCycle</td><td class="v">3</td><td class="v mi">2.2</td><td class="d">流向贴图的单次循环时长（s）；2–4 可减少脉动与拖抹</td></tr><tr><td class="p">FlowTiling</td><td class="v">38</td><td class="v mi same">38</td><td class="d">波纹图案尺寸（cm）</td></tr><tr><td class="p">Stretch</td><td class="v">0.42</td><td class="v mi">0.30</td><td class="d">沿流向的拉伸；数值越小，条纹越长</td></tr><tr class="key"><td class="p">FlowHeight</td><td class="v">0.9</td><td class="v mi">1.1</td><td class="d">水流波纹强度：平静或活跃</td></tr><tr><td class="p">FallBoost</td><td class="v">1.5</td><td class="v mi same">1.5</td><td class="d">陡坡处额外增加的波纹强度</td></tr><tr><td class="p">NormalStrength</td><td class="v">12</td><td class="v mi">6</td><td class="d">整体凹凸强度；越低越接近光滑玻璃</td></tr><tr class="g"><td colspan="4">2 · 泪珠</td></tr><tr><td class="p">BeadSpacing</td><td class="v">34</td><td class="v mi same">34</td><td class="d">水珠轨道间距（cm）</td></tr><tr><td class="p">BeadSpeed</td><td class="v">28</td><td class="v mi same">28</td><td class="d">滑动速度（cm/s），每条轨道带随机变化</td></tr><tr class="key"><td class="p">BeadDensity</td><td class="v">0.45</td><td class="v mi">0.12</td><td class="d">生成水珠的位置占比；0 表示不生成</td></tr><tr><td class="p">BeadSize</td><td class="v">2.4</td><td class="v mi same">2.4</td><td class="d">水珠半径（cm）</td></tr><tr><td class="p">BeadHeight</td><td class="v">0.10</td><td class="v mi">0.035</td><td class="d">水珠凸起强度</td></tr><tr class="g"><td colspan="4">3 · 涟漪</td></tr><tr><td class="p">RippleSpeed</td><td class="v">16</td><td class="v mi">22</td><td class="d">圆环扩散速度（cm/s）</td></tr><tr><td class="p">RippleWavelength</td><td class="v">7</td><td class="v mi">6</td><td class="d">波环间距（cm）</td></tr><tr><td class="p">RippleLife</td><td class="v">4</td><td class="v mi">0.8</td><td class="d">涟漪持续时间（s）</td></tr><tr class="key"><td class="p">RippleHeight</td><td class="v">0.04</td><td class="v mi">0.14</td><td class="d">脚步涟漪的明显程度</td></tr><tr class="g"><td colspan="4">4 · 环境水滴</td></tr><tr><td class="p">DripCell</td><td class="v">110</td><td class="v mi same">110</td><td class="d">水滴生成网格尺寸（cm）</td></tr><tr><td class="p">DripInterval</td><td class="v">6.5</td><td class="v mi same">6.5</td><td class="d">每个网格中两次落滴的平均间隔（s）</td></tr><tr class="key"><td class="p">DripDensity</td><td class="v">0.35</td><td class="v mi">0.15</td><td class="d">产生水滴的网格占比；0 表示关闭</td></tr><tr><td class="p">DripHeight</td><td class="v">0.03</td><td class="v mi">0.012</td><td class="d">落滴波环强度</td></tr><tr class="g"><td colspan="4">5 · 外观</td></tr><tr class="key"><td class="p">Opacity</td><td class="v">0.85</td><td class="v mi">0.5</td><td class="d">水膜基础覆盖率：控制透明程度</td></tr><tr class="key"><td class="p">Tint</td><td class="v">0.93 0.86 0.84</td><td class="v mi">0.95 0.72 0.72</td><td class="d">光线穿过水体后的颜色：控制红色程度</td></tr><tr><td class="p">TintDepth</td><td class="v">12</td><td class="v mi same">12</td><td class="d">Tint 达到完整强度的深度（cm）</td></tr><tr><td class="p">MilkyScatter</td><td class="v">0.018 0.013 0.012</td><td class="v mi">0.30 0.07 0.07</td><td class="d">水体漫散射颜色；越亮越乳浊</td></tr><tr><td class="p">Clarity</td><td class="v">12</td><td class="v mi">1</td><td class="d">散射距离倍率；越低越浓稠</td></tr><tr><td class="p">EdgeFade</td><td class="v">1.2</td><td class="v mi same">1.2</td><td class="d">浅水边缘的柔化范围（约以 cm 计）</td></tr><tr><td class="p">Rough / EdgeRough</td><td class="v">0.035 / 0.12</td><td class="v mi same">0.035 / 0.12</td><td class="d">深水与边缘的粗糙度</td></tr><tr><td class="p">IOR</td><td class="v">1.33</td><td class="v mi same">1.33</td><td class="d">折射率；在薄水层处自动减弱</td></tr><tr class="g"><td colspan="4">6 · 轮廓</td></tr><tr><td class="p">ShowSilhouette</td><td class="v">true</td><td class="v mi same">true</td><td class="d">静态开关：唯一触发重新编译的参数</td></tr><tr><td class="p">SilhouetteColor</td><td class="v">0.32 0.025 0.035</td><td class="v mi same">相同</td><td class="d">轮廓颜色</td></tr><tr><td class="p">SilhouetteWidth</td><td class="v">0.14</td><td class="v mi">0.18</td><td class="d">色带宽度，以水面半宽的比例表示</td></tr><tr><td class="p">SilhouetteOpacity</td><td class="v">0.92</td><td class="v mi same">0.92</td><td class="d">轮廓强度</td></tr></tbody></table></div>
+<figure class="fig reveal"><img src="../../assets/img/headspace/mat_preview.jpg" alt="&lt;b&gt;MI_TearPath_Tear_Red&lt;/b&gt; 在实例编辑器中的预览。参数修改即时更新，无需重新编译，也不改动主材质。" width="888" height="661" loading="lazy"><figcaption><b>MI_TearPath_Tear_Red</b> 在实例编辑器中的预览。参数修改即时更新，无需重新编译，也不改动主材质。</figcaption></figure>
+<p>团队使用规范：只调整实例，不修改主材质；其他房间新建实例（<code>MI_TearPath_Tear_&lt;Variant&gt;</code>）；水膜较薄时自动减弱折射；由于轮廓读取场景深度，保持速度输出关闭。我还编写了团队指南，提供 <em>常用调节方案</em> ，例如更透明、更红、更平静或加强脚步，让美术指导无需打开材质图也能调整效果。</p>
+<h3>将数据存入网格</h3>
+<p>泪水网格在空余 UV 通道中存储流向与遮罩数据，让同一材质适用于路径、瀑布和其他已准备数据的水面网格：</p>
+<div class="code-list"><div><code>UV0</code><p>流向 × 速度（世界 XY）。驱动双相流向贴图，让图案始终向下游移动。</p></div><div><code>UV1.x · UV1.y</code><p>水深与坡度。深度控制覆盖率、颜色与粗糙度；坡度启用水珠并增强波纹。</p></div><div><code>UV2.x · UV2.y</code><p>岸边与瀑布遮罩。岸边控制柔化边缘和轮廓；瀑布使流向转为竖直，并在下缘渐隐。</p></div><div><code>UV3.x · UV3.y</code><p>水滴遮罩与瀑布进度，用于环境落滴和底部渐隐。</p></div><div><code>MPC_TearPath_Interaction</code><p>Contact0–3 = XYZ + 时间，由蓝图在脚触水时写入。材质最多绘制四组扩散圆环。</p></div></div>
+<div class="toolbox reveal">
+<span class="toolbox-tag">编辑器工具</span>
+<h3>Headspace Tools：生成网格数据的插件</h3>
+<p>我编写了 <strong>Headspace Tools</strong> ，在 Unreal 中准备网格数据。项目插件在 Tools 菜单与 Actor 右键菜单中加入 <em>Tear Path</em> 分组，基于 Unreal 的 Python 脚本功能与 <strong>Geometry Script</strong>。插件随项目通过 Perforce 分发。</p>
+<div class="code-list"><div><code>HeadspaceTools.uplugin</code><p>声明依赖项（PythonScriptPlugin、GeometryScripting），让编辑器自动启用。</p></div><div><code>Content/Python/init_unreal.py</code><p>在编辑器启动时运行并注册菜单。</p></div><div><code>Content/Python/tearpath_tools.py</code><p>两款工具。每次点击菜单都会重新加载模块，让团队无需重启编辑器即可使用修复后的版本。</p></div></div>
+<div class="code-wrap full reveal"><div class="code-bar"><b>菜单注册</b><span>Python · tearpath_tools.py</span></div><pre class="code"># init_unreal.py runs automatically from the plugin&#x27;s Content/Python
+import tearpath_tools
+tearpath_tools.register_menus()
+
+# tearpath_tools.py: each click reloads the module, so fixes land live
+_CMD = (&quot;import importlib, tearpath_tools; &quot;
+        &quot;importlib.reload(tearpath_tools); tearpath_tools.%s()&quot;)
+_ENTRIES = [
+    (&#x27;TearPathBuild&#x27;, &#x27;Build Tear Path From Spline&#x27;,
+     &#x27;Select BP_TearPath_Tears, then click...&#x27;, &#x27;build_selected&#x27;),
+    (&#x27;TearPathBake&#x27;,  &#x27;Bake Tear Data Onto Mesh&#x27;,
+     &#x27;Select a Static Mesh Actor...&#x27;,           &#x27;bake_selected&#x27;),
+]
+
+def register_menus():
+    menus = unreal.ToolMenus.get()
+    for menu_name in (&#x27;LevelEditor.MainMenu.Tools&#x27;,
+                      &#x27;LevelEditor.ActorContextMenu&#x27;):
+        menu = menus.extend_menu(menu_name)
+        menu.add_section(&#x27;TearPath&#x27;, &#x27;Tear Path&#x27;)
+        for name, label, tip, fn in _ENTRIES:
+            e = unreal.ToolMenuEntry(
+                name=name, type=unreal.MultiBlockType.MENU_ENTRY)
+            e.set_label(label); e.set_tool_tip(tip)
+            e.set_string_command(
+                unreal.ToolMenuStringCommandType.PYTHON, &#x27;&#x27;, _CMD % fn)
+            menu.add_menu_entry(&#x27;TearPath&#x27;, e)
+    menus.refresh_all_widgets()
+</pre></div>
+<h3>工具 1 · 根据样条生成泪水路径</h3>
+<p>关卡设计师编辑样条（控制点的 Y 缩放表示局部宽度）后点击一次，工具约十秒内完成：</p>
+<ol class="steps"><li><b>采样样条</b> 每隔 10 cm 采样，通过 BVH 将采样点垂直投射到 <em>未经雕刻的</em> 原始地面，因此反复生成不会不断挖深。</li><li><b>求解水位</b> 保证从起点到终点只会向下流；若控制点放在上坡处，就挖出更深的河道。</li><li><b>雕刻地面</b> 以 smooth-min 切出河道，以 smooth-max 隆起柔和堤岸，然后写出河床网格。</li><li><b>生成泪水水膜网格</b> 将流向、深度、坡度、岸边、水滴与瀑布数据写入 UV0–UV3，再将样条贴合到新地面。</li></ol>
+<div class="code-wrap full reveal"><div class="code-bar"><b>根据样条生成泪水路径</b><span>Python · Geometry Script</span></div><pre class="code"># Build Tear Path From Spline (excerpt)
+
+# sample every 10 cm; point scale Y = local width
+pts = _sample_spline(spline, HW, 10.0)
+# always read the UNCARVED base ground, so a rebuild never digs deeper
+base_dm = _dm_from_static_mesh(base)
+bvh = base_dm.build_bvh_for_mesh()        # Geometry Script BVH
+
+def base_height(x, y):                    # ray straight down
+    lp = xf.inverse_transform_location(unreal.Vector(x, y, 0))
+    hit = base_dm.find_nearest_ray_intersection_with_mesh(
+        bvh, unreal.Vector(lp.x, lp.y, 1e5), down, qopt)
+    return xf.transform_location(hit.hit_position).z if hit.hit else None
+
+# water level: ground at the centre minus the groove, never climbing
+z = [g.bilinear(T, p[&#x27;x&#x27;], p[&#x27;y&#x27;]) - groove for p in pts]
+for k in range(1, len(z)):
+    z[k] = min(z[k], z[k - 1])            # uphill point = deeper cut
+
+# carve: smooth-min into the channel, smooth-max up into soft levees
+F = smax(smin(t, V, 40.0), lev, 14.0)
+
+# film mesh: every vertex carries the data the material reads
+uv0.append((tx * sp, ty * sp))                        # flow × speed
+uv1.append((clamp(depth / 10.0, -0.3, 1.0), fall))    # depth, steep
+uv2.append((clamp(1.0 - rw, 0.0, 1.0), 0.0))          # shore, fall
+uv3.append((drip, 0.0))                               # drip, progress
+</pre></div>
+<h3>工具 2 · 向网格烘焙泪水数据</h3>
+<p>对于美术手工建模的水体，例如水池、水洼或另一段瀑布，第二款工具可以将同样的数据烘焙到 <em>任意</em> 静态网格，让它们也能使用该材质，无需手绘遮罩：</p>
+<ol class="steps"><li><b>岸边：</b> 沿网格边运行 Dijkstra 算法，计算每个顶点到开放边界的测地距离。</li><li><b>深度：</b> 从每个顶点向下进行射线检测，忽略水面自身，测量到下方物体的距离。</li><li><b>流向与瀑布：</b> 从顶点法线求出下坡方向，在平地上可混合参考样条的方向；坡度超过约 70° 的面标记为瀑布。</li><li><b>非破坏性：</b> 写出一个 <code>*_TearBaked</code> 副本并赋予红色材质实例，始终保留原始网格。</li></ol>
+<div class="code-wrap full reveal"><div class="code-bar"><b>向网格烘焙泪水数据</b><span>Python · 编辑器脚本</span></div><pre class="code"># Bake Tear Data Onto Mesh (excerpt): any water mesh an artist models
+
+# 1. shore: geodesic distance to the open boundary (Dijkstra on edges)
+for (u, v), cnt in edges.items():
+    if cnt == 1:                          # used by one triangle = edge
+        for x in (u, v):
+            dist[x] = 0.0; heapq.heappush(heap, (0.0, x))
+while heap:
+    dcur, u = heapq.heappop(heap)
+    for v in nbr[u]:
+        nd = dcur + length(W[u] - W[v])
+        if nd &lt; dist[v]:
+            dist[v] = nd; heapq.heappush(heap, (nd, v))
+
+# 2. depth: trace down to whatever is underneath, ignoring the water
+hit = unreal.SystemLibrary.line_trace_single(
+    world, p + up * 0.5, p - up * 400.0, ..., ign, ...)
+
+# 3. flow: downhill from the normal; flat parts follow a guide spline
+sl  = hor / max(abs(nz), 0.05)                     # slope
+wgt = clamp((sl - 0.05) / 0.3, 0.0, 1.0)           # gravity vs spline
+fall.append(clamp((sl - 0.38) / 0.35, 0.0, 1.0))   # beads, FallBoost
+wf.append(clamp((0.45 - abs(nz)) / 0.2, 0.0, 1.0)) # &gt; ~70° = waterfall
+
+# 4. write a *_TearBaked copy (original untouched), assign the red MI
+</pre></div>
+</div>
+
+</section>
+<section class="p-sec" id="destruction"><h2><span class="n">03</span>破碎系统 · 管线</h2>
+
+<p>每一幕都以一段记忆的崩解结束。我选择 <strong>在 Houdini 中制作运动，再以烘焙动画在 Unreal 中播放</strong>，既能精确控制节奏，也无需在游戏运行时进行破碎模拟。</p>
+<h3>Houdini Apprentice → Blender → Unreal</h3>
+<p>我使用 <strong>Houdini Apprentice</strong> 许可证，无法直接导出 Unreal 通常需要的 FBX 或蒙皮动画。我围绕 Apprentice <em>支持导出的数据</em> 搭建流程，其余由 Python 与 Blender 完成，无需为项目额外购买许可证：</p>
+<div class="flow reveal"><div><small>Houdini</small><b>破碎与模拟</b><span>每块碎片保留稳定名称；静止姿态导出为 OBJ，每帧各碎片的 4 × 4 变换矩阵导出为 JSON</span></div><div><small>Python</small><b>生成骨架</b><span>一根根骨骼，每块碎片对应一根骨骼，100% 刚性权重；将逐帧数据写为骨骼动画，输出带蒙皮的 glTF</span></div><div><small>检查</small><b>验证</b><span>从文件重放蒙皮结果，与 Houdini 几何体对照；为团队输出正视图逐帧对照图</span></div><div><small>Blender</small><b>格式桥接</b><span>打开蒙皮文件；当 Unreal 的 glTF 导入出现问题时，转为 FBX</span></div><div><small>Unreal</small><b>播放</b><span>骨骼网格 + 动画；触发时替换完整网格</span></div></div>
+<p>统一输出是 <strong>每块碎片由一根骨骼以刚性权重驱动的骨骼网格</strong>，将碎片整合在一个骨骼网格中，无需运行时破碎物理，可由任意玩法事件触发。实施前，我先完成可行性研究，按幕确定 Houdini 的使用范围：</p>
+<div class="code-list"><div><code>第一幕 · Mia 屏幕</code><p>玻璃破碎与指定时序 → 烘焙骨骼动画。 <b>已完成。</b></p></div><div><code>第二幕 · 钢琴阶梯</code><p>完整琴键、编排式崩解 → 烘焙骨骼动画，配合溶解、局部灯光与逐级音符。 <b>已完成。</b></p></div><div><code>第三幕 · 多组屏幕</code><p>复用第一幕破碎，以错开时序组织 → 性能测试后使用刚体 VAT。 <b>制作中。</b></p></div></div>
+
+</section>
+<section class="p-sec" id="mia-screen"><h2><span class="n">04</span>破碎 · 屏幕崩解</h2>
+
+<p>LED 墙显示“MIA”。Mia 认出自己，冲击击中 <strong>I</strong>，裂纹向外扩散，屏幕坍落到地面，显露下一段记忆。共 64 块碎片、120 帧、24 fps。核心挑战是 <strong>让可信的玻璃破碎准确服务于叙事节拍</strong>。</p>
+<figure class="fig reveal"><video src="../../assets/img/headspace/mia_shatter.mp4" poster="../../assets/img/headspace/mia_shatter_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>Unreal 5.8 中同时播放两个展示版本：裂纹显现与闪烁、“I”处的撞击、Niagara 火花与玻璃粉尘，最后播放烘焙坍落。左侧碎片留在地面，右侧碎片下沉消失。</figcaption></figure>
+<h3>Houdini 模拟与释放时序</h3>
+<ol class="steps"><li><b>准备。</b> 导入 160 × 90 cm 面板，转换为米，保留逐面 UV，焊接成封闭薄板以便切割。</li><li><b>破碎。</b> RBD Material Fracture 使用玻璃模式：从“MIA”中心生成放射裂纹，得到 64 块平面碎片。</li><li><b>释放波。</b> 所有碎片初始冻结（<code>active = 0</code>）。Wrangle 为每块计算释放时间：1.45 s + 距撞击点每米增加 1.6 s，再加 0.12 s 随机扰动，使裂纹前沿向外传播。</li><li><b>撞击。</b> 隐藏球体于 1.45 s 从背后穿过“I”。使用移动碰撞体施加真实冲击，因为冻结碎片不会保留初始速度。</li><li><b>求解。</b> RBD Bullet Solver，20 个子步；玻璃密度 2500 kg/m³，弹性 0.3，摩擦 0.6；地面位于屏幕中心下方 1 m。</li></ol>
+<div class="code-list"><div><code>关键帧碎片运动不够可信</code><p>初版用 VEX 移动碎片，后改为 Bullet 模拟，仅通过时序控制整体方向。</p></div><div><code>Glue 未能固定面板</code><p>Glue 只将碎片彼此连接，未固定到世界，导致面板整体掉落；因此改用定时激活。</p></div><div><code>碎片在第一帧爆开</code><p>Bullet 默认 2 cm 的碰撞边距与凸包收缩超过 1 cm 玻璃厚度的一半；两者均改为 0.5 mm。</p></div><div><code>外壳将玻璃挤出</code><p>作为碰撞体时，它生成了包围整片玻璃的凸包。移除后，整个屏幕才能正常坍落。</p></div></div>
+<h3>针对屏幕的导出修正</h3>
+<figure class="fig reveal"><img src="../../assets/img/headspace/mia_verify.jpg" alt="&lt;b&gt;逐帧精度验证。&lt;/b&gt; 直接从导出文件渲染八个时刻的正视图；每块碎片与 Houdini 的误差均在 0.001 mm 内。" width="1800" height="717" loading="lazy"><figcaption><b>逐帧精度验证。</b> 直接从导出文件渲染八个时刻的正视图；每块碎片与 Houdini 的误差均在 0.001 mm 内。</figcaption></figure>
+<p>玻璃上的图像带来两个特殊问题：Houdini 的顺时针顶点绕序使导出后表面内外颠倒；破碎边缘噪声使裂纹沿线的图像产生最多 7% 的偏移。转换器反转绕序，并根据位置重新投射正面 UV，使完整与破碎网格切换时图像连续。</p>
+<h3>材质与特效：一张遮罩，四种用途</h3>
+<p>裂纹遮罩从真实碎片轮廓生成，因此完整屏幕上绘制的裂纹与后续分离位置严格对应。 <code>M_MiaScreen_LED</code> 通过一个 HLSL 自定义节点读取它：</p>
+<div class="gallery g4  reveal" style="--ar:16/9"><figure><img src="../../assets/img/headspace/mia_mask_r.jpg" alt="R · 裂纹线" width="700" height="394" loading="lazy"><figcaption>R · 裂纹线</figcaption></figure><figure><img src="../../assets/img/headspace/mia_mask_g.jpg" alt="G · 从撞击点开始的显现顺序" width="700" height="394" loading="lazy"><figcaption>G · 从撞击点开始的显现顺序</figcaption></figure><figure><img src="../../assets/img/headspace/mia_mask_b.jpg" alt="B · 碎片编号" width="700" height="394" loading="lazy"><figcaption>B · 碎片编号</figcaption></figure><figure><img src="../../assets/img/headspace/mia_mask_a.jpg" alt="A · 损伤光晕" width="700" height="394" loading="lazy"><figcaption>A · 损伤光晕</figcaption></figure></div>
+<div class="flow reveal"><div><small>0–1.45 s</small><b>裂纹扩散</b><span>完整屏幕上 CrackProgress 从 0 → 1.25，FlickerAmount 从 0 → 0.8</span></div><div><small>1.45 s</small><b>实际作用</b><span>Niagara：40 个电火花、220 块翻滚玻璃碎屑，以及持续 2.5 s 的闪光粉尘</span></div><div><small>1.45–2.95 s</small><b>屏幕熄灭</b><span>碎片上的 ScreenPower 从 1 渐变至 0.15</span></div><div><small>1.45–5 s</small><b>坍落</b><span>播放烘焙模拟；可选下沉并隐藏的版本</span></div></div>
+<p>整个事件由一次蓝图调用 <code>StartShatter</code>驱动，关卡设计可在任意玩法节点触发。我制作了并排展示两个版本的展示关卡，供团队比较与投票。</p>
+
+</section>
+<section class="p-sec" id="piano"><h2><span class="n">05</span>破碎 · 不可能的钢琴阶梯</h2>
+
+<p>第二幕转入第三幕时，Mia 攀爬一座由琴键构成、无法逃离的阶梯，每一步都会奏响音符。到达顶端时，她的恐惧达到峰值，整个结构爆散并消融为白色，从黑暗走向虚无。这里的挑战与屏幕相反： <strong>让崩解服从音乐与情绪的节奏</strong>。</p>
+<div class="stat-row"><div><b>78</b><span>完整琴键：52 白键、26 黑键</span></div><div><b>52</b><span>级台阶，无平台</span></div><div><b>88</b><span>钢琴音符，每键对应一个</span></div><div><b>10 s</b><span>事件时长，4.3 s 达到高潮</span></div></div>
+
+
+<figure class="fig reveal"><video src="../../assets/img/headspace/piano_collapse.mp4" poster="../../assets/img/headspace/piano_intact.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>从“不可能视角”录制的 Houdini Flipbook：旋律、恐惧、爆散，随后缓慢漂浮。</figcaption></figure>
+<div class="gallery g3  reveal" style="--ar:960/452"><figure><img src="../../assets/img/headspace/piano_intact.jpg" alt="唯一能使阶梯形成闭环的视角" width="960" height="452" loading="lazy"><figcaption>唯一能使阶梯形成闭环的视角</figcaption></figure><figure><img src="../../assets/img/headspace/piano_burst.jpg" alt="爆散从 Mia 所在位置开始，黑键先行" width="960" height="452" loading="lazy"><figcaption>爆散从 Mia 所在位置开始，黑键先行</figcaption></figure><figure><img src="../../assets/img/headspace/piano_scatter.jpg" alt="阻力逐渐减慢琴键，使其悬停空中" width="960" height="452" loading="lazy"><figcaption>阻力逐渐减慢琴键，使其悬停空中</figcaption></figure></div>
+
+<h3>设计可行走的不可能空间</h3>
+<div class="code-list"><div><code>不可能的闭环</code><p>四段阶梯分别由 15 / 5 / 5 / 15 个琴键组成，以三键扇形转角连接：共 52 级，没有平台或平坦区域。每一步都向上，却形成闭环；这一错觉只在展示相机中成立，使用 FOV 7.5 的长焦视角对齐闭合缺口。</p></div><div><code>真实琴键</code><p>采用真实钢琴比例与材质：木质键身覆象牙色键面，乌木黑键按真实的 C 音阶排列置于其上，使阶梯本身成为键盘。氛围由灯光塑造，而非改变网格颜色。</p></div><div><code>使用完整琴键</code><p>琴键不再细分破碎，黑白键均作为完整块体脱离，视觉更清晰，也降低了成本。</p></div><div><code>按实际尺度制作</code><p>在 Houdini 中按放大的琴键建模（阶高 7 cm、踏面 30 cm、长度 1.5 m），在 Unreal 中放大 2.5 倍，让每个琴键恰好成为 165 cm 角色的一步台阶。</p></div></div>
+
+<h3>Houdini：程序化生成与运动编排</h3>
+<p>所有内容位于同一几何体网络。Python SOP 生成闭环结构，包括象牙色键面、木质键身与上方黑键；每个琴键成为一个 Packed Piece，记录碎片编号、台阶编号及黑白键标记，再由单个 Wrangle 驱动全部运动：</p>
+<div class="flow reveal"><div><small>0.3–3.1 s</small><b>旋律</b><span>琴键沿阶梯依次下压 3.5 cm，像正在演奏音阶</span></div><div><small>2.4–4.3 s</small><b>恐惧</b><span>琴键向 Mia 收拢、颤动并跳起，强度逐渐逼近峰值</span></div><div><small>4.3 s</small><b>高潮</b><span>所有琴键以 5–13 m/s 远离 Mia 爆散，伴随混乱旋转；黑键稍早释放，速度为 1.35 倍</span></div><div><small>4.3 s →</small><b>虚无</b><span>指数阻力使琴键减速、悬停、漂移与旋转，而非落下</span></div></div>
+<div class="code-wrap full reveal"><div class="code-bar"><b>钢琴崩解</b><span>VEX · 解析运动，无需模拟</span></div><pre class="code">// Point wrangle on the packed keys. One point = one key piece.
+// Four beats, all driven by time and each key&#x27;s distance from Mia.
+
+float d  = length(P0 - mia);
+float tb = chf(&quot;peak&quot;) + d * chf(&quot;peak_spread&quot;)          // release wave spreads from Mia
+         - isblack * chf(&quot;black_lead&quot;)                    // black keys break first
+         + (rand(key * 7 + 1) - 0.5) * 0.06;             // small per-key jitter
+float tc = min(T, tb);                                    // pre-release effects freeze at release
+
+// 1. Melody: keys press down in order along the stair, like a phrase being played
+float tn = chf(&quot;melody_start&quot;) + chf(&quot;melody_len&quot;) * u * (1.3 - 0.3 * u);
+press    = sin(a / 0.35 * PI) * (a &lt; 0.08 ? 1 : exp(-(a - 0.08) * 6));
+
+// 2. Dread: the structure rattles, black keys hop, everything contracts toward Mia
+off += (noise(tc * 23, key) - 0.5) * 2 * chf(&quot;rattle&quot;) * dr2;
+off += (mia - P0) * chf(&quot;contract&quot;) * dr2;
+
+// 3 + 4. Burst away from Mia, then motion drains with exponential drag,
+//        so the collapse reads as time slowing down rather than falling
+disp = dir * (spd * (1 - exp(-k * s)) / k + chf(&quot;drift&quot;) * s);
+rotate(Rb, w * (1 - exp(-kw * s)) / kw, wax);
+</pre></div>
+<p>运动采用 <strong>解析公式</strong>：直接根据时间计算各琴键位置，无需模拟缓存，结果完全可复现，也可通过少量命名参数与音乐对齐（<code>peak</code>， <code>speed</code>， <code>drag</code>， <code>spin</code>， <code>drift</code>， <code>lift</code>）。</p>
+<div class="code-list"><div><code>木材破碎耗尽内存</code><p>逐键细分破碎曾让笔记本内存占用超过 96%。改为完整琴键与解析运动后，无需任何模拟缓存。</p></div><div><code>阶梯尚未形成不可能错觉</code><p>早期版本看起来像带平台的普通楼梯。我移除所有平坦区域，并让相机对准闭合缺口。</p></div><div><code>爆散运动过于一致</code><p>单次向外推动像普通爆炸。加入恐惧蓄势、逐键速度与旋转差异、黑键先行和阻力衰减后，高潮更像恐慌，结尾更显空寂。</p></div></div>
+
+<h3>导出：除了运动，还传递材质数据</h3>
+<p>钢琴通过共用管线导出：78 个琴键转换为 78 根刚性权重骨骼与一段烘焙动画，与 Houdini 对照误差在 0.005 mm 内。此外， <strong>顶点色携带逐键数据</strong> 供着色器使用：R = 释放时间，G = 随机值，B = 台阶编号，A = 黑键标记。这与泪水路径采用相同思路——将数据存入网格。</p>
+
+<h3>Unreal：一次调用联动溶解、灯光与声音</h3>
+<p><code>BP_PianoCollapse</code> 根据玩家相对钢琴的高度判断所在台阶，并在到达顶端琴键时调用 <code>StartCollapse</code> 。该函数将可行走的完整网格替换为动画网格，并驱动其余效果：</p>
+<div class="flow reveal"><div><small>0 s</small><b>触发</b><span>隐藏完整网格，显示骨骼网格，播放崩解动画与 10 s 音效</span></div><div><small>从 2.4 s 开始</small><b>溶解</b><span>CollapseTime 驱动 M_PianoKey：琴键逐一崩解为光，边缘发亮</span></div><div><small>4.3 s</small><b>高潮</b><span>NS_Piano_Ash 单次触发：160 个余烬、450 片灰烬与缓慢漂浮的白色微粒</span></div><div><small>5.4–8.9 s</small><b>渐白</b><span>PP_White 渐入：黑暗空间变得空白、失色并发光</span></div></div>
+<div class="code-wrap full reveal"><div class="code-bar"><b>琴键溶解</b><span>HLSL · M_PianoKey 自定义节点</span></div><pre class="code">// M_PianoKey · KeyDissolve (custom node). Each key breaks into light at its own moment.
+// VC.r = release time / 10 s, VC.g = per-key random, both baked into vertex colour on export.
+float rel   = VC.r * 10.0;
+float start = rel + Delay + VC.g * Spread;              // DissolveDelay, DissolveSpread
+float k     = saturate((T - start) / max(Len, 0.01));   // T = CollapseTime from the Blueprint
+
+// blocky world-space noise, so keys crumble in chunks instead of fading
+float3 p = floor(WP * 0.06);
+float  n = frac(sin(dot(p, float3(12.9898, 78.233, 37.719))) * 43758.5453);
+
+float mask = (n &gt;= k) ? 1.0 : 0.0;                                  // opacity mask
+float edge = saturate(1.0 - abs(n - k) * 6.0) * step(0.0001, k);   // glowing rim x EdgeGlow
+return float4(mask, edge, k, 0);
+</pre></div>
+<p><strong>独立的局部灯光区域。</strong> 钢琴周围的盒体包含两个有边界的后处理体积： <code>PP_Dark</code> （低曝光、去饱和、冷色、暗角）以及 <code>PP_White</code>，后者在崩解前保持权重为 0。月光聚光灯与柔和补光照亮琴键。两个体积只作用于盒体内部，因此钢琴可放入任意关卡，而不影响其他区域。</p>
+<p><strong>每一步都是一个音符。</strong> 52 级白色台阶对应真实钢琴的 52 个白键，从底部 A0 到顶部 C8；站上黑键则播放对应升音。音符按顺序逐个播放，快速上楼会形成连奏而非漏音，下楼则奏出下行音阶。原型的 88 个音符由我用 Python 合成，包含三根轻微失谐琴弦、非谐和泛音、琴槌噪声与房间混响；崩解音效也按动画节奏渲染。</p>
+<div class="code-list"><div><code>TopStep · 51</code><p>触发崩解的台阶（第 52 个白键）。</p></div><div><code>NoteInterval · 0.17 s</code><p>脚步音符的最短间隔；快速攀爬时以连奏追赶。</p></div><div><code>PeakTime · 4.3 s</code><p>灰烬触发时间，与动画一致。</p></div><div><code>WhiteStart · WhiteDuration</code><p>5.4 s 与 3.5 s：世界开始渐白的时间与渐变时长。</p></div><div><code>DissolveDelay · Spread · Len</code><p>材质中的 2.4 s、2 s 与 0.9 s：琴键开始崩解的时间与错开程度。</p></div></div>
+<p>设计师也可在任意剧情事件中调用 <code>StartCollapse</code> ，无需依赖攀爬；而 <code>ResetPiano</code> 可恢复全部状态，便于测试。</p>
+
+</section>
+<section class="p-sec" id="challenges"><h2><span class="n">06</span>挑战与解决方案</h2>
+<div class="cs"><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>无需流体模拟的液体效果</h4><p>在学生项目资源条件下，泪水仍需实时流动、成珠、下落并响应脚步。</p></div><div class="so"><small>解决方案</small><h4>以烘焙网格数据驱动着色</h4><p>将流向、深度、坡度与遮罩烘焙到 UV 通道，以半透明 Substrate 材质制作动态效果；脚步通过参数集合中的四个接触点传入。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>让团队成员也能顺利使用</h4><p>14 人团队通过 Perforce 共享资产，手工准备网格数据会带来大量重复劳动。</p></div><div class="so"><small>解决方案</small><h4>主材质与实例规范、工具和指南</h4><p>逻辑集中在主材质，外观通过分组实例参数控制，每组有明确的主要调节项；配合两款一键工具与包含常用方案的书面指南。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>Houdini Apprentice 无法导出 FBX</h4><p>许可证不支持导出 Unreal 所需的蒙皮动画。</p></div><div class="so"><small>解决方案</small><h4>OBJ + JSON → Python → Blender → Unreal</h4><p>导出 Apprentice 允许的数据，用 Python 生成骨架，经 Blender 桥接格式，并在导入前验证误差在 0.001 mm 内。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>可行走的不可能空间</h4><p>彭罗斯阶梯只在一个视角成立，玩家却需要以第一人称、真实尺度攀爬。</p></div><div class="so"><small>解决方案</small><h4>为镜头设计错觉，为身体设计尺度</h4><p>移除平台和平坦区域，用长焦相机对齐闭合缺口；琴键按真实比例制作，再缩放到一键一级台阶。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>叙事时序与真实物理</h4><p>关键帧玻璃运动不够可信，自由模拟又无法配合剧情节拍。</p></div><div class="so"><small>解决方案</small><h4>定时激活与运动编排</h4><p>屏幕使用 Bullet 模拟中的释放波和隐藏撞击体；钢琴采用解析式 VEX 运动、顶点色驱动的溶解，以及定时后处理。</p></div></div></div>
+</section>
+      
+    <div class="p-next">
+      <a href="theInsanity.html"><small>← 上一个项目</small><b>你好疯子</b></a>
+      <a class="r" href="noWayOut.html"><small>下一个项目 →</small><b>No Way Out</b></a>
+    </div>
+    </main>
+  </div>
+</div>
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>联系我</h3>
+        <p>欢迎来信交流技术美术相关机会或项目合作： <a href="mailto:xingyan@usc.edu" style="color:var(--accent)">xingyan@usc.edu</a></p>
+      </div>
+      <div class="socials">
+        <a href="mailto:xingyan@usc.edu" aria-label="邮箱"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/liu-xingyan-yolanda6" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://yollienarae.itch.io" target="_blank" rel="noopener" aria-label="itch.io"><i class="fa-brands fa-itch-io"></i></a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Yolanda Liu · 保留所有权利</div>
+  </div>
+</footer>
+<script src="../../assets/js/gl.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

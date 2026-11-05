@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little World · Yolanda Liu，技术美术</title>
+<meta name="description" content="双人 VR 恐怖乘船项目的技术美术：23 个共用骨架的人偶、玩法驱动的歌唱表情、第一人称手部，以及完整记录的 Maya → Unreal 管线。">
+<meta property="og:title" content="Little World · Yolanda Liu，技术美术">
+<meta property="og:description" content="双人 VR 恐怖乘船项目的技术美术：23 个共用骨架的人偶、玩法驱动的歌唱表情、第一人称手部，以及完整记录的 Maya → Unreal 管线。">
+<meta name="theme-color" content="#F2EEE6">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;&gt;&lt;rect width=&#x27;64&#x27; height=&#x27;64&#x27; fill=&#x27;%23F2EEE6&#x27;/&gt;&lt;text x=&#x27;32&#x27; y=&#x27;44&#x27; font-family=&#x27;Georgia,serif&#x27; font-size=&#x27;34&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;%23A8412A&#x27;&gt;YL&lt;/text&gt;&lt;/svg&gt;">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Inter:wght@300..600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/portfolio.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../../assets/css/littleworld.css">
+<noscript><style>.lw-page .reveal{opacity:1;transform:none}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/languages.css">
+<link rel="alternate" hreflang="en" href="../../projects/littleWorld.html" data-language-alternate>
+<link rel="alternate" hreflang="zh-CN" href="littleWorld.html" data-language-alternate>
+</head>
+<body class="lw-page">
+<a class="lw-skip" href="#overview">跳转到项目内容</a>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-text">Yolanda Liu<small>技术美术</small></span>
+    </a>
+    <a class="language-switch" href="../../projects/littleWorld.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="site-navigation"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="site-navigation">
+      <li class="has-menu"><a href="../index.html#work">项目</a><div class="menu"><div class="grp"><small>工具与程序化系统</small><a href="sdMaterialTool.html">AI 无缝材质生成器<span>Designer 插件 · PBR 材质工作流</span></a><a href="psAiToolkit.html">AI 创作工具集<span>Photoshop 工具 · 可编辑图层输出</span></a><a href="headspace.html">Headspace <em class="wip">开发中</em><span>编辑器工具 · 材质 · 破碎系统</span></a><a href="travelTrove.html">TravelTrove<span>AI 美术工作流 · UX 原型</span></a></div><div class="grp"><small>角色与动画</small><a href="littleWorld.html">Little World<span>共用骨架 · 歌唱表情 · VR</span></a><a href="noWayOut.html">No Way Out<span>3D 美术 · 动画 · 引擎集成</span></a></div><div class="grp"><small>材质、灯光与特效</small><a href="theFeeding.html">The Feeding<span>影视灯光 · 材质 · PCG</span></a><a href="rhythmEcho.html">Rhythm: Echo of the Disciple<span>节奏系统 · 响应式灯光</span></a><a href="bubbleFactory.html">Bubble Factory<span>风格化材质 · 玩法反馈</span></a></div><div class="grp"><small>玩法与交互</small><a href="riverOfForgetting.html">River of Forgetting<span>熬药系统 · 分支结局</span></a><a href="brokenStage.html">Broken Stage<span>双语解谜 · 叙事系统</span></a><a href="puppetMystery.html">Puppet Mystery<span>房间加载 · 解谜 · WebGL</span></a></div><div class="grp"><small>美术指导、戏剧与音频</small><a href="gravitas.html">Gravitas<span>原创配乐 · 音效 · 叙事</span></a><a href="theVillage.html">宝岛一村<span>妆造统筹</span></a><a href="theInsanity.html">你好疯子<span>服装设计 · 制作统筹</span></a></div></div></li>
+      <li><a href="../experience.html">工作经历</a></li>
+      <li><a href="../shaders.html">着色器实验室</a></li>
+      <li><a href="../skills.html">技能</a></li>
+      <li><a href="../about.html">关于我</a></li>
+      <li><a href="../resume.html">简历</a></li>
+      <li><a class="btn-nav" href="../resume.html#contact-top">联系</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero lw-hero">
+<div class="wrap"><div class="crumbs"><a href="../index.html#work">作品</a> / <a href="../index.html#work-render">渲染与着色</a> / Little World</div>
+<div class="lw-hero-grid"><div class="lw-hero-copy"><span class="tag render">VR 恐怖 · 技术美术</span><h1>Little World</h1><p class="q">制作人偶、材质与交互，让欢快的歌唱游船逐渐变得诡异。</p><p class="lw-byline">美术与技术美术：Yolanda Liu<br>双人项目 · USC CTIN 534 · 2026 年 10–11 月</p><div class="lw-hero-links"><a class="btn primary" href="#ending-preview">观看结尾 <span aria-hidden="true">↓</span></a><a class="lw-text-link" href="#dolls">查看技术拆解 →</a></div></div><figure class="lw-hero-art"><img src="../../assets/img/littleWorld/ue_hero.jpg" alt="Unreal 5.8 中的 Little World：乘船水道穿过台座上的韩服人偶，通向红桥" width="1385" height="923"><figcaption>实机展示 · 我负责的角色美术、场景布置与灯光</figcaption></figure></div>
+</div></header>
+<div class="wrap">
+  <div class="facts"><div><small>职责</small><span>美术与技术美术：模型、贴图、绑定、动画、灯光、VFX、UI</span></div><div><small>团队</small><span>我（美术、技术美术）· Katrina Xiao（关卡、系统、工程）· 共同制作音频</span></div><div><small>年份</small><span>2026 年 · 10–11 月</span></div><div><small>工具</small><span>Maya 2026、Unreal 5.8、Perforce</span></div><div><small>课程</small><span>USC CTIN 534</span></div></div>
+
+<div class="lw-decisions" aria-label="关键技术决策">
+<a href="#dolls"><span class="lw-kicker">01 / 角色系统</span><h3>在角色重设计中延续共用骨架</h3><p>23 个人偶共用一套骨架与 14 段动画。新的瓷质头部和手部适配现有绑定。</p><span class="lw-read">查看重设计与绑定 →</span></a>
+<a href="#face-material"><span class="lw-kicker">02 / 玩法驱动的着色</span><h3>以材质驱动歌唱表情</h3><p>自定义 HLSL 嘴部图层向歌唱系统开放形状、开合与混合控制。</p><span class="lw-read">查看面部材质 →</span></a>
+<a href="#performance"><span class="lw-kicker">03 / 性能分析与交付</span><h3>渲染调整与 GPU 耗时</h3><p>头显试玩中，亚洲房间的 GPU 耗时记录从 29.5 ms 降至 17.9 ms。</p><span class="lw-read">查看测量结果与条件 →</span></a>
+</div>
+  
+  <div class="p-layout">
+    <aside class="toc">
+      <h4>本页目录</h4>
+      <ol><li><a href="#overview"><span class="lw-toc-num">01</span>体验与职责</a></li><li><a href="#dolls"><span class="lw-toc-num">02</span>人偶系统</a></li><li><a href="#materials"><span class="lw-toc-num">03</span>材质与面部</a></li><li><a href="#interaction"><span class="lw-toc-num">04</span>手部与 UI</a></li><li><a href="#world"><span class="lw-toc-num">05</span>场景与特效</a></li><li><a href="#pipeline"><span class="lw-toc-num">06</span>导出与性能</a></li><li><a href="#validation"><span class="lw-toc-num">07</span>试玩与署名</a></li></ol>
+      <div class="next-proj"><a href="theFeeding.html"><small>下一个项目</small>The Feeding →</a></div>
+    </aside>
+    <main class="p-content">
+<section class="p-sec lw-chapter" id="overview"><h2><span class="n">01</span>体验与我的职责</h2>
+<p class="lw-deck">欢快的歌唱游船逐渐转为心理恐怖。我通过角色美术、材质行为与实体交互界面，让这一变化在体验中逐步显现。</p>
+
+<p class="lead"><em>Little World</em> 是一款 VR 心理恐怖乘船体验，灵感来自香港迪士尼的 <em>“小小世界”</em> 。玩家乘船穿过歌唱人偶展厅，在水道上的三个停靠点与人偶合唱。欢快的展厅逐渐显露异样。</p>
+<p>这是一个双人 <strong>USC CTIN 534</strong> 项目，使用 <strong>Unreal Engine 5.8</strong>。 <strong>我负责美术与技术美术</strong>，涵盖 Maya 建模、贴图、绑定、动画和导出，以及 Unreal 场景布置、灯光、材质与特效。 <strong>Katrina Xiao</strong> 负责关卡设计、系统与工程，包括乘船路径、手部交互、歌唱检测和谜题。音频由我们共同制作。</p>
+<p class="note">项目使用迪士尼歌曲，因此仅作为非商业学生项目。这里展示美术制作与使用原创音频的结尾，不公开使用该歌曲的乘船录像。 <a href="#notes">音乐与使用说明 →</a></p>
+
+
+<div class="lw-ownership"><h3>美术职责与协作</h3><p>我还设计并制作了结尾动画与访客 MetaHuman；Katrina 负责检票系统。为衔接美术与玩法，我开放命名明确的材质参数和手部插槽，让她的系统可以驱动视觉与交互。以下拆解从共用人偶骨架到引擎集成，说明这些决策。</p></div>
+<section class="lw-sub" id="ending-preview"><h3>先看成果：最后 11 秒</h3><p>结尾将角色、嘴部材质、灯光与镜头调度结合起来。片段使用我们自己的声音与台词。 <a href="#ending">查看镜头调度拆解 →</a></p><figure class="fig reveal"><video src="../../assets/video/littleworld_ending_web.mp4" poster="../../assets/img/littleWorld/ue_end_video_poster.jpg" controls playsinline preload="metadata"></video><figcaption><b>实际游玩中的结尾，含声音</b> （11 秒）。打开声音可听到她的台词；这一段未使用乘船部分的歌曲。</figcaption></figure></section>
+<section class="lw-sub" id="unreal"><h3>Unreal 中的乘船体验</h3>
+<p>体验分为三个空间：玩家登船的排队大厅、沿水道展开的亚洲展厅，以及结尾穿过天鹅绒幕布剧场的下坠段。展厅按暗乘项目布光：布景片上设置彩色主光，场景使用色片灯光，每个人偶台座配小型底光，让人偶在黑暗背景中保持清晰。</p>
+<p class="note">乘船体验的四个视角。点击图片可查看原图。</p>
+<div class="gallery g2 lw-scenes reveal" style="--ar:3/2"><figure><img src="../../assets/img/littleWorld/ue_set_asia.jpg" alt="从水道入口望向亚洲展厅" width="1200" height="800" loading="lazy"><figcaption><b>展厅入口：</b> 沿水道排列的泰式塔、宣礼塔与宝塔布景片</figcaption></figure><figure><img src="../../assets/img/littleWorld/ue_set_pavilion.jpg" alt="水道旁的伞亭与发光人偶" width="1200" height="800" loading="lazy"><figcaption><b>伞亭</b> 与底光照明的人偶，前方是红桥</figcaption></figure><figure><img src="../../assets/img/littleWorld/ue_set_boarding.jpg" alt="排队大厅、登船码头与船只" width="1200" height="800" loading="lazy"><figcaption><b>排队大厅：</b> 灯柱、隔离栏，以及码头等待登乘的船只</figcaption></figure><figure><img src="../../assets/img/littleWorld/ue_set_drop.jpg" alt="下坠段：水道落入天鹅绒幕布围起的剧场" width="1200" height="800" loading="lazy"><figcaption><b>下坠段：</b> 水道落入天鹅绒幕布围起的剧场</figcaption></figure></div>
+</section>
+<details class="lw-tools"><summary>工具与工作范围</summary><p>使用 Maya 2026 与 Unreal Engine 5.8，Perforce 负责版本管理。</p><div class="tags"><span class="tag">Maya 2026</span><span class="tag">Unreal Engine 5.8</span><span class="tag">VR</span><span class="tag">角色建模</span><span class="tag">贴图制作</span><span class="tag">材质实例</span><span class="tag">IK/FK 绑定</span><span class="tag">蒙皮</span><span class="tag">关键帧动画</span><span class="tag">FBX + JSON 导出</span><span class="tag">灯光</span><span class="tag">材质制作</span><span class="tag">Niagara 特效</span><span class="tag">Perforce</span></div></details>
+</section>
+
+<section class="p-sec lw-chapter" id="dolls"><h2><span class="n">02</span>一组角色，一套动画系统</h2>
+<p class="lw-deck">制作挑战：角色完成绑定、动画并已放入关卡后，仍需全面改善瓷质人偶的视觉表现。</p>
+<nav class="lw-subnav" aria-label="角色与动画系统章节"><a href="#redesign">重设计</a><a href="#cast">角色与拓扑</a><a href="#rigging">绑定</a><a href="#animation">动画</a></nav>
+<div class="cs"><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>制作后期重新设计 23 个人偶</h4><p>决定将人偶调整为瓷质风格时，它们已完成绑定、动画并放入关卡。</p></div><div class="so"><small>解决方案</small><h4>更新外观，沿用骨架</h4><p>新头部、手部与假发绑定到现有 13 根关节，保持名称与部件结构一致，让原有动画和关卡继续正常工作。</p></div></div></div><section class="lw-sub" id="redesign"><h3>人偶重设计：V1 → V2</h3>
+<figure class="fig reveal"><img src="../../assets/img/littleWorld/v2_doll_v1_vs_v2.jpg" alt="泰国舞者人偶在美术迭代前后的对比" width="1304" height="928" loading="lazy"><figcaption>泰国舞者美术迭代前（左）与迭代后（右）。</figcaption></figure>
+<p>第一版完成后，我将最多精力投入人偶迭代。V1 使用大圆头和独立建模的卡通五官，更像可爱玩具，与真实游乐设施中的瓷质人偶有距离，面部也无法变化。V2 为每个人偶换上 <strong>更小的雕塑式瓷质头部与绘制面孔</strong>， <strong>带独立手指的雕塑式手部</strong> ，替代原先的手套状手型，并制作发际线更自然的新假发。绘制的面孔可在运行时切换，让人偶随玩家歌唱，并在体验转向恐怖时收起笑容。骨架、关节命名与动画集保持一致，因此 V2 可直接接入既有关卡与动画。</p>
+<div class="code-list"><div><code>头部</code><p>约 7.8k 面、五官为独立网格 → 4.2k 三角面的雕塑式头部，仅用一个面部材质。</p></div><div><code>手部</code><p>圆润手套状手型 → 2k 三角面的雕塑式手部，配独立瓷质贴图。</p></div><div><code>头发</code><p>12 个人偶更新假发或降低发际线；纱丽披肩重新制作为带褶皱的垂坠布料。</p></div></div>
+</section><section class="lw-sub" id="cast"><h3>角色阵容：角色美术与拓扑</h3>
+<figure class="fig reveal"><img src="../../assets/img/littleWorld/v2_cast.jpg" alt="美术迭代后的全部 23 个人偶，在 Maya 中排列为三行" width="2400" height="900" loading="lazy"><figcaption><b>美术迭代后的完整阵容，</b> Maya Viewport 2.0 中的 23 个人偶。</figcaption></figure><figure class="fig reveal"><img class="lw-demo-gif" src="../../assets/img/littleWorld/v2_turntable.gif" alt="四个人偶在 Maya 转台中旋转展示" width="960" height="411" loading="lazy" decoding="async"><figcaption><b>转台展示：</b> 旗袍、合唱女孩、纱丽与韩服人偶。Maya Playblast，共 96 帧。</figcaption></figure>
+<div class="gallery g4 reveal" style="--ar:10/13"><figure><img src="../../assets/img/littleWorld/v2_doll_Qipao.jpg" alt="旗袍人偶" width="640" height="832" loading="lazy"><figcaption><b>旗袍</b>，拥有独立服装贴图组的重点角色</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_doll_ChoirGirl.jpg" alt="合唱女孩人偶" width="640" height="832" loading="lazy"><figcaption><b>合唱女孩</b>，手持歌本的重点角色</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_doll_HanbokFan.jpg" alt="韩服扇舞人偶" width="640" height="832" loading="lazy"><figcaption><b>韩服</b> 扇舞人偶</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_doll_QingEmpress.jpg" alt="清代皇后人偶" width="640" height="832" loading="lazy"><figcaption><b>清代皇后</b> 与凤冠</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_doll_Sari.jpg" alt="纱丽人偶" width="640" height="832" loading="lazy"><figcaption><b>纱丽</b> 与垂坠披肩</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_doll_ThaiDrummer.jpg" alt="泰国鼓手人偶" width="640" height="832" loading="lazy"><figcaption><b>泰国鼓手</b></figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_doll_HinaEmpress.jpg" alt="雏人形皇后人偶" width="640" height="832" loading="lazy"><figcaption><b>雏人形皇后</b>，沿用雏人形的白色面容</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_doll_Samurai.jpg" alt="武士人偶" width="640" height="832" loading="lazy"><figcaption><b>武士</b></figcaption></figure></div>
+<p>23 个人偶共用同一基础身体，高约 90 cm，适配相同台座与舞台；通过服装、假发和头饰形成区别。重拓扑后，每个人偶估计约 31k–43k 三角面。旗袍与合唱女孩是玩家近距离合唱的两个重点角色，因此拥有独立服装贴图组，其余主要使用共用平铺材质。</p>
+<div class="gallery g4 reveal" style="--ar:8/11"><figure><img src="../../assets/img/littleWorld/v2_turn_000.jpg" alt="泰国舞者 V2 正面" width="640" height="880" loading="lazy"></figure><figure><img src="../../assets/img/littleWorld/v2_turn_045.jpg" alt="泰国舞者 V2 四分之三视角" width="640" height="880" loading="lazy"></figure><figure><img src="../../assets/img/littleWorld/v2_turn_090.jpg" alt="泰国舞者 V2 侧面" width="640" height="880" loading="lazy"></figure><figure><img src="../../assets/img/littleWorld/v2_turn_180.jpg" alt="泰国舞者 V2 背面" width="640" height="880" loading="lazy"></figure></div>
+<div class="gallery g4 reveal" style="--ar:8/11"><figure><img src="../../assets/img/littleWorld/v2_turn_wire_000.jpg" alt="泰国舞者 V2 灰模线框正面" width="640" height="880" loading="lazy"></figure><figure><img src="../../assets/img/littleWorld/v2_turn_wire_045.jpg" alt="泰国舞者 V2 灰模线框四分之三视角" width="640" height="880" loading="lazy"></figure><figure><img src="../../assets/img/littleWorld/v2_turn_wire_090.jpg" alt="泰国舞者 V2 灰模线框侧面" width="640" height="880" loading="lazy"></figure><figure><img src="../../assets/img/littleWorld/v2_turn_wire_180.jpg" alt="泰国舞者 V2 灰模线框背面" width="640" height="880" loading="lazy"></figure></div>
+<p class="note">泰国舞者多视图：贴图效果与灰模线框。</p>
+<div class="gallery g4 reveal" style="--ar:1/1"><figure><img src="../../assets/img/littleWorld/v2_head.jpg" alt="雕塑式瓷质头部与绘制面孔的特写" width="900" height="900" loading="lazy"><figcaption><b>头部。</b> 雕塑式头部上的绘制面孔</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_head_wire.jpg" alt="人偶头部线框" width="900" height="900" loading="lazy"><figcaption>均匀网格避免面部贴图拉伸</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_hand.jpg" alt="雕塑式人偶手部特写" width="900" height="900" loading="lazy"><figcaption><b>手部。</b> 雕塑式手指与瓷质贴图</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_hand_wire.jpg" alt="人偶手部线框" width="900" height="900" loading="lazy"><figcaption>指关节处的布线</figcaption></figure></div>
+<h4>中性光照下的表现</h4>
+<p>乘船场景采用昏暗的彩色灯光，本页多数画面也延续这一氛围。以下视图改用中灰背景与均匀光照，便于独立判断色彩、面部釉感与服装贴图。</p>
+<figure class="fig reveal"><img src="../../assets/img/littleWorld/v2_neutral_lineup.jpg" alt="中灰背景、均匀光照下的旗袍、合唱女孩、泰国舞者与韩服扇舞人偶" width="1800" height="900" loading="lazy"><figcaption><b>中性光照：</b> Maya Viewport 2.0 中的旗袍、合唱女孩、泰国舞者与韩服扇舞人偶，未使用展厅灯光或调色。</figcaption></figure>
+<div class="gallery g2 reveal" style="--ar:4/5"><figure><img src="../../assets/img/littleWorld/v2_neutral_qipao.jpg" alt="中性光照下的旗袍人偶上半身" width="880" height="1100" loading="lazy"><figcaption><b>旗袍：</b> 绘制面孔、花纹袖子与独立服装贴图组</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_neutral_thai.jpg" alt="中性光照下的泰国舞者上半身" width="880" height="1100" loading="lazy"><figcaption><b>泰国舞者：</b> 锤纹金色领饰与袖部，以及更深的肤色</figcaption></figure></div>
+</section><section class="lw-sub" id="rigging"><h3>23 个人偶共用一套绑定</h3>
+<p>全部 23 个人偶使用 <strong>相同的 13 关节骨架</strong> ，包括根、骨盆、脊柱、颈部、头部与双臂骨链。因此它们在 Unreal 中共用一个 Skeleton 资产，每段动画都可用于任意人偶。V2 头部和手部沿用原关节蒙皮，这也是重设计未破坏动画的原因。</p>
+<div class="gallery g3 reveal" style="--ar:4/5"><figure><img src="../../assets/img/littleWorld/v2_rig_ctrls.jpg" alt="旗袍人偶与绑定控制器" width="960" height="1200" loading="lazy"><figcaption><b>模型上的控制器。</b> 左侧蓝色、右侧红色、中央黄色、设置青色、全局绿色。</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_rig_xray.jpg" alt="人偶绑定透视图" width="960" height="1200" loading="lazy"><figcaption><b>透视图：</b> 蒙皮关节、IK/FK 手臂骨链与控制器。</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_skin_influence.jpg" alt="以不同颜色显示各关节蒙皮权重" width="960" height="1200" loading="lazy"><figcaption><b>彩色蒙皮权重，</b> 每个关节对应一种颜色。头部刚性，肩部和肘部柔性变形。</figcaption></figure></div>
+<div class="flow reveal"><div><small>骨架</small><b>13 根蒙皮关节</b><span>短脊柱与完整手臂骨链；人偶在台座上滑行，因此无需腿部</span></div><div><small>手臂</small><b>IK / FK</b><span>独立的 <code>FK_</code> 与 <code>IK_</code> 骨链混合到蒙皮手臂，配极向量控制，每侧一个 <code>ikFk</code> 切换参数</span></div><div><small>控制器</small><b>20 条曲线</b><span><code>global</code>， <code>root</code>， <code>cog</code>、脊柱、颈部、头部、锁骨与手臂，各自置于偏移组中</span></div><div><small>蒙皮</small><b>按部件分设蒙皮簇</b><span>每个网格部件一个 Skin Cluster，每顶点最多 4 个骨骼影响</span></div><div><small>道具</small><b>小型骨架</b><span>风筝（尾部骨链）、伞（伞轴与伞面）、钟楼（指针、钟摆、门）</span></div></div>
+<figure class="fig reveal"><img class="lw-demo-gif" src="../../assets/img/littleWorld/v2_rig_ikfk.gif" alt="Maya 中旗袍人偶手臂从 FK 切换到 IK" width="960" height="540" loading="lazy" decoding="async"><figcaption><b>IK/FK 切换</b> 展示旗袍人偶右臂在 Maya 中的控制。FK 旋转驱动肩、肘与腕； <code>ikFk</code> 再将手臂混合到 IK 骨链，移动极向量可使肘部向外摆动，同时手部控制器保持原位。这段关键帧仅用于演示，不属于游戏动画集。</figcaption></figure>
+</section><section class="lw-sub" id="animation"><h3>可复用的动画片段</h3>
+<p>每段动画保存在独立场景中， <strong>引用绑定文件</strong> 且只为控制器设置关键帧；绑定修复会在下次打开时同步到所有片段。美术迭代新增了 <code>LanternHold</code> 并修改了 <code>Wave</code>，均沿用原骨架。</p>
+<figure class="fig reveal"><img class="lw-demo-gif" src="../../assets/img/littleWorld/v2_anim_shared_clip.gif" alt="Maya 中四个不同人偶同时表演同一段舞蹈" width="960" height="436" loading="lazy" decoding="async"><figcaption><b>一段动画，四个人偶：</b> 来自 <code>A_Doll_Dance</code> 的关键帧同时驱动旗袍、和服、纱丽与武士绑定。动画最初在和服绑定上制作；各人偶控制器命名一致，因此相同曲线可直接复用。导出至 Unreal 后，由共用骨架实现同样的复用。</figcaption></figure>
+<figure class="fig reveal"><img class="lw-demo-gif" src="../../assets/img/littleWorld/v2_anim_doll_library.gif" alt="在 Maya 中以网格排列展示的 14 段人偶动画" width="1120" height="400" loading="lazy" decoding="async"><figcaption><b>全部 14 段人偶动画</b> 在和服人偶上以 Maya Playblast 展示，分别按自身长度循环。24 fps；长度为 48、72 或 96 帧。</figcaption></figure>
+<div class="code-list"><div><code>环境光</code><p><code>Idle</code>， <code>HeadTilt</code>， <code>Turn</code>， <code>Wave</code>， <code>Bow</code>：水道两侧的人偶。</p></div><div><code>表演人偶</code><p><code>Dance</code>， <code>FanDance</code>， <code>FanFlutter</code>， <code>Parasol</code>， <code>素材贴图</code>， <code>LanternHold</code>：舞台与台座上的人偶。</p></div><div><code>乐手</code><p><code>Drum</code>， <code>Cymbal</code>， <code>HoldSing</code>：乐队与合唱团。</p></div></div>
+<figure class="fig reveal"><img class="lw-demo-gif" src="../../assets/img/littleWorld/anim_props.gif" alt="纸伞、风筝与钟楼的道具动画" width="960" height="300" loading="lazy" decoding="async"><figcaption><b>道具动画：</b> 伞旋转、风筝摇摆与尾部跟随，以及钟楼待机和巡游状态。</figcaption></figure>
+</section>
+</section>
+
+<section class="p-sec lw-chapter" id="materials"><h2><span class="n">03</span>材质与玩法驱动的面部</h2>
+<p class="lw-deck">共用的表面定义让资产库保持一致；参数驱动的面部材质则让玩法系统控制人偶歌唱。</p>
+<nav class="lw-subnav" aria-label="材质与玩法驱动面部章节"><a href="#faces">绘制表情</a><a href="#face-material">嘴部着色器</a><a href="#texturing">贴图库</a><a href="#master-material">主材质</a></nav>
+<div class="cs"><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>会唱歌的面孔</h4><p>为 23 个人偶使用 Blend Shape 口型，需要额外绑定层与更多动画数据。</p></div><div class="so"><small>解决方案</small><h4>共用 UV 布局上的贴图状态</h4><p>在 Maya 中为四种面孔各绘制三个元音与一个凝视状态；进入 Unreal 后，将嘴部改为由少量标量参数驱动的材质图层。</p></div></div></div><section class="lw-sub" id="faces"><h3>从绘制面孔到歌唱状态</h3>
+
+<p>面部通过切换贴图实现，而非 Blend Shape。我绘制了四种基础面孔（A–D，不同肤色），每种配三个歌唱元音（<em>ah</em>， <em>ee</em>， <em>oo</em>）以及一个 <em>凝视状态</em> ，瞳孔缩成针尖大小。20 张贴图共用 UV 布局，只需替换基础颜色贴图即可切换。凝视用于恐怖段落。游戏中，我将歌唱嘴型移到材质内，叠加在绘制面孔上（见 <a href="#face-material">歌唱嘴部材质</a>）。</p>
+<div class="lw-split reveal">
+<figure class="fig"><img src="../../assets/img/littleWorld/v2_face_states.jpg" alt="20 张面部贴图：四种面孔，各五种状态" width="1132" height="940" loading="lazy"><figcaption><b>20 张面部贴图，</b> <code>T_LW_DollFace{A–D}</code> 包含 <code>_SingAh</code>， <code>_SingEe</code>， <code>_SingOo</code> 与 <code>Stare</code> 变体。</figcaption></figure>
+<figure class="fig"><img class="lw-demo-gif" src="../../assets/img/littleWorld/v2_face_swap.gif" alt="旗袍人偶在中性、演唱与凝视表情之间切换" width="720" height="720" loading="lazy" decoding="async"><figcaption>Maya 中旗袍人偶的表情切换：中性、三个歌唱嘴型、凝视。歌唱状态同时切换到去除绘制笑容凹凸的法线贴图。</figcaption></figure>
+</div>
+</section><section class="lw-sub" id="face-material"><h3>Unreal 中的歌唱嘴部材质</h3>
+<p><code>M_LW_DollFaceSing</code> 由主材质复制而来，叠加一个 HLSL 自定义节点构成的嘴部图层。先在吻合嘴部区域的柔边椭圆内覆盖绘制笑容；肤色补丁从嘴部上下的面部贴图采样，适配各肤色。再从 2×2 图集中绘制嘴型（闭合、 <em>ah</em>， <em>oo</em>， <em>ee</em>），并使用独立法线贴图，让嘴唇正确响应光照。</p>
+<figure class="fig reveal"><img src="../../assets/img/littleWorld/ue_singface_mouths.jpg" alt="Unreal 中面孔 A 的闭合、ah、oo、ee 嘴型，以及 ee 的四分之三视角" width="1800" height="400" loading="lazy"><figcaption><b>Unreal 中的嘴部图层</b> 应用于面孔 A：闭合、 <em>ah</em>， <em>oo</em>， <em>ee</em>，以及 <em>ee</em> 的四分之三视角。</figcaption></figure>
+<div class="code-list"><div><code>SingAmount</code><p>人偶歌唱时渐入覆盖补丁与嘴部，停止时渐回绘制的笑容。</p></div><div><code>MouthShape</code><p>0–3 对应图集中的形状；中间值通过 smoothstep 混合相邻两种嘴型。</p></div><div><code>MouthOpen</code><p>控制嘴部垂直缩放。读取歌唱逻辑已有的嘴部数值，使人偶口型随歌曲变化。</p></div><div><code>MouthCenter · MouthSize</code><p>按面孔调整图层位置，让四种面孔通过以下实例复用同一材质： <code>MI_LW_Doll_DollFace{A–D}_Sing</code>。</p></div></div>
+<details class="lw-tools lw-code"><summary>展开节点 HLSL：保留材质内原有 29 行，并为本页补充注释</summary>
+<div class="code-wrap full"><div class="code-bar"><b>M_LW_DollFaceSing · 自定义节点“MouthOverlay”· HLSL</b></div><pre class="code glsl"><code><span class="c">// MouthOverlay: the custom node in M_LW_DollFaceSing (comments added for this page)</span>
+<span class="c">// Sing = SingAmount, Shape = MouthShape, Open = MouthOpen,</span>
+<span class="c">// Center/Size = MouthCenter/MouthSize, Skin = CoverTint.</span>
+<span class="c">// BaseC and BaseN are the master&#x27;s colour and normal; N is a second output.</span>
+
+<span class="c">// 1. Mouth-local UV: 0 to 1 inside the MouthCenter/MouthSize rectangle</span>
+<span class="t">float2</span> l = (UV.xy - (Center.xy - <span class="n">0.5</span> * Size.xy)) / Size.xy;
+
+<span class="c">// 2. A soft oval inside that rectangle hides the painted smile</span>
+<span class="t">float2</span> d = (l - <span class="n">0.5</span>) / <span class="t">float2</span>(<span class="n">0.4537</span>, <span class="n">0.447</span>);
+<span class="t">float</span> cover = <span class="f">saturate</span>((<span class="n">1.0</span> - <span class="f">length</span>(d)) / <span class="n">0.08</span>) * <span class="f">saturate</span>(Sing);
+
+<span class="c">// 3. Skin for the patch: four samples just above and below the mouth,</span>
+<span class="c">//    from a blurred mip, so the patch matches each face&#x27;s skin tone</span>
+<span class="t">float</span> ya = Center.y - <span class="n">0.5</span> * Size.y - <span class="n">0.012</span>;
+<span class="t">float</span> yb = Center.y + <span class="n">0.5</span> * Size.y + <span class="n">0.012</span>;
+<span class="t">float3</span> sk = <span class="n">0.25</span> * (<span class="f">Texture2DSampleLevel</span>(BaseTex, BaseTexSampler, <span class="t">float2</span>(Center.x - <span class="n">0.06</span>, ya), <span class="n">3.0</span>).rgb
+                  + <span class="f">Texture2DSampleLevel</span>(BaseTex, BaseTexSampler, <span class="t">float2</span>(Center.x + <span class="n">0.06</span>, ya), <span class="n">3.0</span>).rgb
+                  + <span class="f">Texture2DSampleLevel</span>(BaseTex, BaseTexSampler, <span class="t">float2</span>(Center.x - <span class="n">0.06</span>, yb), <span class="n">3.0</span>).rgb
+                  + <span class="f">Texture2DSampleLevel</span>(BaseTex, BaseTexSampler, <span class="t">float2</span>(Center.x + <span class="n">0.06</span>, yb), <span class="n">3.0</span>).rgb);
+sk = Tint.rgb * <span class="f">lerp</span>(<span class="t">float3</span>(<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>), sk, Str) * Skin.rgb;
+
+<span class="c">// 4. MouthOpen scales the mouth vertically around its centre</span>
+<span class="t">float</span> op = <span class="f">max</span>(Open, <span class="n">0.05</span>);
+<span class="t">float2</span> lm = <span class="t">float2</span>(l.x, <span class="n">0.5</span> + (l.y - <span class="n">0.5</span>) / op);
+<span class="t">float</span> inside = <span class="f">step</span>(<span class="n">0.0</span>, lm.x) * <span class="f">step</span>(lm.x, <span class="n">1.0</span>) * <span class="f">step</span>(<span class="n">0.0</span>, lm.y) * <span class="f">step</span>(lm.y, <span class="n">1.0</span>);
+lm = <span class="f">saturate</span>(lm) * <span class="n">0.496</span> + <span class="n">0.002</span>;
+
+<span class="c">// 5. MouthShape 0 to 3 picks two neighbouring cells of the 2x2 atlas</span>
+<span class="c">//    and blends them with a smoothstep</span>
+<span class="t">float</span> sh = <span class="f">clamp</span>(Shape, <span class="n">0.0</span>, <span class="n">3.0</span>);
+<span class="t">float</span> s0 = <span class="f">floor</span>(sh);
+<span class="t">float</span> s1 = <span class="f">min</span>(s0 + <span class="n">1.0</span>, <span class="n">3.0</span>);
+<span class="t">float</span> t = <span class="f">smoothstep</span>(<span class="n">0.0</span>, <span class="n">1.0</span>, sh - s0);
+<span class="t">float2</span> o0 = <span class="t">float2</span>(<span class="f">fmod</span>(s0, <span class="n">2.0</span>), <span class="f">floor</span>(s0 * <span class="n">0.5</span>)) * <span class="n">0.5</span>;
+<span class="t">float2</span> o1 = <span class="t">float2</span>(<span class="f">fmod</span>(s1, <span class="n">2.0</span>), <span class="f">floor</span>(s1 * <span class="n">0.5</span>)) * <span class="n">0.5</span>;
+<span class="t">float4</span> m = <span class="f">lerp</span>(<span class="f">Texture2DSample</span>(MouthTex, MouthTexSampler, o0 + lm), <span class="f">Texture2DSample</span>(MouthTex, MouthTexSampler, o1 + lm), t);
+
+<span class="c">// 6. Composite: skin patch over the painted face, then the mouth on top</span>
+<span class="t">float</span> a = m.a * inside * <span class="f">saturate</span>(Sing);
+<span class="t">float3</span> col = <span class="f">lerp</span>(BaseC.rgb, sk, cover);
+col = <span class="f">lerp</span>(col, m.rgb, a);
+
+<span class="c">// 7. The same blend for the normal, so the lips catch the light</span>
+<span class="t">float2</span> nxy = <span class="f">lerp</span>(<span class="f">Texture2DSample</span>(MouthN, MouthNSampler, o0 + lm).rg, <span class="f">Texture2DSample</span>(MouthN, MouthNSampler, o1 + lm).rg, t) * <span class="n">2.0</span> - <span class="n">1.0</span>;
+<span class="t">float3</span> mn = <span class="t">float3</span>(nxy, <span class="f">sqrt</span>(<span class="f">saturate</span>(<span class="n">1.0</span> - <span class="f">dot</span>(nxy, nxy))));
+mn = <span class="f">lerp</span>(<span class="t">float3</span>(<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">1.0</span>), mn, inside);
+N = <span class="f">normalize</span>(<span class="f">lerp</span>(BaseN.rgb, mn, cover));
+<span class="t">return</span> <span class="t">float4</span>(col, a);</code></pre></div></details>
+</section><section class="lw-sub" id="texturing"><h3>共用贴图与 Maya → Unreal 映射</h3>
+<p>大多数表面使用 <strong>共用的可平铺贴图组</strong> ，包含基础颜色、法线与粗糙度，再按材质调色。美术迭代将贴图库从 10 组扩展为 16 组，为后台新增砖、钢、胶合板、开裂油漆、焦炭与闪粉。独立贴图留给近距离观察的内容：人偶面部与手部、两个重点角色服装、第一人称皮肤和门票。</p>
+<figure class="fig reveal"><img src="../../assets/img/littleWorld/v2_texture_library.jpg" alt="16 组共用平铺贴图：基础颜色、法线与粗糙度" width="986" height="798" loading="lazy"><figcaption><b>16 组共用贴图，</b> <code>T_LW_&lt;Set&gt;_BC / _N / _R</code>。上排为展厅；下排为水、木材与新增后台材质。</figcaption></figure>
+<p>Maya 材质共用一套 Standard Surface 设置，并 <strong>与 Unreal 实例使用相同名称</strong>，确保重新导入时映射到正确的主材质实例：</p>
+<div class="tbl-wrap reveal"><table class="p-table"><thead><tr><th>Maya（Standard Surface 网络）</th><th>Unreal（<code>M_LW_Surface</code> 参数）</th><th>控制内容</th></tr></thead><tbody>
+<tr><td><code>*_BC_FILE</code> → Base Color</td><td><code>BaseColorMap</code></td><td>共用平铺图案，或独立面部贴图</td></tr>
+<tr><td>File <code>colorGain</code></td><td><code>BaseColor</code> · <code>BaseColorStrength</code></td><td>通过染色让一组贴图衍生多种材质</td></tr>
+<tr><td><code>*_N_FILE</code> → <code>bump2d</code> （切线空间法线）</td><td><code>NormalMap</code> · <code>NormalStrength</code></td><td>织纹、木纹、锤纹金属、水波</td></tr>
+<tr><td><code>*_R_FILE</code> （Raw）→ Specular Roughness</td><td><code>RoughnessMap</code> · <code>Roughness</code> · <code>RoughnessVariation</code></td><td>区分釉面、布料与金属</td></tr>
+<tr><td>金属度</td><td><code>Metallic</code></td><td>油漆与布料为 0，金色金属为 0.85</td></tr>
+<tr><td><code>place2dTexture</code> 重复</td><td><code>Tiling</code></td><td>各材质的图案尺度</td></tr>
+</tbody></table></div>
+<figure class="fig reveal"><img src="../../assets/img/littleWorld/maya_material_library.jpg" alt="Maya 材质球上的十二种人偶与场景材质" width="1680" height="580" loading="lazy"><figcaption><b>材质球上的材质库：</b> 和服花纹、青海波、韩服彩条、织锦、金属金、人偶红、皮肤、头发、丹青红、屋顶灰与水。</figcaption></figure>
+</section><section class="lw-sub" id="master-material"><h3>一个主材质，116 个实例</h3>
+<p>所有静态道具和人偶服装使用同一主材质的 <code>M_LW_Surface</code>： <strong>116 个材质实例</strong> 。它与 Maya Standard Surface 采用相同网络，位于 <a href="#texturing">贴图制作</a>，因此重新导入会对应到正确实例。</p>
+<div class="flow reveal"><div><small>UV</small><b>平铺 + 平移速度</b><span><code>TexCoord × Tiling + Time × PanSpeed</code>，同一节点也处理流水与移动装饰条</span></div><div><small>颜色</small><b>染色 × 贴图</b><span><code>BaseColor × lerp(1, BaseColorMap, BaseColorStrength)</code>：一组平铺贴图衍生多种颜色</span></div><div><small>法线</small><b>强度混合</b><span><code>NormalMap</code> 从平面法线按 <code>NormalStrength</code>混合，再归一化</span></div><div><small>粗糙度</small><b>基础值 + 变化</b><span><code>Roughness + (RoughnessMap − 0.5) × 2 × RoughnessVariation</code>，限制到 0–1</span></div><div><small>辉光</small><b>自发光</b><span><code>BaseColor × EmissiveStrength</code> 用于灯笼、灯泡与 UI 辉光</span></div></div>
+</section>
+</section>
+
+<section class="p-sec lw-chapter" id="interaction"><h2><span class="n">04</span>为 VR 制作手部与交互界面</h2>
+<p class="lw-deck">近距离资产需要可信的变形，以及清晰的交互交付接口：姿势库、附着插槽和可控制的材质状态。</p>
+<nav class="lw-subnav" aria-label="VR 手部与界面章节"><a href="#arms">手臂与姿势</a><a href="#ui">场景内 UI</a><a href="#visitor">MetaHuman</a></nav>
+<div class="cs"><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>玩家始终看得见的手</h4><p>追踪手部始终处于视野内，早期结尾方案还需要另一双手。</p></div><div class="so"><small>解决方案</small><h4>一套手部骨架，两种网格</h4><p>真人手臂与瓷质人偶手臂共用 25 关节骨架和八种姿势。</p></div></div></div><section class="lw-sub" id="arms"><h3>第一人称手臂：雕刻、蒙皮与姿势</h3>
+<p>玩家通过手部追踪看到自己的双臂，因此手臂是游戏中最常被注视的资产。V2 为年轻女性的前臂与手，共 12.7k 三角面，带皮肤细节法线贴图，使用 <strong>25 关节骨架</strong> ，采用 Unreal Mannequin 风格命名，包含掌骨、每指三个关节、两根前臂扭转骨与一根腕部辅助骨。我为每只手制作八种姿势，并制作逐一展示的检查序列；游戏根据追踪到的张手、握持、捏合和指向状态进行姿势混合。</p>
+<figure class="fig reveal"><img class="lw-demo-gif" src="../../assets/img/littleWorld/v2_fp_hand_poses.gif" alt="在 Maya 中依次展示第一人称手部的八种姿势" width="900" height="420" loading="lazy" decoding="async"><figcaption><b>姿势检查序列</b> 在 Maya 中展示右臂，共 156 帧。</figcaption></figure>
+<div class="gallery g4 reveal" style="--ar:4/3"><figure><img src="../../assets/img/littleWorld/v2_pose_Open.jpg" alt="张手姿势" width="800" height="600" loading="lazy"><figcaption><code>Open</code></figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_pose_Relaxed.jpg" alt="放松姿势" width="800" height="600" loading="lazy"><figcaption><code>Relaxed</code></figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_pose_RelaxedGrip.jpg" alt="放松握持姿势" width="800" height="600" loading="lazy"><figcaption><code>RelaxedGrip</code></figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_pose_Grip.jpg" alt="握持姿势" width="800" height="600" loading="lazy"><figcaption><code>Grip</code></figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_pose_Point.jpg" alt="指向姿势" width="800" height="600" loading="lazy"><figcaption><code>Point</code></figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_pose_Pinch.jpg" alt="捏合姿势" width="800" height="600" loading="lazy"><figcaption><code>Pinch</code></figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_pose_Reach.jpg" alt="伸手姿势" width="800" height="600" loading="lazy"><figcaption><code>Reach</code></figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_pose_PalmUp.jpg" alt="掌心向上姿势" width="800" height="600" loading="lazy"><figcaption><code>PalmUp</code></figcaption></figure></div>
+<h4>从雕刻到游戏网格</h4>
+<p>手臂从 <strong>244k 三角面的雕刻模型</strong> 开始，重拓扑为 <strong>12.7k 三角面</strong> 的游戏网格，在指关节与腕部等主要弯曲区域加密布线。皮肤细节法线贴图 <code>T_FP_Skin_V2_N</code>补充游戏网格未承载的指甲、关节褶皱与细微皮肤纹理。</p>
+<div class="gallery g3 reveal" style="--ar:1/1"><figure><img src="../../assets/img/littleWorld/v2_fp_sculpt.jpg" alt="第一人称手部雕刻" width="900" height="900" loading="lazy"><figcaption><b>雕刻模型，</b> 244k 三角面</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_fp_low_wire.jpg" alt="第一人称手部游戏网格线框" width="900" height="900" loading="lazy"><figcaption><b>游戏网格，</b> 12.7k 三角面</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_fp_low_normal.jpg" alt="应用皮肤细节法线贴图的游戏网格" width="900" height="900" loading="lazy"><figcaption>应用皮肤细节法线贴图的游戏网格</figcaption></figure></div>
+<h4>蒙皮与插槽</h4>
+<p>前臂旋转分摊到 <code>lowerarm_r</code>、两根扭转骨和腕部辅助骨，让转动沿前臂逐渐展开，避免挤压集中在手腕。每顶点最多使用四个骨骼影响，与 Unreal 骨骼网格的默认设置一致。</p>
+<figure class="fig reveal"><img src="../../assets/img/littleWorld/v2_fp_weights.jpg" alt="以颜色显示第一人称手臂的蒙皮权重" width="1200" height="700" loading="lazy"><figcaption><b>彩色蒙皮权重：</b> 蓝色为 <code>lowerarm_r</code>，青色与绿色为两根扭转骨，黄色为 <code>wrist_helper_r</code>，橙色为 <code>hand_r</code>，各手指另用一种颜色。柔和过渡表示权重衰减。</figcaption></figure>
+<figure class="fig reveal"><img class="lw-demo-gif" src="../../assets/img/littleWorld/v2_fp_twist.gif" alt="带线框的第一人称前臂翻转至掌心向上" width="960" height="540" loading="lazy" decoding="async"><figcaption><b>掌心向上的近景：</b> 姿势检查序列中的翻转，叠加线框。旋转关键帧分布在前臂各骨骼上（<code>lowerarm_twist_01_r</code> 30°, <code>lowerarm_twist_02_r</code> 60°, <code>wrist_helper_r</code> 85°），让皮肤从肘到腕逐渐转动。</figcaption></figure>
+<p>导出同时写入三个插槽，供 Katrina 的手部交互附着，让物体在手中的位置由美术定义：</p>
+<div class="lw-split reveal"><div class="code-list"><div><code>grip_r</code><p>Grip 姿势下手指环绕区域的中心，适配约 2.2 cm 粗的握柄，例如船桨。</p></div><div><code>palm_r</code><p>V2 皮肤的掌心中心，朝向掌外。</p></div><div><code>index_tip_r</code><p>食指指尖，用于触碰 UI。</p></div></div><figure class="fig"><img src="../../assets/img/littleWorld/v2_fp_grip_socket.jpg" alt="闭合手掌中放置于握持插槽的测试握柄" width="1200" height="900" loading="lazy"><figcaption>将 2.2 cm 测试握柄放在 <code>grip_r</code> 上，Grip 姿势下恰好位于闭合手指内侧。</figcaption></figure></div>
+<p>为早期“玩家在人偶体内醒来”的结尾方案，我还制作了 <code>SK_FP_DollArm</code>：带球形指关节与服装袖口的釉面瓷质前臂，绑定到 <strong>相同的 25 关节骨架</strong>，无需修改即可复用全部手部姿势与握持插槽。最终构建前结尾方案发生变化，因此人偶手臂未进入游戏。</p>
+<div class="gallery g2 reveal" style="--ar:12/7"><figure><img src="../../assets/img/littleWorld/v2_fp_arm.jpg" alt="第一人称手臂 V2" width="1200" height="700" loading="lazy"><figcaption><b>SK_FP_Arm_R_V2</b></figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_fp_skeleton.jpg" alt="手臂骨架透视图" width="1200" height="700" loading="lazy"><figcaption>25 个关节，透视图</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_fp_dollarm.jpg" alt="为结尾制作的瓷质人偶手臂" width="1200" height="700" loading="lazy"><figcaption><b>SK_FP_DollArm_R</b> 用于早期结尾方案</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_fp_dollarm_wire.jpg" alt="瓷质人偶手臂线框" width="1200" height="700" loading="lazy"><figcaption>相同骨架，线框视图</figcaption></figure></div>
+</section><section class="lw-sub" id="ui"><h3>场景内 UI：响应玩法的美术资产</h3>
+<p>VR 中的屏幕空间平面 UI 容易破坏沉浸感，因此多数界面被制作成场景中的实体。歌唱轨道位于船头栏杆上：玩家歌唱时，音符沿音乐盒式五线谱移动并穿过判定环。每个部件都设有独立辉光材质槽，供引擎通过动态材质实例驱动待机、激活、命中与错过状态。</p>
+<div class="gallery g5 reveal" style="--ar:1/1"><figure><img src="../../assets/img/littleWorld/v2_asset_SongLane.jpg" alt="歌唱轨道的五线谱段" width="640" height="640" loading="lazy"><figcaption><b>歌唱轨道：</b> 可弯曲的五线谱段</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_HitRing.jpg" alt="判定环" width="640" height="640" loading="lazy"><figcaption><b>判定环</b></figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_Note_Player.jpg" alt="玩家音符" width="640" height="640" loading="lazy"><figcaption><b>玩家音符，</b> 命中时填充金色</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_PitchCursor.jpg" alt="音高游标" width="640" height="640" loading="lazy"><figcaption><b>音高游标</b></figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_Ticket.jpg" alt="歌唱门票" width="640" height="640" loading="lazy"><figcaption><b>门票，</b> 可抓取</figcaption></figure></div>
+<p>最终构建保留了这些部件：歌唱轨道、玩家音符、判定环与音高游标组成歌唱 UI，门票在登船时交出。我也围绕这些部件设计并制作了游戏内界面；早期的停靠珠、呼吸标记与腕带未进入最终版本。</p>
+<figure class="fig reveal"><img src="../../assets/img/littleWorld/ue_songui.jpg" alt="在 Unreal 中组装的歌唱轨道、音符、判定环与门票" width="1440" height="390" loading="lazy"><figcaption>UI 测试关卡中组装的歌唱界面：音符沿轨道进入判定环。</figcaption></figure>
+</section><section class="lw-sub" id="visitor"><h3>访客角色：MetaHuman</h3>
+<p>访客由我在 MetaHuman Character 编辑器中从候选面孔开始设计，是玩家在镜子和回放中看到的人物。为控制 VR 渲染负担，她使用默认 MetaHuman 服装；头发与眉毛采用卡片，并配合头发壳体，替代毛发束与定制服装。</p>
+<figure class="fig reveal"><img src="../../assets/img/littleWorld/ue_metahuman.jpg" alt="MetaHuman Character 编辑器中的访客 MetaHuman" width="1600" height="950" loading="lazy"><figcaption><b>MH_DreamerVisitor_V2</b> 在 MetaHuman Character 编辑器中。</figcaption></figure>
+</section>
+</section>
+
+<section class="p-sec lw-chapter" id="world"><h2><span class="n">05</span>场景搭建、镜头调度与特效</h2>
+<p class="lw-deck">展厅建立欢快的表象，结尾则让熟悉角色变得具有威胁。早期后台资产记录了项目范围的演变。</p>
+<nav class="lw-subnav" aria-label="场景、调度与特效章节"><a href="#sets">布景与道具</a><a href="#backstage">后台探索</a><a href="#ending">结尾</a><a href="#vfx">特效</a></nav>
+<section class="lw-sub" id="sets"><h3>布景与道具：最终资产及早期探索</h3>
+<p>展厅沿用第一轮制作的门、塔、宫殿与龙，均采用风格化舞台布景片，细节集中在水道可见的一侧。后续美术迭代补充玩法所需部件，并修改部分道具。</p>
+<figure class="fig reveal"><img src="../../assets/img/littleWorld/maya_architecture.jpg" alt="Maya 中并排展示的七件建筑布景" width="1520" height="510" loading="lazy"><figcaption><b>真实尺度的亚洲布景：</b> 宣礼塔、宝塔、韩式门、宫殿、鸟居、泰式塔与金色佛塔。</figcaption></figure>
+<h4>乘船设施部件</h4>
+<div class="gallery g4 reveal" style="--ar:1/1"><figure><img src="../../assets/img/littleWorld/v2_asset_TicketPodium.jpg" alt="带音乐盒喇叭的检票台" width="640" height="640" loading="lazy"><figcaption><b>检票台</b> 带音乐盒喇叭，用于登船时的歌唱检票</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_TopiaryCone.jpg" alt="修改后的锥形绿植" width="640" height="640" loading="lazy"><figcaption><b>绿植 V2，</b> 层叠叶片</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_TopiaryBall.jpg" alt="修改后的球形绿植" width="640" height="640" loading="lazy"><figcaption><b>绿植 V2，</b> 叶片簇</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_WelcomeSign.jpg" alt="“Welcome to Asia”标牌" width="640" height="640" loading="lazy"><figcaption><b>欢迎标牌 V2</b> 新增英文文字</figcaption></figure></div>
+<h4>设施部件探索（未用于最终构建）</h4>
+<div class="gallery g4 reveal" style="--ar:1/1"><figure><img src="../../assets/img/littleWorld/v2_asset_SongStop.jpg" alt="歌唱停靠点荷叶台" width="640" height="640" loading="lazy"><figcaption><b>歌唱停靠点。</b> 为歌唱停靠段制作；最终版本改为在人偶前停靠，因此未使用</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_wire_SongStop.jpg" alt="歌唱停靠点线框" width="640" height="640" loading="lazy"><figcaption>歌唱停靠点，灰模与线框</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_RiverDrop.jpg" alt="下坠水道段" width="640" height="640" loading="lazy"><figcaption><b>水道下坠。</b> 船下方的水道底部塌落；未用于最终构建</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_wire_RiverDrop.jpg" alt="下坠水道线框" width="640" height="640" loading="lazy"><figcaption>下坠水道，灰模与线框</figcaption></figure></div>
+
+<h4 id="backstage">后台：烧毁的房间（已删减）</h4>
+<p>早期计划让游船在布景背后的一间烧毁后台结束，并加入引水谜题。这里需要不同于展厅的材质语言：胶合板、钢、砖、焦炭与烟灰，以及相同道具烧毁和破损后的版本。房间与道具已完成建模和贴图，但为控制性能与范围，我们最终删减了这一玩法；以下资产均未进入最终游戏。</p>
+<div class="gallery g4 reveal" style="--ar:1/1"><figure><img src="../../assets/img/littleWorld/v2_asset_SluiceGate.jpg" alt="带手轮的水闸" width="640" height="640" loading="lazy"><figcaption><b>水闸</b> 原计划在解谜完成后升起</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_WaterSource.jpg" alt="带破裂出水口的黄铜高位水箱" width="640" height="640" loading="lazy"><figcaption><b>水源：</b> 带破裂出水口的铆接水箱</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_DollShelf.jpg" alt="摆放备用人偶头部与手部的架子" width="640" height="640" loading="lazy"><figcaption><b>人偶架：</b> 备用头部全部面向玩家</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_RiverBed.jpg" alt="干涸河床与终点水池" width="640" height="640" loading="lazy"><figcaption><b>干涸河床</b> 与终点水池</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_FlatBack_L.jpg" alt="舞台布景片背面" width="640" height="640" loading="lazy"><figcaption><b>布景片背面：</b> 木条、支撑架与喷字标记</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_FlatBack_M.jpg" alt="宝塔布景片背面" width="640" height="640" loading="lazy"><figcaption>从背后观察宝塔布景片</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_Debris_Lantern.jpg" alt="烧毁的纸灯笼" width="640" height="640" loading="lazy"><figcaption><b>残骸：</b> 烧毁的纸灯笼</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_Debris_Pedestal.jpg" alt="破损的人偶台座" width="640" height="640" loading="lazy"><figcaption>破损的人偶台座</figcaption></figure></div>
+<p>谜题部件来自旧游乐设施，可抓取并排列，将水引向水闸。每件资产的轴心位于抓取点，水道两端设有命名明确的入口与出口插槽，便于在引擎中吸附拼接。</p>
+<div class="gallery g4 reveal" style="--ar:1/1"><figure><img src="../../assets/img/littleWorld/v2_asset_RoofPiece.jpg" alt="用作水槽的屋檐" width="640" height="640" loading="lazy"><figcaption><b>屋顶部件</b> 改作引水槽</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_Trough.jpg" alt="木质水槽" width="640" height="640" loading="lazy"><figcaption><b>水槽，</b> 一端烧毁变短</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_CanalChute.jpg" alt="破损的水道弯段" width="640" height="640" loading="lazy"><figcaption><b>水道滑槽，</b> 来自乘船水道的破损弯段</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_asset_FanDeflector.jpg" alt="太阳扇导流板" width="640" height="640" loading="lazy"><figcaption><b>扇形导流板</b> 来自太阳扇布景片</figcaption></figure></div>
+</section><section class="lw-sub" id="ending"><h3>结尾调度：检票员</h3>
+<p class="lw-backlink"><a href="#ending-preview">观看 11 秒结尾片段 ↑</a></p><p>体验回到排队大厅，以开场的检票员收尾：将合唱女孩人偶放大 1.65 倍至真人尺度。场景用黑色闪烁遮挡三次硬切；每次切换都让玩家更接近她（250、165、95 cm），视线也更低（150、138、116 cm），仿佛玩家正缩小到人偶高度。面部底光随切换闪烁，两个人偶出现在她两侧；她播放减速的歪头动画，嘴部开合随台词音量变化。</p>
+
+<div class="gallery g3 reveal" style="--ar:3/2"><figure><img src="../../assets/img/littleWorld/ue_end_1.jpg" alt="距检票员人偶 250 cm 的视角" width="900" height="600" loading="lazy"><figcaption><b>镜头 1：</b> 距离 250 cm，视高 150 cm</figcaption></figure><figure><img src="../../assets/img/littleWorld/ue_end_2.jpg" alt="距检票员人偶 165 cm 的视角" width="900" height="600" loading="lazy"><figcaption><b>镜头 2：</b> 距离 165 cm，视高 138 cm</figcaption></figure><figure><img src="../../assets/img/littleWorld/ue_end_3.jpg" alt="距检票员人偶 95 cm 的视角" width="900" height="600" loading="lazy"><figcaption><b>镜头 3：</b> 距离 95 cm，视高 116 cm</figcaption></figure></div>
+<p class="note">在编辑器中从三个相机位置截取，未启用结尾的闪烁、底光与暗色调色。</p>
+</section><section class="lw-sub" id="vfx"><h3>Niagara 特效与测试关卡研究</h3>
+<p>Niagara 系统使用四种小型特效材质：加法、半透明、序列帧火焰与网格辉光。最终版本中的指挥火焰也使用该火焰序列帧。水流与火焰系统原为后台制作，因此以下展示来自特效测试关卡。</p>
+<div class="gallery g3 reveal" style="--ar:6/5"><figure><img src="../../assets/img/littleWorld/ue_fx_ripple.jpg" alt="判定环周围的声音涟漪" width="900" height="748" loading="lazy"><figcaption><b>声音涟漪：</b> 玩家歌唱时从判定环向外扩散</figcaption></figure><figure><img src="../../assets/img/littleWorld/ue_fx_fire.jpg" alt="烧毁纸灯笼上的序列帧火焰" width="900" height="748" loading="lazy"><figcaption><b>火焰：</b> 烧毁灯笼上的序列帧火焰</figcaption></figure><figure><img src="../../assets/img/littleWorld/ue_fx_water.jpg" alt="从水箱流入水槽的水流" width="1215" height="868" loading="lazy"><figcaption><b>水流</b> 用于已删减的引水谜题</figcaption></figure></div>
+</section>
+</section>
+
+<section class="p-sec lw-chapter" id="pipeline"><h2><span class="n">06</span>资产交付与渲染成本</h2>
+<p class="lw-deck">制作依据：完整记录的 Maya → Unreal 交付流程、可复用资产库，以及注明测试条件的优化前后 GPU 记录。</p>
+<nav class="lw-subnav" aria-label="资产交付与渲染成本章节"><a href="#performance">GPU 测量</a><a href="#export">导出与元数据</a><a href="#inventory">资产清单</a></nav>
+<section class="lw-sub" id="performance"><h3>性能：头显试玩中的测量</h3>
+<p>我在 <strong>头显试玩</strong> 中分析 GPU 成本，并降低各段体验的渲染开销。以下为优化前后单次捕获的 <strong>GPU 帧耗时，单位为毫秒</strong>，数值越低越好。这些数据记录特定视角与渲染阶段，不代表整个体验的平均 FPS。</p>
+<div class="tbl-wrap"><table class="p-table lw-perf"><caption>头显试玩 · GPU 耗时，单位 ms · 越低越好</caption><thead><tr><th scope="col">视角 / 测量范围</th><th scope="col">优化前</th><th scope="col">优化后</th></tr></thead><tbody>
+<tr><th scope="row">亚洲房间（10 月 31 日优化）</th><td>29.5 ms</td><td>17.9 ms</td></tr>
+<tr><th scope="row">游船停靠点</th><td>16.9 ms</td><td>11.8–13.4 ms</td></tr>
+<tr><th scope="row">下坠段，水池处</th><td>26.7 ms</td><td>15.6 ms</td></tr>
+<tr><th scope="row">水下</th><td>20.1 ms</td><td>9.8 ms</td></tr>
+<tr><th scope="row">入口镜面（主视图 + 镜面视图）</th><td>13.6 + 11.1 ms</td><td>7.5 + 7.7 ms</td></tr>
+<tr><th scope="row">排队区 Base Pass</th><td>6.4 ms</td><td>5.7 ms</td></tr>
+</tbody></table></div>
+<p class="note">镜面一行分别记录主视图与镜面视图；排队区一行仅测量 Base Pass。两者不能作为完整帧耗时直接比较。访客 MetaHuman 记录的 GPU 成本约为 0.25 ms。</p>
+<h4>优化阶段的调整</h4>
+
+<div class="code-list"><div><code>关闭 Substrate</code><p>Katrina 放在 UI 文件夹中的水材质效果很好，但它使用 Unlit 着色，未从项目全局启用的 Substrate 中获益。我在优化阶段关闭了 Substrate。</p></div><div><code>静态网格 LOD</code><p>90 个静态网格中有 85 个设置三级 LOD，三角面比例为 100%、50%、25%，在屏幕尺寸 1.0、0.35、0.15 时切换。</p></div><div><code>人偶 LOD</code><p>每个人偶有四级 LOD，顶点数从约 37k 降至约 2.5k，降低远处水道人偶的成本。</p></div><div><code>MetaHuman</code><p>使用默认服装、发片与头发壳体，替代毛发束及定制服装。</p></div></div>
+<p class="note">前后记录反映的是整轮优化的综合结果，未单独隔离各项修改的贡献。</p>
+<h4>优化后的渲染设置</h4>
+<p>以下设置读取自优化后的 Unreal 项目：</p>
+<div class="code-list"><div><code>前向着色</code><p>启用，采用 2× MSAA，替代时域抗锯齿。</p></div><div><code>实例化立体渲染</code><p>启用，在同一 Pass 中绘制双眼。</p></div><div><code>Lumen</code><p>全局光照与反射均关闭；光线追踪关闭。</p></div><div><code>阴影</code><p>使用普通阴影贴图，替代虚拟阴影贴图。</p></div><div><code>Post-processing</code><p>关闭运动模糊、自动曝光、环境光遮蔽与镜头光晕；保留 Bloom。</p></div><div><code>Substrate</code><p>关闭（见上文）。</p></div></div>
+</section><section class="lw-sub" id="export"><h3>FBX + JSON：清晰可读的交付</h3>
+<p>每件资产从其源场景导出到一个 <code>export/</code> 与 Unreal 内容目录对应的目录结构，每次导出都会在 FBX 旁写入 <strong>JSON 附属文件</strong> ，记录 Maya 源文件、Unreal 目标目录、三角面与网格数量、Unreal 单位下的尺寸、材质槽、动画片段与修改说明。Katrina 无需打开 Maya 就能检查尺寸、轴心或插槽，我也保留了每次迭代的书面记录。</p>
+<div class="code-wrap full reveal"><div class="code-bar"><b>export/Characters/Doll/SK_Doll_Sari.json</b></div><pre class="code"><code>{
+  "asset": "SK_Doll_Sari",
+  "type": "SkeletalMesh",
+  "unreal_folder": "/Game/LittleWorld/Art/Characters/Doll",
+  "notes": "Revised Oct 2026: Pallu rebuilt as draped fabric with folds; softened hairline.",
+  "triangles": 63866,
+  "meshes": 9,
+  "size_ue_cm_xyz": [78.0, 78.0, 90.1],
+  "materials": ["MI_LW_Doll_DollFaceC", "MI_LW_Doll_DollHand", "MI_LW_Doll_Magenta", "MI_LW_Doll_Pink", "…"]
+}</code></pre></div>
+<div class="tbl-wrap reveal"><table class="p-table"><thead><tr><th>Maya 场景</th><th>Unreal 资产</th><th>数量</th></tr></thead><tbody>
+<tr><td><code>SM_*.ma</code></td><td>静态网格</td><td>84</td></tr>
+<tr><td><code>SK_Doll_*.ma</code></td><td>骨骼网格，共用一个 <code>SKEL_Doll</code></td><td>23</td></tr>
+<tr><td><code>SK_FP_*.ma</code></td><td>使用手部骨架的骨骼网格</td><td>6（V1、V2、人偶手臂；左、右）</td></tr>
+<tr><td>风筝、伞、钟楼</td><td>拥有独立骨架的骨骼网格</td><td>3</td></tr>
+<tr><td><code>A_*.ma</code> （引用绑定）</td><td>动画序列</td><td>14 段人偶动画、4 段道具动画、28 个手部姿势</td></tr>
+</tbody></table></div>
+</section><section class="lw-sub" id="inventory"><h3>制作规模</h3>
+<div class="stat-row"><div><b>116</b><span>Maya 资产场景，每件资产一个</span></div><div><b>23</b><span>共用一套 13 关节骨架的人偶</span></div><div><b>20</b><span>面部贴图：4 种面孔 × 5 种状态</span></div><div><b>46</b><span>动画场景：人偶、道具与手部</span></div></div><div class="ta-box reveal"><h4><i class="fa-solid fa-bolt"></i> 制作清单</h4><ul><li>116 个资产场景与 46 个动画场景，以 FBX 导出，配套 144 个 JSON 附属文件</li><li>美术迭代重制 23 个人偶：雕塑式瓷质头部、绘制面孔与雕塑式手部</li><li>4 组面孔 × 5 种状态（中性、三个歌唱元音、凝视），用于歌唱与恐怖段落</li><li>23 个人偶共用一套 13 关节骨架和 14 段关键帧动画</li><li>第一人称 VR 手臂使用 25 关节骨架与 8 种姿势，另有瓷质人偶版本</li><li>实体建模的场景内 UI：歌唱轨道、音符、判定环、音高游标与门票</li><li>Unreal 中完成：场景布置与灯光、一个主材质及 116 个实例、歌唱嘴部材质、Niagara 特效、结尾场景、访客 MetaHuman 与性能优化</li></ul></div>
+</section>
+</section>
+
+<section class="p-sec lw-chapter" id="validation"><h2><span class="n">07</span>试玩与项目署名</h2>
+<p class="lw-deck">项目通过串流连接的头显进行试玩。照片记录了歌唱、引导人偶，以及利用手部追踪划船的过程。</p>
+
+<section class="lw-sub" id="playtest"><h3>试玩：实际交互</h3>
+<p>我们在连接电脑的 VR 头显上试玩了该构建。照片中的笔记本镜像画面展示了在停靠点与人偶合唱、用双手引导人偶回家，以及随音乐划船。</p>
+<div class="gallery g4 reveal" style="--ar:4/5"><figure><img src="../../assets/img/littleWorld/v2_playtest_headset.jpg" alt="试玩者戴着 VR 头显，双手握拳，队友在旁观察" width="1206" height="1397" loading="lazy"><figcaption>试玩者双手握拳划船</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_playtest_sing.jpg" alt="笔记本镜像画面中的人偶与歌唱提示" width="1005" height="1400" loading="lazy"><figcaption>在停靠点与人偶合唱</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_playtest_guide.jpg" alt="笔记本镜像画面中用第一人称双手引导人偶" width="1311" height="1400" loading="lazy"><figcaption>用双手“引导她们回家”</figcaption></figure><figure><img src="../../assets/img/littleWorld/v2_playtest_row.jpg" alt="笔记本镜像画面中的水道入口与划船提示" width="1400" height="1379" loading="lazy"><figcaption>体验开始时“随音乐划船”</figcaption></figure></div>
+<h4>试玩后的调整</h4>
+<div class="code-list"><div><code>观察</code><p>停靠点的聚光灯会照亮需要合唱的人偶，但试玩者反馈，仅靠聚光灯不足以吸引他们转头注意到目标。</p></div><div><code>调整</code><p>我为聚光灯加入闪烁过渡，利用光线变化吸引视线，让玩家注意到歌唱人偶。</p></div></div>
+</section><section class="lw-sub" id="notes"><h3>署名、音乐与使用说明</h3>
+<p class="note"><strong>音乐与使用。</strong> <em>Little World</em> 是为 USC CTIN 534 制作的非商业学生项目。乘船体验使用迪士尼歌曲 <em>It's a Small World</em> ，词曲作者为 Richard M. Sherman 与 Robert B. Sherman，我们不拥有其版权。因此游戏不会发布或销售，也不公开使用该曲的乘船录像。本页唯一的视频是结尾，仅使用我们自己的声音与台词，未使用该歌曲；其他内容均为美术展示。</p>
+</section>
+</section>
+
+    <div class="p-next">
+      <a href="noWayOut.html"><small>← 上一个项目</small><b>No Way Out</b></a>
+      <a class="r" href="theFeeding.html"><small>下一个项目 →</small><b>The Feeding</b></a>
+    </div>
+    </main>
+  </div>
+</div>
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>联系我</h3>
+        <p>欢迎来信交流技术美术相关机会或项目合作： <a href="mailto:xingyan@usc.edu" style="color:var(--accent)">xingyan@usc.edu</a></p>
+      </div>
+      <div class="socials">
+        <a href="mailto:xingyan@usc.edu" aria-label="邮箱"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/liu-xingyan-yolanda6" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://yollienarae.itch.io" target="_blank" rel="noopener" aria-label="itch.io"><i class="fa-brands fa-itch-io"></i></a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Yolanda Liu · 保留所有权利</div>
+  </div>
+</footer>
+<script src="../../assets/js/gl.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

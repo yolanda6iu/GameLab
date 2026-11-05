@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rhythm: Echo of the Disciple · Yolanda Liu，技术美术</title>
+<meta name="description" content="为九人 Unreal Engine Game Jam 团队负责灯光、节奏编程与制作管理。">
+<meta property="og:title" content="Rhythm: Echo of the Disciple · Yolanda Liu，技术美术">
+<meta property="og:description" content="为九人 Unreal Engine Game Jam 团队负责灯光、节奏编程与制作管理。">
+<meta name="theme-color" content="#F2EEE6">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;&gt;&lt;rect width=&#x27;64&#x27; height=&#x27;64&#x27; fill=&#x27;%23F2EEE6&#x27;/&gt;&lt;text x=&#x27;32&#x27; y=&#x27;44&#x27; font-family=&#x27;Georgia,serif&#x27; font-size=&#x27;34&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;%23A8412A&#x27;&gt;YL&lt;/text&gt;&lt;/svg&gt;">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Inter:wght@300..600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/portfolio.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../../assets/css/languages.css">
+<link rel="alternate" hreflang="en" href="../../projects/rhythmEcho.html" data-language-alternate>
+<link rel="alternate" hreflang="zh-CN" href="rhythmEcho.html" data-language-alternate>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-text">Yolanda Liu<small>技术美术</small></span>
+    </a>
+    <a class="language-switch" href="../../projects/rhythmEcho.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="site-navigation"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="site-navigation">
+      <li class="has-menu"><a href="../index.html#work">项目</a><div class="menu"><div class="grp"><small>工具与程序化系统</small><a href="sdMaterialTool.html">AI 无缝材质生成器<span>Designer 插件 · PBR 材质工作流</span></a><a href="psAiToolkit.html">AI 创作工具集<span>Photoshop 工具 · 可编辑图层输出</span></a><a href="headspace.html">Headspace <em class="wip">开发中</em><span>编辑器工具 · 材质 · 破碎系统</span></a><a href="travelTrove.html">TravelTrove<span>AI 美术工作流 · UX 原型</span></a></div><div class="grp"><small>角色与动画</small><a href="littleWorld.html">Little World<span>共用骨架 · 歌唱表情 · VR</span></a><a href="noWayOut.html">No Way Out<span>3D 美术 · 动画 · 引擎集成</span></a></div><div class="grp"><small>材质、灯光与特效</small><a href="theFeeding.html">The Feeding<span>影视灯光 · 材质 · PCG</span></a><a href="rhythmEcho.html">Rhythm: Echo of the Disciple<span>节奏系统 · 响应式灯光</span></a><a href="bubbleFactory.html">Bubble Factory<span>风格化材质 · 玩法反馈</span></a></div><div class="grp"><small>玩法与交互</small><a href="riverOfForgetting.html">River of Forgetting<span>熬药系统 · 分支结局</span></a><a href="brokenStage.html">Broken Stage<span>双语解谜 · 叙事系统</span></a><a href="puppetMystery.html">Puppet Mystery<span>房间加载 · 解谜 · WebGL</span></a></div><div class="grp"><small>美术指导、戏剧与音频</small><a href="gravitas.html">Gravitas<span>原创配乐 · 音效 · 叙事</span></a><a href="theVillage.html">宝岛一村<span>妆造统筹</span></a><a href="theInsanity.html">你好疯子<span>服装设计 · 制作统筹</span></a></div></div></li>
+      <li><a href="../experience.html">工作经历</a></li>
+      <li><a href="../shaders.html">着色器实验室</a></li>
+      <li><a href="../skills.html">技能</a></li>
+      <li><a href="../about.html">关于我</a></li>
+      <li><a href="../resume.html">简历</a></li>
+      <li><a class="btn-nav" href="../resume.html#contact-top">联系</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero h-wide">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html#work">作品</a> / <a href="../index.html#work-render">渲染与着色</a> / Rhythm: Echo of the Disciple</div>
+    <span class="tag render">渲染与着色</span>
+    <h1 class="long">Rhythm: Echo of the Disciple</h1>
+    <p class="q">为九人 Unreal Engine Game Jam 团队负责灯光、节奏编程与制作管理。</p>
+    <div class="tags"><span class="tag">Unreal Engine 5.6</span><span class="tag">Lumen</span><span class="tag">天空与灯光</span><span class="tag">Quartz</span><span class="tag">蓝图</span><span class="tag">制作管理</span><span class="tag">IP 设计</span></div>
+  </div>
+  <div class="bg"><img src="../../assets/img/rhythmEcho/gate_dusk.jpg" alt="Rhythm: Echo of the Disciple 主视觉"></div>
+</header>
+<div class="wrap">
+  <div class="facts"><div><small>职责</small><span>制作人 · 开发者 · 技术美术</span></div><div><small>团队</small><span>9 人</span></div><div><small>年份</small><span>2025</span></div><div><small>引擎</small><span>Unreal Engine 5.6</span></div><div><small>活动</small><span>Global Game Jam × WIPO</span></div></div>
+  <div class="p-links"><a class="btn primary" href="https://yollienarae.itch.io/rhythmechoofthedisciple" target="_blank" rel="noopener"><i class="fa-brands fa-itch-io"></i> 在 itch.io 下载</a><a class="btn" href="https://www.youtube.com/watch?v=724kNPAQR84" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> 预告片</a></div>
+  <div class="p-layout">
+    <aside class="toc">
+      <h4>本页目录</h4>
+      <ol><li><a href="#overview">项目概述</a></li><li><a href="#pipeline">制作：一个月的敏捷迭代</a></li><li><a href="#visuals">视觉：场景布置与材质</a></li><li><a href="#lighting">天空与灯光</a></li><li><a href="#rhythm-engine">代码：节奏引擎</a></li><li><a href="#puzzles">代码：谜题与关卡流程</a></li><li><a href="#ip">IP 调研</a></li><li><a href="#challenges">挑战与解决方案</a></li></ol>
+      <div class="next-proj"><a href="bubbleFactory.html"><small>下一个项目</small>Bubble Factory →</a></div>
+    </aside>
+    <main class="p-content">
+      <div class="ta-box reveal"><h3><i class="fa-solid fa-bolt"></i> 项目亮点</h3><ul><li>四个世界的天空与灯光：逐关调节 Lumen、VSM 与 Ultra Dynamic Sky</li><li>由进度状态控制的灯光玩法反馈</li><li>基于 Quartz 音频时钟、数据驱动谱面的节奏引擎</li><li>连接三个谜题的关卡流程、存档与状态系统</li><li>场景布置、实时材质与包体大小优化</li><li>制作人：协调九人的管线与交付</li></ul></div>
+      
+<section class="p-sec" id="overview"><h2><span class="n">01</span>项目概述</h2>
+
+<p class="lead"><em>Rhythm: Echo of the Disciple</em> （<em>律界：众声的回环</em>）是一款第一人称 3D 音乐节奏与解谜冒险，为 <strong>Global Game Jam × WIPO“Next Great IP”Jam</strong>制作。玩家扮演“无声者”，世界树若木最后的回响，穿越因“共鸣崩塌”而失声的领域，以中国少数民族音乐传统中的神圣乐器唤醒它们。</p>
+<p>我是两位制作人之一、三位开发者之一，也是团队唯一的技术美术。我管理九人制作管线，负责各领域的天空、灯光与渲染，在引擎中布景和配置材质，编写节奏引擎，并将谜题关卡连接为完整可玩旅程。</p>
+<div class="stat-row"><div><b>9</b><span>来自六个工种的团队成员</span></div><div><b>4</b><span>领域，各为独立关卡</span></div><div><b>4</b><span>数据化乐器谱面</span></div><div><b>约 20 分钟</b><span>itch.io 上的可玩 Demo</span></div></div>
+<div class="video reveal"><iframe src="https://www.youtube-nocookie.com/embed/724kNPAQR84" title="Rhythm: Echo of the Disciple · 预告片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+<div class="gallery g3  reveal" style="--ar:16/9"><figure><img src="../../assets/img/rhythmEcho/itch_1.jpg" alt="乐器试炼室" width="794" height="446" loading="lazy"><figcaption>乐器试炼室</figcaption></figure><figure><img src="../../assets/img/rhythmEcho/itch_2.jpg" alt="黄昏下的世界树之门" width="794" height="446" loading="lazy"><figcaption>黄昏下的世界树之门</figcaption></figure><figure><img src="../../assets/img/rhythmEcho/itch_3.jpg" alt="乐器祭坛：试炼进行中" width="794" height="446" loading="lazy"><figcaption>乐器祭坛：试炼进行中</figcaption></figure></div>
+
+</section>
+<section class="p-sec" id="pipeline"><h2><span class="n">02</span>制作：一个月的敏捷迭代</h2>
+
+<p>Kyrene Zhang 与我组织九人团队完成一个月开发，其中包含两周集中实现。按四个周冲刺推进，每周以可玩构建结束。根据试玩反馈，我们将最初九个领域的范围收敛为四领域 Demo。</p>
+<div class="team reveal"><div class="me"><small>制作人</small><span><b>Yolanda Liu</b> · Kyrene Zhang</span></div><div class="me"><small>开发</small><span>Oley Zhou · Kyrene Zhang · <b>Yolanda Liu</b></span></div><div class="me"><small>技术美术</small><span><b>Yolanda Liu</b></span></div><div class=""><small>美术</small><span>Aldo Kai · Cecilia Han · Bi Hongying</span></div><div class=""><small>音频</small><span>Katria Qin</span></div><div class=""><small>编剧 · 发行</small><span>Bill Dong · Haley Wang</span></div></div><div class="sprints reveal"><div class="sprint"><small>第 1 周</small><h4>概念与 IP</h4><ul><li>IP 调研：乐器与领域选择</li><li>确定世界观、标题与美术方向</li><li>领域 I 灰盒，首次 Quartz 时钟测试</li></ul><div class="out">→ 纸面原型 + 灰盒</div></div><div class="sprint"><small>第 2 周</small><h4>核心循环</h4><ul><li>节奏引擎与首份鼓谱</li><li>领域 II–IV 谜题原型</li><li>约定美术与音频交付规则</li></ul><div class="out">→ 可玩的鼓试炼</div></div><div class="sprint"><small>第 3 周</small><h4>内容</h4><ul><li>完成四个领域的布景与灯光</li><li>古瓢琴、芦笙与最终谱面</li><li>进度状态、存档与传送器串联流程</li></ul><div class="out">→ 可完整游玩的初版</div></div><div class="sprint"><small>第 4 周</small><h4>打磨与交付</h4><ul><li>根据试玩调整时序、判定窗口与生命值</li><li>灯光可读性与构建体积优化</li><li>预告片、itch.io 页面与 WIPO 提交</li></ul><div class="out">→ Demo 发布</div></div></div><div class="rituals reveal"><div><b>每日站会</b>15 分钟同步美术、音频与代码阻碍</div><div><b>每周试玩构建</b>各工种试玩同一版本</div><div><b>复盘与重新规划</b>根据试玩结果删减或调整范围</div><div><b>统一任务看板</b>每次交付对应一张有负责人的卡片</div></div>
+<p>我也负责集成。交接出现问题时，我会更新团队交付要求：音乐附速度与小节数，对话分中英字段，美术提供可直接摆放的网格。</p>
+
+</section>
+<section class="p-sec" id="visuals"><h2><span class="n">03</span>视觉：场景布置与材质</h2>
+
+<p>美术团队制作重点资产，我负责 Unreal 中的摆放与材质。每个领域都先搭建空间，再布置乐器、雕像和建筑并调整尺度；地面使用景观材质实例，祭坛使用抛光大理石、红花岗岩与氧化金属，遗物使用小型金银主材质。不会移动的道具合并为静态网格，让每间房的绘制调用从数十次降至少量。</p>
+<figure class="fig reveal"><img src="../../assets/img/rhythmEcho/stage_tree.jpg" alt="&lt;b&gt;节奏舞台。&lt;/b&gt; 乐器试炼所在的青铜与大理石树，由我在引擎中布景并配置材质。乐器悬挂在枝条上，等待玩家唤醒。" width="1338" height="1219" loading="lazy"><figcaption><b>节奏舞台。</b> 乐器试炼所在的青铜与大理石树，由我在引擎中布景并配置材质。乐器悬挂在枝条上，等待玩家唤醒。</figcaption></figure>
+<div class="gallery g3  reveal" style="--ar:1/1"><figure><img src="../../assets/img/rhythmEcho/inst_drum.jpg" alt="鼓遗物" width="1144" height="1037" loading="lazy"><figcaption>鼓遗物</figcaption></figure><figure><img src="../../assets/img/rhythmEcho/inst_lusheng.jpg" alt="芦笙" width="932" height="937" loading="lazy"><figcaption>芦笙</figcaption></figure><figure><img src="../../assets/img/rhythmEcho/inst_gupiaoqin.jpg" alt="古瓢琴（双弦民间乐器）" width="1377" height="1096" loading="lazy"><figcaption>古瓢琴（双弦民间乐器）</figcaption></figure></div>
+<p>每件乐器置于洞穴中的暖光区域，与冷色大理石地面形成对照，使可演奏物体始终是画面中最亮、最暖的焦点。</p>
+
+</section>
+<section class="p-sec" id="lighting"><h2><span class="n">04</span>天空与灯光</h2>
+
+<p>灯光是我在 <em>Rhythm</em> 中最重视的部分：它建立各领域的氛围，也是游戏向玩家传递信息的方式。整个项目采用 <strong>全动态光照</strong> ，关闭静态光照，使用 <strong>Lumen</strong> 全局光照与反射、 <strong>虚拟阴影贴图</strong> 和硬件光线追踪，让我直到 Jam 最后数小时仍能调整天空，无需烘焙即可查看结果。</p>
+<figure class="fig reveal"><img src="../../assets/img/rhythmEcho/gate_dusk.jpg" alt="&lt;b&gt;世界树之门。&lt;/b&gt; 山脊后的低太阳为圆环勾勒轮廓，门下补光让世界树徽记在深色岩石前仍然清晰。" width="1800" height="1194" loading="lazy"><figcaption><b>世界树之门。</b> 山脊后的低太阳为圆环勾勒轮廓，门下补光让世界树徽记在深色岩石前仍然清晰。</figcaption></figure>
+<div class="gallery g2  reveal" style="--ar:3/2"><figure><img src="../../assets/img/rhythmEcho/sky_ridge.jpg" alt="黄昏山脊：以剪影为主，太阳作为焦点" width="1800" height="1195" loading="lazy"><figcaption>黄昏山脊：以剪影为主，太阳作为焦点</figcaption></figure><figure><img src="../../assets/img/rhythmEcho/sky_stars.jpg" alt="云层之上：底部受光的体积云与头顶星空" width="1791" height="1082" loading="lazy"><figcaption>云层之上：底部受光的体积云与头顶星空</figcaption></figure></div>
+<h3>同一天空系统，不同领域氛围</h3>
+<p>各领域天空均基于 <strong>Ultra Dynamic Sky</strong> ，包含大气、日月与体积云，并逐关调节；需要星空时增加 <strong>GoodSky</strong> 与引擎程序化夜空。局部灯光同时承担玩法语言：暖色表示“演奏这里”，绿色表示“正确”，熄灭表示阶段完成。</p>
+<div class="realms reveal"><div class="realm"><b>领域 I<small>黄昏沙漠 · 房间 1</small></b><p><i>天空与大气</i>Ultra Dynamic Sky 设置低太阳；指数高度雾与局部雾体积叠出山谷层次，体积云捕捉最后的光。</p><p><i>灯光反馈</i>发光的世界树之门作为目标；蝴蝶引导者自带灯光，引领玩家。</p></div><div class="realm"><b>领域 II<small>地砖庭院 · 房间 2</small></b><p><i>天空与大气</i>同一天空系统调得更亮、更冷，以高度雾建立庭院纵深。</p><p><i>灯光反馈</i>每块地砖拥有由 Timeline 渐变驱动的聚光灯；持续站立使其升至 <code>OnIntensity</code>，踩错则全部重置。</p></div><div class="realm"><b>领域 III<small>夜间大厅 · 房间 3</small></b><p><i>天空与大气</i>夜景：在 Ultra Dynamic Sky 大气上叠加 GoodSky 球体与程序化夜空，形成星空。</p><p><i>灯光反馈</i>RGB 谜题直接使用光的混合：两侧红、绿、蓝灯组均需相加为白色。</p></div><div class="realm"><b>领域 IV<small>音律洞穴 · 房间 4</small></b><p><i>天空与大气</i>封闭洞穴，Lumen 让暖光在雕刻墙面间反弹。</p><p><i>灯光反馈</i>每扇音门配置矩形灯；序列推进时，正确门播放辉光特效。</p></div></div>
+<h3>渲染设置与优化</h3>
+<div class="code-list"><div><code>r.DynamicGlobalIlluminationMethod=1<br>r.ReflectionMethod=1</code><p>Lumen 全局光照与反射，让天空与谜题灯光正确反弹，无需光照贴图。</p></div><div><code>r.AllowStaticLighting=False</code><p>完全不烘焙光照，节省 Jam 期间等待时间，也无需打包光照贴图。</p></div><div><code>r.Shadow.Virtual.Enable=1</code><p>虚拟阴影贴图让大型领域中的黄昏长阴影保持清晰。</p></div><div><code>r.RayTracing=True</code><p>在支持的 GPU 上启用硬件光追提升 Lumen 质量，网格距离场作为后备。</p></div><div><code>AutoExposure=False<br>LocalExposure contrast 0.8</code><p>固定曝光保留各领域的调色结果，局部曝光柔化高光与阴影。</p></div><div><code>AC_StateSwitchForLights</code><p>谜题灯光按进度阶段分组，仅启用当前组。</p></div><div><code>SM_MERGED_*</code><p>按房间合并静态道具网格，减少 Draw Call。</p></div><div><code>Shipping · IoStore · Oodle Kraken 7</code><p>Shipping 构建、压缩 Pak、共享材质着色器代码，不含调试文件和崩溃报告器，仅英文，仅 Cook 引用内容。各领域为独立关卡，通过加载画面切换。</p></div></div>
+
+</section>
+<section class="p-sec" id="rhythm-engine"><h2><span class="n">05</span>代码：节奏引擎</h2>
+
+<h3>为什么使用 Quartz</h3>
+<p>我使用 <strong>Quartz</strong> 按 Unreal 音频时钟调度节奏事件，减少对逐帧计时的依赖。节奏系统将该时钟与按小节、拍数表达的谱面结合：</p>
+<ol class="steps"><li><b>每首歌一个时钟。</b> 管理器创建 Quartz 时钟，设置谱面的 <code>BPM_Base</code> 与拍号，并量化启动音乐，使音乐与时钟在同一采样点开始。</li><li><b>玩法以拍计数。</b> 每个 Quartz Tick 推进管理器中的 <code>PlayBeats</code>。音符、生成与漏击均以该值为基准，按拍衡量。</li><li><b>只有判定窗口以秒计。</b> <code>HitWindowSeconds</code> 通过 <code>SecondsPerBeat</code>换算，让快歌与慢歌具有一致的判定公平感。</li></ol>
+<h3>与音频美术共同编谱</h3>
+<p>Katria 与我使用 <strong>小节与拍</strong>编谱，与她在音乐软件中的工作方式一致，使修改沟通和向 Unreal 传递数据更直接。</p>
+<div class="flow reveal"><div><small>1 · 音频</small><b>音轨与速度</b><span>Katria 交付各章节音轨（鼓、古瓢琴、芦笙、终章），附 BPM 与小节数</span></div><div><small>2 · 设置</small><b>谱面资产</b><span>将 BPM、每小节拍数、起始小节和预备拍写入 <code>DA_Chart_Song</code></span></div><div><small>3 · 编谱</small><b>手动录入节拍</b><span>聆听并将每次击打录为 <code>Bar · Beat · BeatFraction · Lane</code></span></div><div><small>4 · 测试</small><b>实机测试</b><span>若整首歌偏早或偏晚，只需调整一次 <code>GlobalOffsetBeats</code> ，无需逐音修改</span></div><div><small>5 · 审阅</small><b>由 Katria 试玩</b><span>她标记需要增删的重音；仅修改谱面，不改蓝图</span></div></div>
+<p>以音乐位置记录音符后，Katria 修改一个小节时，只需改该小节的音符，后续仍保持同步。“第 12 小节，第 3 拍后半拍”在她的音乐软件和 Unreal 中含义一致，减少了大量反复确认。</p>
+<div class="code-wrap full reveal"><div class="code-bar"><b>节奏引擎</b><span>蓝图 → 伪代码</span></div><pre class="code">// Reconstructed from the Blueprint graphs and simplified for reading.
+
+// BP_MusicGameManager · StartMinigame(chart)
+Chart  = DA_Chart_Song_N          // BPM_Base, BeatsPerBar, StartBar, PreRollBeats,
+                                  // ApproachBeats, GlobalOffsetBeats, HitWindowSeconds,
+                                  // LaneX_Offsets, LivesStart, MusicSound, Notes[]
+Clock  = Quartz.CreateNewClock(&quot;Rhythm&quot;)
+Clock.SetBeatsPerMinute(Chart.BPM_Base)
+Clock.SubscribeToQuantizationEvent(Beat, OnQuartzTick) // audio-thread beat events
+Clock.StartClock();  PlayQuantized(Chart.MusicSound)    // music starts on the clock
+OnQuartzTick(): PlayBeats += 1                          // game time = beats heard
+SwapInputContext(IMC_Default -&gt; IMC_Rhythm)           // F G Space J K L become lanes
+
+// every note is data: S_NoteEvent { Bar, Beat, BeatFraction, Lane }
+TargetHitBeats(n) = (n.Bar - StartBar) * BeatsPerBar + n.Beat + n.BeatFraction
+                    + GlobalOffsetBeats
+spawn note when   PlayBeats &gt;= TargetHitBeats(n) - ApproachBeats
+
+// BP_MusicNote · Tick
+alpha = clamp((PlayBeats - (TargetHitBeats - ApproachBeats)) / ApproachBeats, 0, 1)
+Z     = lerp(SpawnZ, HitZ, alpha)          // lands on the judgement line on the beat
+if PlayBeats past the window: Manager.ReportMiss()   // lives - 1, UI &quot;remaining errors&quot;
+
+// BP_JudgementLine · TryHit(lane)
+best = overlapping note in lane with the smallest |PlayBeats - TargetHitBeats|
+if best and |delta| &lt;= HitWindowSeconds:
+    flash the instrument&#x27;s CorrectLight, play HitSound, destroy note
+</pre></div>
+<p>所有乐器共用接口（<code>BPI_Drum</code>），因此同一判定线驱动鼓、芦笙和古瓢琴试炼；每首歌期间，管理器切换到专用节奏输入上下文。</p>
+
+</section>
+<section class="p-sec" id="puzzles"><h2><span class="n">06</span>代码：谜题与关卡流程</h2>
+
+<p>各领域将节奏试炼与谜题结合。Oley Zhou 和 Kyrene Zhang 主导谜题制作，我协助逻辑，并搭建连接三个谜题的共用系统：统一进度状态、存档与关卡切换。</p>
+<div class="flow reveal"><div><small>房间 2</small><b>地砖路径</b><span><code>BP_Puzzle1Manager</code> 统计正确地砖；在 <code>BP_PuzzleTile</code> 上站满指定时间即可点亮，踩错则全部重置</span></div><div><small>房间 3</small><b>RGB 混光</b><span><code>BP_RGB_Master</code> 校验左右子谜题；每侧 R、G、B 单元相加为白色时完成</span></div><div><small>房间 4</small><b>音律门</b><span><code>BP_Puzzle3Manager</code> 检查五声音阶的正确顺序；悬停试听，F + J 组合键选择</span></div></div>
+<div class="code-wrap full reveal"><div class="code-bar"><b>进度、存档与关卡流程</b><span>蓝图 → 伪代码</span></div><pre class="code">// BP_GI (GameInstance) owns the run
+CurrentState : EGameProgressState   // C0S0, C1S0..C1S2, C2S0..C2S2, C3S0..C3S2, C4S0, C4S1
+SetState(s):  CurrentState = s;  SaveGameToSlot(BP_Save);  OnStateChanged.Broadcast(s)
+
+// AC_StateSwitch / AC_StateSwitchForLights, dropped onto any actor
+VisibleInStates : [EGameProgressState]
+OnStateChanged(s): for a in TargetActors:
+    a.SetHidden(s not in VisibleInStates);  a.SetCollision(s in VisibleInStates)
+    // lights: only the current stage&#x27;s puzzle lights are enabled
+
+// AC_ProgressTrigger: overlap -&gt; GI.SetState(TargetProgress)
+// BP_Teleporter:      fade + WBP_Loading -&gt; OpenLevel(TargetLevelName, SpawnTag)
+</pre></div>
+<p>谜题 Actor 只需监听状态变化，因此设计师可放置门、灯或 NPC，勾选其出现阶段，无需修改谜题蓝图。</p>
+
+</section>
+<section class="p-sec" id="ip"><h2><span class="n">07</span>IP 调研</h2>
+
+<p>WIPO × Global Game Jam 要求团队思考游戏如何超越单次发布继续发展。我们以中国少数民族音乐传统为灵感，探索原创世界、音乐与乐器谜题。</p>
+<figure class="fig reveal"><img src="../../assets/img/rhythmEcho/keyart.jpg" alt="美术团队制作的标题主视觉：篆刻风格“律”字与双语标题，也可独立作为标志使用。" width="1800" height="1010" loading="lazy"><figcaption>美术团队制作的标题主视觉：篆刻风格“律”字与双语标题，也可独立作为标志使用。</figcaption></figure>
+<div class="contrib"><div class="c reveal"><h4><i class="fa-solid fa-drum"></i>将乐器视为角色</h4><p>鼓、芦笙和古瓢琴既是领域的“首领”，也是遗物。虚构乐器设计为游戏及未来项目提供可延续的视觉母题。</p></div><div class="c reveal"><h4><i class="fa-solid fa-music"></i>音乐作为世界规则</h4><p>每个领域被寂静封印，由节奏开启。房间 4 的门以宫、商、角、徵、羽命名，让乐理直接成为机制。</p></div><div class="c reveal"><h4><i class="fa-solid fa-copyright"></i>原创项目元素</h4><p>各乐器的原创章节音乐、原创故事与世界树若木徽记，以及双语品牌；对应 WIPO 课程讨论的版权与商标层面。</p></div><div class="c reveal"><h4><i class="fa-solid fa-map"></i>可扩展的结构</h4><p>世界观包含九个领域，Jam 版本交付四个。每个新领域都可在既有系统上加入新乐器、歌曲与谜题，为续作、专辑或其他媒介提供延展空间。</p></div></div>
+
+</section>
+<section class="p-sec" id="challenges"><h2><span class="n">08</span>挑战与解决方案</h2>
+<div class="cs"><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>四种氛围，无暇烘焙</h4><p>每个领域需要独立时段与氛围，灯光直到 Jam 最后数小时仍在修改。烘焙会让每次调整耗时数小时，并增加构建体积。</p></div><div class="so"><small>解决方案</small><h4>全动态 Lumen 与统一天空系统</h4><p>关闭静态光照，使用 Lumen、VSM 与光追；所有领域共用 Ultra Dynamic Sky 基础并逐关调节，让天空修改无需重新烘焙即可预览。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>音符与音乐漂移</h4><p>依赖帧时间计时会在掉帧时破坏节奏感，而我们的领域场景较重。</p></div><div class="so"><small>解决方案</small><h4>Quartz 时钟与拍域计算</h4><p>系统基于 Quartz 音频线程时钟，和音频美术按小节与拍编谱，只有判定窗口使用秒；每首歌设偏移量，供测试时校准。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>九人、六个领域、同一构建</h4><p>音乐、编剧、美术与三位开发者需在一个月内汇入同一 Unreal 项目。</p></div><div class="so"><small>解决方案</small><h4>周冲刺与数据交付</h4><p>总周期一个月，其中两周集中实现，分四个周冲刺并共用试玩构建。音乐附速度与小节数，对话分中英字段，美术交付就绪网格；集成出现问题时及时修订要求。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>不同成员制作的三个谜题</h4><p>独立谜题蓝图容易变成互不相连的小游戏。</p></div><div class="so"><small>解决方案</small><h4>共用进度状态</h4><p>我通过 GameInstance 进度枚举连接存档、状态切换组件与传送器，让各领域读取并推进同一旅程。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>Jam 游戏的下载体积</h4><p>玩家通过 itch.io 下载，构建体积是重要考量。</p></div><div class="so"><small>解决方案</small><h4>构建体积优化</h4><p>Shipping 配置，使用 IoStore 与 Oodle 压缩、共享着色器代码、无光照贴图、合并网格、各领域独立关卡，并仅 Cook 引用内容。</p></div></div></div>
+</section>
+      
+    <div class="p-next">
+      <a href="theFeeding.html"><small>← 上一个项目</small><b>The Feeding</b></a>
+      <a class="r" href="bubbleFactory.html"><small>下一个项目 →</small><b>Bubble Factory</b></a>
+    </div>
+    </main>
+  </div>
+</div>
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>联系我</h3>
+        <p>欢迎来信交流技术美术相关机会或项目合作： <a href="mailto:xingyan@usc.edu" style="color:var(--accent)">xingyan@usc.edu</a></p>
+      </div>
+      <div class="socials">
+        <a href="mailto:xingyan@usc.edu" aria-label="邮箱"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/liu-xingyan-yolanda6" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://yollienarae.itch.io" target="_blank" rel="noopener" aria-label="itch.io"><i class="fa-brands fa-itch-io"></i></a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Yolanda Liu · 保留所有权利</div>
+  </div>
+</footer>
+<script src="../../assets/js/gl.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

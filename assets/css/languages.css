@@ -1,0 +1,62 @@
+@import url('../fonts/noto-serif-sc/font.css');
+/* A real page link, outside the collapsible menu, on every screen size. */
+.nav .brand { order: 0; flex-shrink: 0; }
+.nav .nav-links { order: 1; margin-left: auto; }
+.language-switch {
+  order: 2; flex-shrink: 0; display: inline-flex; align-items: center;
+  justify-content: center; min-height: 40px; padding: 6px 12px;
+  border: 1px solid var(--rule-2); color: var(--ink);
+  font: 500 13px/1.3 var(--font-body); text-decoration: none;
+}
+.language-switch:hover { border-color: var(--accent); color: var(--accent); }
+.language-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.nav .nav-toggle { order: 3; flex-shrink: 0; }
+.nav .wrap { gap: 16px; }
+@media (max-width: 1100px) {
+  .nav .brand { margin-right: auto; }
+  .nav .nav-toggle { display: grid; place-items: center; }
+  .nav .nav-links {
+    position: absolute; top: var(--nav-h); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; margin: 0;
+    background: var(--bg); border-bottom: 1px solid var(--rule);
+    padding: 12px 22px 20px; display: none;
+    max-height: calc(100dvh - var(--nav-h)); overflow-y: auto;
+  }
+  .nav .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .nav-links a::after { display: none; }
+  .nav-links a.btn-nav { margin: 12px 0 0; text-align: center; border: 0; }
+  .nav .menu { position: static; transform: none; display: grid; min-width: 0; grid-template-columns: 1fr; border: 0; padding: 0 0 0 14px; }
+  .menu a span { display: none; }
+}
+@media (max-width: 380px) {
+  .nav .wrap { gap: 8px; }
+  .language-switch { padding-inline: 9px; }
+}
+html[lang="zh-CN"] {
+  --font-body: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
+  --font-display: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
+  --font-mono: 'JetBrains Mono', 'Noto Serif SC', monospace;
+}
+html[lang="zh-CN"] body { line-height: 1.9; font-weight: 400; font-synthesis: none; }
+html[lang="zh-CN"] :is(h1,h2,h3,h4,h5,h6) { line-height: 1.4; letter-spacing: .015em; font-weight: 500; }
+html[lang="zh-CN"] em { font-style: normal; }
+html[lang="zh-CN"] .brand-text { font-family: 'Fraunces', Georgia, serif; }
+html[lang="zh-CN"] .home-page .hero h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; }
+html[lang="zh-CN"] .hero h1 .role { font-family: var(--font-display); font-weight: 500; }
+html[lang="zh-CN"] .nav-links > li > a { font-weight: 500; }
+html[lang="zh-CN"] .r-hero h1 span { font-style: normal; }
+html[lang="zh-CN"] :is(.eyebrow,.tag,.brand-text small,.menu .grp small,.project-label,.section-no) { letter-spacing: .04em; line-height: 1.6; }
+html[lang="zh-CN"] :is(.p-hero .q,.lead,.lede) { font-style: normal; line-height: 1.7; }
+html[lang="zh-CN"] :is(.project-copy p,.ai-summary-grid p,.ai-detail-grid p,figcaption,.facts dd) { line-height: 1.8; }
+html[lang="zh-CN"] .ptable tr.key td.p::after { content: "主要参数"; letter-spacing: 0; }
+html[lang="zh-CN"] .p-hero h1 { overflow-wrap: anywhere; }
+html[lang="zh-CN"] .hero h1 .role { font-style: normal; }
+html[lang="zh-CN"] .tbl-wrap { min-width: 0; max-width: 100%; }
+html[lang="zh-CN"] .lw-sub { min-width: 0; }
+.study-head > div { min-width: 0; }
+.study-head .tag { white-space: normal; line-height: 1.5; }
+.code-bar > b { min-width: 0; overflow-wrap: anywhere; }
+@media print { .language-switch { display: none; } }
+
+html[lang="zh-CN"] .bridge-grid h2 { text-wrap: balance; }

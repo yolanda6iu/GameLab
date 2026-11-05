@@ -30,12 +30,9 @@ def page(p, prev_p, next_p):
 
     html = head(f"{p['title']} · Yolanda Liu, Technical Artist", p["question"], root="../")
     html += "<body>\n" + nav("../", home=False)
-    # Each project's key art gets the treatment its own proportions deserve,
-    # rather than every page being cropped into the same band.
-    #   wide   - cinematic still, cropped into a full-width band
-    #   full   - a composed banner, shown whole at its own aspect ratio
-    #   inset  - a UI capture, framed in a narrower column with paper around it
-    #   poster - portrait artwork, standing beside the title
+    # All project openings read title/context, then artwork. Shared portfolio.css
+    # keeps the image below the copy and preserves its full composition.
+    # The mode records the source artwork type, including portrait posters.
     mode = p.get("hero_mode", "wide")
     img = f'<img src="{_src(p["hero"])}" alt="{p["title"]} key visual">'
     head_block = f"""<div class="crumbs"><a href="../index.html#work">Work</a> / <a href="../index.html#work-{p['cat']}">{p['catname']}</a> / {p['title']}</div>

@@ -24,21 +24,23 @@ def head(title, desc, root=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/css/site.css">
+<link rel="stylesheet" href="{root}assets/css/portfolio.css">
 {FA}
 </head>
 """
 
 
 MENU = [
-    ("Rendering & Shading", [("headspace", "Headspace", "UE 5.8 · Rendering & Destruction System"), ("noWayOut", "No Way Out", "Unity URP · 3D art, lighting, VFX, UI"), ("littleWorld", "Little World", "UE 5.8 · Maya modelling, rigging, animation"), ("theFeeding", "The Feeding", "UE 5.6 · PCG, materials, lighting"), ("rhythmEcho", "Rhythm: Echo of the Disciple", "Skies, lighting, rhythm engine"), ("bubbleFactory", "Bubble Factory", "Shader Graph bubbles · URP materials")]),
-    ("Tools & AI Pipeline", [("sdMaterialTool", "AI Tiling Material Generator", "Substance 3D Designer plugin · PBR maps"), ("psAiToolkit", "AI Creative Toolkit", "Photoshop UXP plugin · 11 features"), ("travelTrove", "TravelTrove", "Stylized concept-art workflow")]),
-    ("Gameplay Systems", [("riverOfForgetting", "River of Forgetting", "Unity · brewing & endings"), ("brokenStage", "Broken Stage", "Unity · puzzle systems"), ("puppetMystery", "Puppet Mystery", "Unity · lead dev & producer")]),
-    ("Beyond the Engine", [("gravitas", "Gravitas", "Audio & narrative design"), ("theVillage", "The Village", "Costume & makeup head · 33 characters"), ("theInsanity", "The Insanity", "Costume design & production")]),
-    ("Shader studies", [("__lab", "Shader Lab", "Live GLSL: fog, PBR, water, bubble, POM, dissolve")]),
+    ("Tools & Procedural Systems", [("sdMaterialTool", "AI Tiling Material Generator", "Designer plugin · PBR material workflow"), ("psAiToolkit", "AI Creative Toolkit", "Photoshop tools · editable layer output"), ("headspace", "Headspace", "Editor tools · materials · destruction"), ("travelTrove", "TravelTrove", "AI art workflow · UX prototype")]),
+    ("Characters & Animation", [("littleWorld", "Little World", "Shared rigs · singing faces · VR"), ("noWayOut", "No Way Out", "3D art · animation · engine integration")]),
+    ("Materials, Lighting & VFX", [("theFeeding", "The Feeding", "Cinematic lighting · materials · PCG"), ("rhythmEcho", "Rhythm: Echo of the Disciple", "Rhythm systems · responsive lighting"), ("bubbleFactory", "Bubble Factory", "Stylized materials · gameplay feedback")]),
+    ("Gameplay & Interaction", [("riverOfForgetting", "River of Forgetting", "Brewing systems · branching endings"), ("brokenStage", "Broken Stage", "Bilingual puzzles · narrative systems"), ("puppetMystery", "Puppet Mystery", "Room loading · puzzles · WebGL")]),
+    ("Art Direction, Theatre & Audio", [("gravitas", "Gravitas", "Original score · SFX · narrative"), ("theVillage", "The Village", "Costume & makeup direction"), ("theInsanity", "The Insanity", "Costume design · production")]),
 ]
 
 
-WIP = {"headspace", "littleWorld"}   # projects still in development: flagged in the menu, cards and page header
+
+WIP = {"headspace"}   # projects still in development: flagged in the menu, cards and page header
 WIP_BADGE = '<em class="wip">Work in progress</em>'
 
 
@@ -54,15 +56,15 @@ def nav(root="", home=True):
     return f"""<nav class="nav">
   <div class="wrap">
     <a class="brand" href="{root}index.html">
-      <span class="brand-text">Yolanda Liu<small>TECHNICAL ARTIST &amp; PRODUCER</small></span>
+      <span class="brand-text">Yolanda Liu<small>TECHNICAL ARTIST</small></span>
     </a>
-    <button class="nav-toggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
-    <ul class="nav-links">
-      <li><a href="{h}#professional">Professional Work</a></li>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="site-navigation">
       <li class="has-menu"><a href="{h}#work">Projects</a><div class="menu">{groups}</div></li>
+      <li><a href="{root}experience.html">Experience</a></li>
       <li><a href="{root}shaders.html">Shader Lab</a></li>
-      <li><a href="{h}#skills">Skills</a></li>
-      <li><a href="{h}#about">About</a></li>
+      <li><a href="{root}skills.html">Skills</a></li>
+      <li><a href="{root}about.html">About</a></li>
       <li><a href="{root}resume.html">Resume</a></li>
       <li><a class="btn-nav" href="{root}resume.html#contact-top">Contact</a></li>
     </ul>
@@ -84,7 +86,6 @@ def footer(root="", scripts=()):
         <a href="mailto:{EMAIL}" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
         <a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
         <a href="{ITCH}" target="_blank" rel="noopener" aria-label="itch.io"><i class="fa-brands fa-itch-io"></i></a>
-        <a href="{root}resume.html" aria-label="Resume"><i class="fa-solid fa-file-lines"></i></a>
       </div>
     </div>
     <div class="copyright">© 2026 Yolanda Liu · All rights reserved</div>

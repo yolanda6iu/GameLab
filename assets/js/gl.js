@@ -37,7 +37,7 @@ void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
 
       const opts = { antialias: false, alpha: true, premultipliedAlpha: false, depth: false, stencil: false };
       this.gl = canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts);
-      if (!this.gl) { this.fail('WebGL is not available in this browser.'); return; }
+      if (!this.gl) { this.fail(document.documentElement.lang === 'zh-CN' ? '此浏览器无法使用 WebGL。' : 'WebGL is not available in this browser.'); return; }
 
       const gl = this.gl;
       this.quad = gl.createBuffer();
@@ -201,15 +201,19 @@ void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
       instances.push(inst);
 
       // Bind range controls that live in the same study block.
-      const scope = canvas.closest('[data-study]') || document;
+      const study = canvas.closest('[data-study]');
+      // A decorative duplicate takes the matching study's initial values only.
+      // It must not subscribe to controls from other studies on the page.
+      const scope = study || document.querySelector(`[data-study] canvas[data-shader="${canvas.dataset.shader}"]`)?.closest('[data-study]');
+      if (!scope) return;
       scope.querySelectorAll('input[type=range][data-uniform]').forEach(input => {
         const name = input.dataset.uniform;
         const out = scope.querySelector(`[data-readout="${name}"]`);
         const apply = () => {
           inst.set(name, parseFloat(input.value));
-          if (out) out.textContent = parseFloat(input.value).toFixed(2);
+          if (study && out) out.textContent = parseFloat(input.value).toFixed(2);
         };
-        input.addEventListener('input', apply);
+        if (study) input.addEventListener('input', apply);
         apply();
       });
     });

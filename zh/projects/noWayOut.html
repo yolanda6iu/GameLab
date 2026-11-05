@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No Way Out · Yolanda Liu，技术美术</title>
+<meta name="description" content="校园逃脱游戏的场景美术、灯光与特效，包含 Maya 道具与角色制作，以及 AI 辅助的 Blender 工作流。">
+<meta property="og:title" content="No Way Out · Yolanda Liu，技术美术">
+<meta property="og:description" content="校园逃脱游戏的场景美术、灯光与特效，包含 Maya 道具与角色制作，以及 AI 辅助的 Blender 工作流。">
+<meta name="theme-color" content="#F2EEE6">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;&gt;&lt;rect width=&#x27;64&#x27; height=&#x27;64&#x27; fill=&#x27;%23F2EEE6&#x27;/&gt;&lt;text x=&#x27;32&#x27; y=&#x27;44&#x27; font-family=&#x27;Georgia,serif&#x27; font-size=&#x27;34&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;%23A8412A&#x27;&gt;YL&lt;/text&gt;&lt;/svg&gt;">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Inter:wght@300..600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/portfolio.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../../assets/css/languages.css">
+<link rel="alternate" hreflang="en" href="../../projects/noWayOut.html" data-language-alternate>
+<link rel="alternate" hreflang="zh-CN" href="noWayOut.html" data-language-alternate>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-text">Yolanda Liu<small>技术美术</small></span>
+    </a>
+    <a class="language-switch" href="../../projects/noWayOut.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="site-navigation"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="site-navigation">
+      <li class="has-menu"><a href="../index.html#work">项目</a><div class="menu"><div class="grp"><small>工具与程序化系统</small><a href="sdMaterialTool.html">AI 无缝材质生成器<span>Designer 插件 · PBR 材质工作流</span></a><a href="psAiToolkit.html">AI 创作工具集<span>Photoshop 工具 · 可编辑图层输出</span></a><a href="headspace.html">Headspace <em class="wip">开发中</em><span>编辑器工具 · 材质 · 破碎系统</span></a><a href="travelTrove.html">TravelTrove<span>AI 美术工作流 · UX 原型</span></a></div><div class="grp"><small>角色与动画</small><a href="littleWorld.html">Little World<span>共用骨架 · 歌唱表情 · VR</span></a><a href="noWayOut.html">No Way Out<span>3D 美术 · 动画 · 引擎集成</span></a></div><div class="grp"><small>材质、灯光与特效</small><a href="theFeeding.html">The Feeding<span>影视灯光 · 材质 · PCG</span></a><a href="rhythmEcho.html">Rhythm: Echo of the Disciple<span>节奏系统 · 响应式灯光</span></a><a href="bubbleFactory.html">Bubble Factory<span>风格化材质 · 玩法反馈</span></a></div><div class="grp"><small>玩法与交互</small><a href="riverOfForgetting.html">River of Forgetting<span>熬药系统 · 分支结局</span></a><a href="brokenStage.html">Broken Stage<span>双语解谜 · 叙事系统</span></a><a href="puppetMystery.html">Puppet Mystery<span>房间加载 · 解谜 · WebGL</span></a></div><div class="grp"><small>美术指导、戏剧与音频</small><a href="gravitas.html">Gravitas<span>原创配乐 · 音效 · 叙事</span></a><a href="theVillage.html">宝岛一村<span>妆造统筹</span></a><a href="theInsanity.html">你好疯子<span>服装设计 · 制作统筹</span></a></div></div></li>
+      <li><a href="../experience.html">工作经历</a></li>
+      <li><a href="../shaders.html">着色器实验室</a></li>
+      <li><a href="../skills.html">技能</a></li>
+      <li><a href="../about.html">关于我</a></li>
+      <li><a href="../resume.html">简历</a></li>
+      <li><a class="btn-nav" href="../resume.html#contact-top">联系</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero h-full">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html#work">作品</a> / <a href="../index.html#work-render">渲染与着色</a> / No Way Out</div>
+    <span class="tag render">渲染与着色</span>
+    <h1>No Way Out</h1>
+    <p class="q">校园逃脱游戏的场景美术、灯光与特效，包含 Maya 道具与角色制作，以及 AI 辅助的 Blender 工作流。</p>
+    <div class="tags"><span class="tag">Unity 6 · URP</span><span class="tag">Blender</span><span class="tag">Maya</span><span class="tag">AI 智能体 + MCP</span><span class="tag">Arnold</span><span class="tag">角色绑定</span><span class="tag">植被</span><span class="tag">硬表面道具</span><span class="tag">场景布置</span><span class="tag">灯光</span><span class="tag">粒子特效</span><span class="tag">UI Toolkit</span><span class="tag">编辑器工具</span></div>
+  </div>
+  <div class="bg"><img src="../../assets/img/noWayOut/ae_ext_court.jpg" alt="No Way Out：黄昏下的 SCI 教学楼庭院，拱廊后方已经起火" width="1600" height="900"></div>
+</header>
+<div class="wrap">
+  <div class="facts"><div><small>职责</small><span>美术与技术美术：3D、植被、灯光、VFX、UI、绑定</span></div><div><small>团队</small><span>Katrina Xiao（设计、工程）· 我（美术）</span></div><div><small>周期</small><span>3 周 · 2026 年 9–10 月</span></div><div><small>引擎</small><span>Unity 6 URP、Blender、Maya、C#</span></div><div><small>课程</small><span>USC CTIN 534</span></div></div>
+  <div class="p-links"></div>
+  <div class="p-layout">
+    <aside class="toc">
+      <h4>本页目录</h4>
+      <ol><li><a href="#overview">项目概述</a></li><li><a href="#models">3D 建模</a></li><li><a href="#foliage">植被</a></li><li><a href="#dressing">场景布置</a></li><li><a href="#lighting">灯光</a></li><li><a href="#vfx">特效</a></li><li><a href="#ui">UI</a></li><li><a href="#animation">动画</a></li><li><a href="#pipeline">AI 集成管线</a></li><li><a href="#contribution">贡献与挑战</a></li></ol>
+      <div class="next-proj"><a href="littleWorld.html"><small>下一个项目</small>Little World →</a></div>
+    </aside>
+    <main class="p-content">
+      <div class="ta-box reveal"><h3><i class="fa-solid fa-bolt"></i> 美术与技术美术要点</h3><ul><li>根据真实建筑照片建立 226 项资产清单，按 P0–P2 分级</li><li>通过 MCP 指导 AI 智能体细化 Blender 灰模：11 个脚本版本、30 多轮审阅、交付 125 件道具</li><li>Maya 重点道具与教授绑定：IK/FK、脚掌滚动、36 个面部控制器，共 121 个；在 Maya 中修改行走动画并重新导入</li><li>植被经历三轮重制，并编写自定义 URP 植被着色器</li><li>绘制黄昏天空、布置 326 盏实时灯，制作警报状态与距离驱动的火场调色</li><li>六层地面火焰特效，以及全部 UI Toolkit 界面</li></ul></div>
+
+<section class="p-sec" id="overview"><h2><span class="n">01</span>项目概述</h2>
+
+<p class="lead"><em>No Way Out</em> 是一款发生在真实校园建筑内的第一人称夜间逃脱游戏。19:02 下课，你仍留在 L114。火警不断重置，楼梯总把你带回同一层，一位穿长袍的教授在走廊巡行；一旦被他抓住，你就会再次在教室醒来。逃离有两条路线：找到五个零件修复电梯，或寻找楼内四段记忆，还原这一夜的经过。只有后者会揭示教授真正做过什么。</p>
+<p>这是一个双人 <strong>USC CTIN 534</strong> 项目。 <strong>Katrina Xiao</strong> 负责白盒、迷宫、玩法系统与角色 AI。 <strong>我负责美术与技术美术</strong>：道具、植被、场景布置、灯光、特效、UI、角色绑定、动画设置与制作工具。</p>
+<p>我们只有 <strong>三周</strong> 完成整栋建筑与庭院。我用 AI 辅助的 Blender 工作流制作道具库，在 Maya 中处理重点资产、教授绑定与行走循环修改。工作流与分工详见 <a href="#pipeline">第 09 节</a>。</p>
+<div class="stat-row"><div><b>226</b><span>从照片到 Unity 全程追踪的资产</span></div><div><b>27</b><span>四层楼与庭院中的布景房间</span></div><div><b>326</b><span>URP Forward+ 实时灯光</span></div><div><b>121</b><span>Maya 绑定中的动画控制器</span></div></div>
+<figure class="fig reveal"><img src="../../assets/img/noWayOut/hero_court_dusk.jpg" alt="美术完善后的关卡：黄昏下的 SCI 教学楼与庭院" width="1600" height="900" loading="lazy"><figcaption><b>实机展示：完成美术迭代后的关卡。</b> 19:02 的 SCI 教学楼：绘制的落日天空、立面灯光，以及东侧庭院的木兰与幼树。</figcaption></figure><div class="gallery g3 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/hero_lobby.jpg" alt="底层大厅：灯笼、格构天花与火焰" width="1600" height="900" loading="lazy"><figcaption><b>大厅。</b> 灯笼、格构天花、学生展示区与结局火场</figcaption></figure><figure><img src="../../assets/img/noWayOut/hero_corridor.jpg" alt="二层走廊：灯笼与锻铁楼梯" width="1600" height="900" loading="lazy"><figcaption><b>二层走廊。</b> 灯笼的排列节奏与波浪形楼梯扶手</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_101_lecture.jpg" alt="101 阶梯教室" width="1600" height="900" loading="lazy"><figcaption><b>101 阶梯教室。</b> 丝绒座椅、舞台铺光与台阶灯</figcaption></figure></div>
+<h3>四段记忆，还原这一夜</h3>
+<p>记忆揭示教授一直在帮助人们逃生。我根据各场景在时间线中的位置进行布景与灯光设计（见 <a href="#lighting">第 05 节</a>）：</p>
+<div class="flow reveal"><div><small>19:02 · 202 试玩实验室</small><b>下课</b><span>墙上屏幕的课堂录像：大家离开后，你回来取自己的小船</span></div><div><small>19:04 · 305 游戏实验室</small><b>尚未完成的原型</b><span>桌上仍摆着桌游原型，烟从楼梯涌上来</span></div><div><small>19:07 · L107 服务器室</small><b>正在关闭的门</b><span>监控录像中，教授关门阻挡浓烟</span></div><div><small>19:16 · 二层洗手间</small><b>尚未勾选的名字</b><span>镜旁最后一次点名：你的名字排在最后，由他带出</span></div></div>
+<p>我希望建筑起初令人不安，而在玩家理解真相后变得熟悉。红色警报灯与教授剪影建立第一印象；结尾则让他平静地站在消防车旁等待。电梯路线允许玩家在未了解这段经历的情况下离开。</p>
+<p class="note">本页所有实机展示的图片与视频均截取自 <code>TheTraveler_Maze_ArtEnhanced</code>，其中保存了完成美术迭代的场景。教授基础网格与动画片段来自已授权资产（署名见 <a href="#animation">08</a>）。Katrina 的关卡设计与 AI 辅助资产流程在下文说明。</p>
+
+</section>
+<section class="p-sec" id="models"><h2><span class="n">02</span>3D 建模</h2>
+
+<p>我围绕共用资产清单组织建模：Blender 负责道具库，Maya 负责重点资产：</p>
+<div class="flow reveal"><div><small>步骤 1</small><b>参考</b><span>逐间拍摄真实建筑，从照片中提取资产需求</span></div><div><small>步骤 2</small><b>资产清单</b><span>226 项资产，记录尺寸、优先级、制作方法、材质与状态</span></div><div><small>步骤 3 · Blender + AI</small><b>灰模 → 细化</b><span>先搭建规则明确的简单道具，再指导通过 MCP 连接的 AI 智能体细化，并由我审阅</span></div><div><small>步骤 4 · Maya</small><b>重点资产</b><span>重点道具：Arnold 外观开发、转台与优化说明；角色绑定与行走动画</span></div></div>
+
+<h3>照片参考</h3>
+<p>我拍摄 SCI 教学楼的实验室、休息区、洗手间、走廊、楼梯间与庭院，列出有辨识度的物体、近似尺寸与材质。这些照片同时指导资产清单和房间布局。以下对照参考空间与最终关卡：</p>
+<div class="gallery g4 reveal" style="--ar:3/4"><figure><img src="../../assets/img/noWayOut/ref_photo_L114.jpg" alt="参考照片：L114 实验室，长桌、投影幕、黑色开放式天花" width="900" height="1200" loading="lazy"><figcaption><b>照片。</b> L114 实验室：长桌、投影幕、黑色开放式天花</figcaption></figure><figure><img src="../../assets/img/noWayOut/ref_game_L114.jpg" alt="实机展示：L114 实验室，长桌、投影幕、黑色开放式天花" width="900" height="1200" loading="lazy"><figcaption><b>实机展示。</b> 美术完善后的同一空间</figcaption></figure><figure><img src="../../assets/img/noWayOut/ref_photo_L113.jpg" alt="参考照片：L113，环形橙色沙发与白板" width="900" height="1200" loading="lazy"><figcaption><b>照片。</b> L113：环形橙色沙发与白板</figcaption></figure><figure><img src="../../assets/img/noWayOut/ref_game_L113.jpg" alt="实机展示：L113，环形橙色沙发与白板" width="900" height="1200" loading="lazy"><figcaption><b>实机展示。</b> 美术完善后的同一空间</figcaption></figure><figure><img src="../../assets/img/noWayOut/ref_photo_restroom.jpg" alt="参考照片：洗手间，不锈钢隔板与石材地砖" width="900" height="1200" loading="lazy"><figcaption><b>照片。</b> 洗手间：不锈钢隔板与石材地砖</figcaption></figure><figure><img src="../../assets/img/noWayOut/ref_game_restroom.jpg" alt="实机展示：洗手间，不锈钢隔板与石材地砖" width="900" height="1200" loading="lazy"><figcaption><b>实机展示。</b> 美术完善后的同一空间</figcaption></figure><figure><img src="../../assets/img/noWayOut/ref_photo_court.jpg" alt="参考照片：从阳台看庭院，铺装网格、草坪与幼树" width="900" height="1200" loading="lazy"><figcaption><b>照片。</b> 从楼上望向庭院：铺装网格、草坪与幼树</figcaption></figure><figure><img src="../../assets/img/noWayOut/ref_game_balcony.jpg" alt="实机展示：从阳台看庭院，铺装网格、草坪与幼树" width="900" height="1200" loading="lazy"><figcaption><b>实机展示。</b> 美术完善后的同一空间</figcaption></figure><figure><img src="../../assets/img/noWayOut/ref_photo_corridor.jpg" alt="参考照片：上层走廊，地毯砖、长椅与窗间空间" width="900" height="1200" loading="lazy"><figcaption><b>照片。</b> 上层走廊：地毯砖、长椅与窗间空间</figcaption></figure><figure><img src="../../assets/img/noWayOut/ref_game_corridor.jpg" alt="实机展示：上层走廊，地毯砖、长椅与窗间空间" width="900" height="1200" loading="lazy"><figcaption><b>实机展示。</b> 美术完善后的同一空间</figcaption></figure><figure><img src="../../assets/img/noWayOut/ref_photo_stair.jpg" alt="参考照片：楼梯间的波浪形锻铁扶手" width="900" height="1200" loading="lazy"><figcaption><b>照片。</b> 楼梯间：波浪形锻铁扶手</figcaption></figure><figure><img src="../../assets/img/noWayOut/ref_game_stair.jpg" alt="实机展示：楼梯间的波浪形锻铁扶手" width="900" height="1200" loading="lazy"><figcaption><b>实机展示。</b> 美术完善后的同一空间</figcaption></figure></div>
+
+<h3>从照片到有序的资产清单</h3>
+<p>我使用 Google Sheet 追踪资产，按楼层、室外与 UI 分页。每条记录包含尺寸、材质、制作方法、Unity 路径、摆放位置与状态。 <strong>P0、P1、P2 优先级</strong> 帮助决定先制作哪些资产、哪些可模块化复用，以及哪些需要缩减。</p>
+<div class="stat-row"><div><b>226</b><span>6 个工作表中的资产</span></div><div><b>105</b><span>P0 必需资产，优先制作</span></div><div><b>87 / 34</b><span>P1、P2，按时间推进</span></div><div><b>225</b><span>迭代结束时标记为“In Unity”</span></div></div>
+<div class="gallery g2 reveal" style="--ar:1523/644"><figure><img src="../../assets/img/noWayOut/sheet_left.jpg" alt="美术资产清单地下层页：编号、类别、照片描述、尺寸、优先级、制作方法与材质" width="1523" height="644" loading="lazy"><figcaption><b>Art_AssetList，Basement 工作表。</b> 每项记录照片描述、真实尺寸、优先级与制作方法</figcaption></figure><figure><img src="../../assets/img/noWayOut/sheet_right.jpg" alt="美术资产清单：网格名、状态、备注、Unity 路径与使用房间" width="1523" height="644" loading="lazy"><figcaption><b>同一批记录的右侧列。</b> 网格名、状态、给 Katrina 的备注、Unity 路径与各资产摆放位置</figcaption></figure></div>
+
+<h3>Blender：先灰模，再由 AI 辅助细化</h3>
+<p>关卡起点是 Katrina 的白盒：墙、门、楼梯和电梯位置正确，但尚无美术。我的任务是在不破坏玩法的前提下，将其转化为 SCI 教学楼。以下为同一相机位置的前后对照：</p>
+<div class="gallery g2 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/wb_L2_corridor.jpg" alt="白盒：二层走廊" width="1600" height="900" loading="lazy"><figcaption><b>白盒</b> （Katrina 的玩法灰模）</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_L2_corridor.jpg" alt="美术完善后：二层走廊" width="1600" height="900" loading="lazy"><figcaption><b>美术完善后。</b> 地毯、装饰线、灯笼、带标牌的门与锻铁楼梯扶手</figcaption></figure><figure><img src="../../assets/img/noWayOut/wb_aerial.jpg" alt="白盒：从东侧看建筑" width="1600" height="900" loading="lazy"><figcaption><b>白盒</b> 从东侧观察</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_sky_aerial.jpg" alt="美术完善后：从东侧看黄昏中的建筑与校园" width="1600" height="900" loading="lazy"><figcaption><b>美术完善后。</b> 立面、屋顶、庭院、校园与落日天空</figcaption></figure></div>
+<p>多数道具是按清单尺寸制作的家具、设施与装饰构件。我先使用 <strong>Blender 中的简单基础体</strong>。一套 Python 工具（<code>traveler_lib.py</code>）统一形状、UV 尺度、轴心与面向 Unity 的 FBX 导出朝向。</p>
+<p>通过 <strong>MCP</strong> 连接的 AI 智能体，根据参考照片与我的审阅意见细化 Blender 灰模，补充倒角、把手、坐垫等细节，并为桌游图集、叶片卡等生成程序化贴图。我检查渲染结果，提出修改后再导出。</p>
+<ol class="steps"><li><b>需求说明。</b> 我以实际用途描述房间或道具：尺寸、功能与叙事作用，例如 305 游戏实验室桌上仍留着一局未结束的桌游。</li><li><b>生成。</b> 智能体编写或修改本轮生成脚本（<code>traveler_assets_v2.py</code> … <code>v11.py</code>），通过 MCP 在 Blender 中运行。每件资产可由代码重新构建，改尺寸只需重跑，无需从头建模。</li><li><b>渲染审阅。</b> 预览脚本输出单件图、排列图与固定相机巡检图。各相机按位置和朝向命名（<code>m001_10.7_1.6_1.0_N0</code>），便于逐轮比较同一视角。</li><li><b>审阅与反馈。</b> 我逐张检查并记录问题，例如部件悬空、比例错误、轮廓过于玩具化；差分图则明确显示修改影响了哪里。</li><li><b>确认与导出。</b> 确认后的资产以 <code>SM_*</code> FBX 导入 Unity，由材质构建器完成连接（见 <a href="#pipeline">美术管线</a>）。</li></ol><div class="stat-row"><div><b>11</b><span>生成脚本版本</span></div><div><b>30+</b><span>审阅轮次</span></div><div><b>~1,000</b><span>自动化审阅渲染图</span></div><div><b>125</b><span>交付 Unity 的道具</span></div></div>
+<div class="gallery g2 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/ai_blender_lineup.jpg" alt="早期 Blender 审阅排列图，部件相互脱离" width="1600" height="900" loading="lazy"><figcaption><b>早期审阅排列图。</b> 散开的部件与悬空桌腿，是下一轮反馈要修正的问题</figcaption></figure><figure><img src="../../assets/img/noWayOut/ai_sweep_cam.jpg" alt="自动相机巡检生成的走廊渲染图" width="800" height="450" loading="lazy"><figcaption><b>相机巡检。</b> 每轮渲染固定视角，相机按位置与朝向命名</figcaption></figure><figure><img src="../../assets/img/noWayOut/ai_diff_before.jpg" alt="电梯平台渲染图" width="960" height="600" loading="lazy"><figcaption><b>第 32 轮，电梯平台</b></figcaption></figure><figure><img src="../../assets/img/noWayOut/ai_diff_mask.jpg" alt="两轮之间的电梯平台差分图" width="960" height="600" loading="lazy"><figcaption><b>以及对应差分图。</b> 仅变化处显亮，便于发现修复是否意外改动了其他内容</figcaption></figure></div>
+<div class="code-wrap full reveal"><div class="code-bar"><b>将审阅意见写入代码（第 13 轮生成器文件头）</b><span>Python · traveler_assets_v10.py</span></div><pre class="code"># Traveler – art kit v10 (round 13): board-game boxes with proper lids / spines, trees rebuilt as branches + leaf clusters.
+# Builds on v9 (exec'd below, same conventions: Z-up, metres, props face Blender -Y = Unity +Z).
+#  * Board-game boxes: every face picks the atlas region that matches its shape – square lid art for the big faces,
+#    a 5:1 spine strip for thin faces (rotated to read top-to-bottom on standing boxes), a plain colour swatch for the rest –
+#    and the region is cropped to the face's aspect instead of stretched.
+#  * Trees: no more solid canopy blobs. Tapered trunk -> main branches -> twigs that reach the crown surface; ...</pre></div>
+
+<h3>重点玩法道具</h3>
+<p>玩家会停下仔细查看的部件投入最多细节： <em>Lift Service</em> 电梯维修面板，供插入五个零件； <em>RESET</em> 警报重置面板，需按住 E 操作；带频闪灯的顶置警报器、楼外等待的消防车，以及五个电梯零件。以下使用游戏内材质，从美术完善后的关卡渲染。</p>
+<div class="gallery g3 reveal" style="--ar:4/3"><figure><img src="../../assets/img/noWayOut/ae_m_LiftServiceCabinet.jpg" alt="电梯维修面板" width="1200" height="900" loading="lazy"><figcaption><b>电梯维修面板</b> · 2.2k 三角面 · 五个零件插槽</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_WallAlarmReset.jpg" alt="警报 RESET 面板" width="1200" height="900" loading="lazy"><figcaption><b>警报 RESET 面板</b> · 3.8k 三角面 · 每层一个</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_FireEngine.jpg" alt="消防车" width="1200" height="900" loading="lazy"><figcaption><b>消防车</b> · 26.9k 三角面 · 警灯与警笛</figcaption></figure></div>
+<div class="gallery g6 reveal" style="--ar:4/3"><figure><img src="../../assets/img/noWayOut/ae_m_ServiceFuse.jpg" alt="维修保险丝" width="1200" height="900" loading="lazy"><figcaption>维修保险丝</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_BackupBattery.jpg" alt="备用电池" width="1200" height="900" loading="lazy"><figcaption>备用电池</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_InsulatedLead.jpg" alt="绝缘导线" width="1200" height="900" loading="lazy"><figcaption>绝缘导线</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_ControlRelay.jpg" alt="控制继电器" width="1200" height="900" loading="lazy"><figcaption>控制继电器</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_OverrideKey.jpg" alt="应急钥匙" width="1200" height="900" loading="lazy"><figcaption>应急钥匙</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_CeilingAlarm.jpg" alt="顶置警报器" width="1200" height="900" loading="lazy"><figcaption>顶置警报器与频闪灯</figcaption></figure></div>
+<h3>道具库</h3>
+<p>Blender 资产库包含遍布建筑内外的道具。以下图片使用游戏内材质展示：</p>
+<div class="gallery g4 reveal" style="--ar:4/3"><figure><img src="../../assets/img/noWayOut/ae_m_SM_Lantern_Pendant.jpg" alt="吊灯笼" width="1200" height="900" loading="lazy"><figcaption>吊灯笼 · 416 三角面 · 放置 28 件</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Armchair_Leather.jpg" alt="皮质扶手椅" width="1200" height="900" loading="lazy"><figcaption>皮质扶手椅 · 1.1k</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Sofa_Curved.jpg" alt="弧形沙发" width="1200" height="900" loading="lazy"><figcaption>弧形沙发 · 2.7k</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Chair_Task.jpg" alt="办公椅" width="1200" height="900" loading="lazy"><figcaption>办公椅 · 2.2k · 放置 162 件</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Shelf_Cube_BoardGames.jpg" alt="桌游架" width="1200" height="900" loading="lazy"><figcaption>桌游架 · 864</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_BoardGame_Setup.jpg" alt="进行中的桌游" width="1200" height="900" loading="lazy"><figcaption>进行中的桌游 · 748</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_VR_Showcase.jpg" alt="VR 展示柜" width="1200" height="900" loading="lazy"><figcaption>VR 展示柜 · 1.4k</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_3DPrinter.jpg" alt="3D 打印机" width="1200" height="900" loading="lazy"><figcaption>3D 打印机 · 244</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Mixing_Console.jpg" alt="调音台" width="1200" height="900" loading="lazy"><figcaption>调音台 · 5k</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Server_Rack.jpg" alt="服务器机柜" width="1200" height="900" loading="lazy"><figcaption>服务器机柜 · 876</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_PC_Tower.jpg" alt="电脑主机" width="1200" height="900" loading="lazy"><figcaption>电脑主机 · 1.1k · 放置 42 件</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Podium_Monitor.jpg" alt="讲台显示器" width="1200" height="900" loading="lazy"><figcaption>讲台显示器 · 216</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Projector_Ceiling.jpg" alt="吊装投影仪" width="1200" height="900" loading="lazy"><figcaption>吊装投影仪 · 416</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Camera_Tripod.jpg" alt="相机三脚架" width="1200" height="900" loading="lazy"><figcaption>相机三脚架 · 286</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Chair_Cinema.jpg" alt="阶梯教室座椅" width="1200" height="900" loading="lazy"><figcaption>阶梯教室座椅 · 608 · 放置 55 件</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Table_Bistro.jpg" alt="小圆桌" width="1200" height="900" loading="lazy"><figcaption>小圆桌 · 1.2k</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Lift_CallPanel.jpg" alt="电梯呼叫面板" width="1200" height="900" loading="lazy"><figcaption>电梯呼叫面板 · 560</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Int_Column.jpg" alt="大厅立柱" width="1200" height="900" loading="lazy"><figcaption>大厅立柱 · 448</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Ext_WindowArched.jpg" alt="拱窗" width="1200" height="900" loading="lazy"><figcaption>拱窗 · 352 · 放置 46 件</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Ext_Fountain.jpg" alt="庭院喷泉" width="1200" height="900" loading="lazy"><figcaption>庭院喷泉 · 2.9k</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Ext_Planter_UrnPalm.jpg" alt="瓮形花盆" width="1200" height="900" loading="lazy"><figcaption>瓮形花盆 · 630</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Arcade_Cabinet.jpg" alt="街机" width="1200" height="900" loading="lazy"><figcaption>街机 · 112</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Door.jpg" alt="门框与铰接门扇" width="1200" height="900" loading="lazy"><figcaption>门框与铰接门扇 · 376</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Tree_Magnolia.jpg" alt="木兰" width="1200" height="900" loading="lazy"><figcaption>木兰 · 1.7k</figcaption></figure></div>
+
+<h3>Maya：重点资产</h3>
+<p>我在 <strong>Maya</strong>中进一步完善八件道具：门、街机、服务器机柜、VR 展示柜、办公椅、调音台、弧形沙发与庭院喷泉。每件拥有独立场景，并使用相对文件路径。共用排列展示场景与灯光，便于比较材质、轮廓和网格密度。</p>
+<figure class="fig reveal"><img src="../../assets/img/noWayOut/maya_props_lineup.jpg" alt="Maya 中并排展示八件重点道具，Arnold 渲染" width="2400" height="830" loading="lazy"><figcaption><b>排列展示场景，Arnold 渲染。</b> 八件道具按表面类型共用材质：木材、拉丝金属、油漆、塑料、布料、铸石、玻璃与自发光面板。</figcaption></figure>
+<div class="gallery g3 reveal" style="--ar:1/1"><figure><video src="../../assets/img/noWayOut/maya_turn_VR_Showcase.mp4" poster="../../assets/img/noWayOut/maya_turn_VR_Showcase_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption><b>VR 展示柜。</b> 玻璃、拉丝铝、樱桃木贴面，玻璃层板上陈列展示品</figcaption></figure><figure><video src="../../assets/img/noWayOut/maya_turn_Sofa_Curved.mp4" poster="../../assets/img/noWayOut/maya_turn_Sofa_Curved_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption><b>弧形沙发。</b> 曲面框架上的平铺布料与镀铬支脚</figcaption></figure><figure><video src="../../assets/img/noWayOut/maya_turn_Ext_Fountain.mp4" poster="../../assets/img/noWayOut/maya_turn_Ext_Fountain_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption><b>喷泉。</b> 铸石、陶土与植物</figcaption></figure></div>
+<p>转台均由 Arnold 渲染，各 72 帧；所有道具共用三点布光与无缝背景，便于并排比较。</p>
+<h4>Arnold 外观开发</h4>
+<p>这些 <strong>Arnold Standard Surface</strong> 材质沿用游戏贴图组，并针对 Maya 外观开发场景调整通道打包与色彩空间：</p>
+<ol class="steps"><li><b>基础色</b> 使用 sRGB； <b>金属度</b>， <b>粗糙度</b> 与 <b>法线</b> 贴图使用 Raw。</li><li><b>从 Unity 打包贴图重建粗糙度。</b> Unity 将光滑度存入 MetallicSmoothness 贴图的 Alpha 通道，因此我将其拆分为独立金属度与粗糙度贴图（粗糙度 = 1 − 光滑度）。</li><li><b>法线</b> 通过 <code>bump2d</code> 节点，以切线空间法线模式处理；使用 OpenGL 约定，与 Blender 导出一致。</li><li><b>真实尺度平铺。</b> 网格 UV 以米为尺度，因此每个 <code>place2dTexture</code> 重复值与 Unity 平铺一致，如布料 0.5 m、地毯 2 m，让同一贴图在各道具上保持正确尺度。</li></ol>
+<div class="gallery g4 reveal" style="--ar:4/3"><figure><img src="../../assets/img/noWayOut/maya_prop_SM_Door.jpg" alt="Maya 渲染的门" width="1200" height="900" loading="lazy"><figcaption>门 · 门框与铰接门扇为独立网格</figcaption></figure><figure><img src="../../assets/img/noWayOut/maya_prop_SM_Arcade_Cabinet.jpg" alt="Maya 渲染的街机" width="1200" height="900" loading="lazy"><figcaption>街机 · 红漆、光滑屏幕、自发光灯箱</figcaption></figure><figure><img src="../../assets/img/noWayOut/maya_prop_SM_Server_Rack.jpg" alt="Maya 渲染的服务器机柜" width="1200" height="900" loading="lazy"><figcaption>服务器机柜 · 哑光、镀铬、镀锌与状态 LED</figcaption></figure><figure><img src="../../assets/img/noWayOut/maya_prop_SM_VR_Showcase.jpg" alt="Maya 渲染的 VR 展示柜" width="1200" height="900" loading="lazy"><figcaption>VR 展示柜 · 玻璃、铝、樱桃木</figcaption></figure><figure><img src="../../assets/img/noWayOut/maya_prop_SM_Chair_Task.jpg" alt="Maya 渲染的办公椅" width="1200" height="900" loading="lazy"><figcaption>办公椅 · 油漆、镀铬、塑料</figcaption></figure><figure><img src="../../assets/img/noWayOut/maya_prop_SM_Mixing_Console.jpg" alt="Maya 渲染的调音台" width="1200" height="900" loading="lazy"><figcaption>调音台 · 蓝白自发光按钮</figcaption></figure><figure><img src="../../assets/img/noWayOut/maya_prop_SM_Sofa_Curved.jpg" alt="Maya 渲染的弧形沙发" width="1200" height="900" loading="lazy"><figcaption>弧形沙发 · 以 0.5 m 尺度平铺布料</figcaption></figure><figure><img src="../../assets/img/noWayOut/maya_prop_SM_Ext_Fountain.jpg" alt="Maya 渲染的庭院喷泉" width="1200" height="900" loading="lazy"><figcaption>喷泉 · 铸石、陶土、植被</figcaption></figure></div>
+<h4>Blender 资产库与 Maya 精细版本</h4>
+<p>同一办公椅的两个制作层级：AI 辅助细化的 Blender 资产库版本，以及分别配置油漆、镀铬与塑料材质的 Maya 精细版本。</p>
+<div class="gallery g2 reveal" style="--ar:1/1"><figure><img src="../../assets/img/noWayOut/ai_blender_solo_chair.jpg" alt="Blender 办公椅灰模渲染" width="520" height="520" loading="lazy"><figcaption><b>Blender，AI 辅助细化的灰模。</b> 为资产库生成的办公椅</figcaption></figure><figure><img src="../../assets/img/noWayOut/maya_prop_SM_Chair_Task.jpg" alt="在 Maya 中重制并以 Arnold 渲染的办公椅" width="1200" height="900" loading="lazy"><figcaption><b>Maya 精细制作。</b> 重建油漆、镀铬与塑料 Standard Surface 材质，Arnold 渲染</figcaption></figure></div>
+<h4>优化计划</h4>
+<p>提交的游戏构建使用资产库版本。Maya 重点资产属于后续深化，每件拟替换资产均附优化说明。八件目前都只有一套 UV，还需补充 <strong>用于光照贴图的第二套 UV</strong>。FBX 导出将 Maya 的厘米转换为米，轴心置于底面中心。</p>
+<div class="tbl-wrap reveal"><table class="p-table"><thead><tr><th>道具</th><th>三角面</th><th>材质</th><th>网格数</th><th>计划优化</th></tr></thead><tbody><tr><td>门</td><td>376</td><td>3</td><td>2</td><td>保留独立门扇以支持铰接；门框与门扇共用一张 Trim Sheet</td></tr><tr><td>街机</td><td>112</td><td>4</td><td>1</td><td>近看过于简单：柜体边缘增加倒角（约 600 三角面）；屏幕与灯箱合并图集，配自发光遮罩</td></tr><tr><td>服务器机柜</td><td>876</td><td>6</td><td>1</td><td>六种材质减至两种（机身图集、自发光 LED）；LOD1 减半</td></tr><tr><td>VR 展示柜</td><td>1,404</td><td>7</td><td>1</td><td>玻璃保留独立透明材质，其余合为一张图集；LOD1 将层板展示品替换为卡片</td></tr><tr><td>办公椅</td><td>1,308</td><td>3</td><td>1</td><td>大量房间重复使用，优先制作 LOD：LOD1 约 650、LOD2 约 250</td></tr><tr><td>调音台</td><td>1,368</td><td>6</td><td>1</td><td>从 Maya 网格将按钮烘焙到法线贴图；约 500 三角面，一种材质加自发光遮罩</td></tr><tr><td>弧形沙发</td><td>2,652</td><td>2</td><td>1</td><td>LOD1 约 1,300，LOD2 约 500；布料保留 0.5 m 平铺尺度</td></tr><tr><td>喷泉</td><td>2,172</td><td>4</td><td>1</td><td>LOD1 约 1,100；使用分块凸碰撞体替代网格碰撞，水面使用独立材质</td></tr></tbody></table></div>
+</section>
+<section class="p-sec" id="foliage"><h2><span class="n">03</span>植被</h2>
+
+<p>植被经历三轮迭代。主要问题包括叶片卡过于扁平、Alpha 边缘发黑、Mip 中密度流失，以及树冠远看可信、从下方观察却露出问题。</p>
+<h3>三轮重制</h3>
+<div class="gallery g3 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/fol_r04_blobs.jpg" alt="第 4 轮：实体团块树冠" width="1280" height="720" loading="lazy"><figcaption><b>第 4 轮。</b> 旋转成型的团块树冠，快速占位，但像玩具</figcaption></figure><figure><img src="../../assets/img/noWayOut/fol_r12_canopy.jpg" alt="第 12 轮：凹凸树冠与叶片卡" width="1280" height="720" loading="lazy"><figcaption><b>第 12 轮。</b> 对团块树冠做位移，向外放置叶片卡打破轮廓</figcaption></figure><figure><img src="../../assets/img/noWayOut/fol_r13_branches.jpg" alt="第 13 轮：以枝干和叶簇重建树木" width="1280" height="720" loading="lazy"><figcaption><b>第 13 轮。</b> 改为真实枝干与叶簇；相机和光照保持一致</figcaption></figure></div>
+<h3>为什么第 12 轮仍不够</h3>
+<p>叶片卡改善了远处轮廓，但近看仍是表面贴卡片的多面实体，走到树下立即暴露问题。</p>
+<div class="gallery g2 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/fol_r12_close.jpg" alt="第 12 轮树冠近景，多面实体" width="1280" height="720" loading="lazy"><figcaption>第 12 轮近景：团块表面附着叶片卡</figcaption></figure><figure><img src="../../assets/img/noWayOut/fol_r13_under.jpg" alt="第 13 轮从下方观察树冠：枝干与叶簇" width="1280" height="720" loading="lazy"><figcaption>第 13 轮仰视：枝条、细枝与叶簇间可见的天空</figcaption></figure></div>
+<h3>最终迭代：实机展示</h3>
+
+<p>叶片卡在 Unity 中仍不理想：URP Lit 让叶面过于光滑，反射天空后变成蓝灰色。我为所有叶片卡、扇叶、棕榈叶与绿篱编写了小型 HLSL URP 着色器 <code>Traveler/Foliage</code>：使用包裹光照与阳光透射，让阴影和逆光中的叶片保持绿色；增强天空/地面环境光项，仅部分应用屏幕空间 AO，避免树冠发脏。阴影、深度和深度法线复用 URP Lit Pass，确保树木正常投射与接收阴影。</p>
+<div class="gallery g3 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/ae_fol_court.jpg" alt="美术完善后的关卡中，黄昏下的庭院树木" width="1600" height="900" loading="lazy"><figcaption>黄昏庭院：逆光树冠仍保持绿色</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_fol_magnolia.jpg" alt="从下方观察木兰" width="1600" height="900" loading="lazy"><figcaption>仰望木兰，叶簇之间可见枝干</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_ext_court.jpg" alt="木兰与幼树组成的庭院" width="1600" height="900" loading="lazy"><figcaption>东侧庭院中的两种树木</figcaption></figure></div>
+<div class="gallery g3 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/fol_eng_palms_up.jpg" alt="黄昏天空前的扇棕树冠" width="1600" height="900" loading="lazy"><figcaption><b>扇棕。</b> 每个树冠 22 张扇叶卡，夕阳从后方照亮</figcaption></figure><figure><img src="../../assets/img/noWayOut/fol_eng_palms_sw.jpg" alt="南侧步道旁的棕榈" width="1600" height="900" loading="lazy"><figcaption><b>南侧步道。</b> 暮色薄雾中的棕榈与远处校园</figcaption></figure><figure><img src="../../assets/img/noWayOut/fol_eng_hedge.jpg" alt="西侧步道旁修剪整齐的绿篱" width="1600" height="900" loading="lazy"><figcaption><b>绿篱。</b> 方形修剪体，使用相同植被着色器</figcaption></figure></div>
+<div class="gallery g3 reveal" style="--ar:4/3"><figure><img src="../../assets/img/noWayOut/ae_m_SM_Tree_Magnolia.jpg" alt="木兰" width="1200" height="900" loading="lazy"><figcaption>木兰 · 1.7k 三角面 · 放置 5 棵</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Tree_Young.jpg" alt="幼树" width="1200" height="900" loading="lazy"><figcaption>幼树 · 1.2k · 放置 7 棵</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_m_SM_Tree_Palm_Short.jpg" alt="矮棕榈" width="1200" height="900" loading="lazy"><figcaption>棕榈 · 628 · 放置 5 棵</figcaption></figure></div>
+
+<h3>实现细节</h3>
+<p>Blender 中的 Python 生成器制作树木、棕榈、绿篱与程序化叶片贴图。每轮先在 Blender 中审阅，再导出至 Unity。</p>
+<h4>枝干与叶片卡构建</h4><p>第 13 轮生成器按生长结构构建树木：底部扩展、略倾斜且逐渐收细的树干，延伸至树冠的主枝，以及到达冠层表面的细枝。每个枝梢放置 <strong>一对交叉 Alpha 卡片</strong>；卡片贴图是一簇枝叶，枝茎从底边起始，让每簇叶片看起来真正长在枝梢上，而非悬浮。</p>
+<div class="code-list"><div><code>以叶簇组织卡片</code><p>每张卡片包含完整小枝与 6–13 片叶子，因此几百张卡片可形成数千片叶子的观感。</p></div><div><code>体积法线</code><p>将卡片法线改写为背离树冠中心，使整体像柔和体积一样受光，卡片正反面观感一致；树皮保留自身法线。</p></div><div><code>变化</code><p>木兰混合 85% 普通叶簇与 15% 带花叶簇，少量叶片显露浅色背面。</p></div><div><code>干净的 Alpha 边缘</code><p>将叶色扩张到透明区域，避免双线性过滤与 Mip 产生黑边；Unity 在 Mip 中保留 Alpha 覆盖率，避免远处树冠稀疏。</p></div></div>
+<div class="code-wrap full reveal"><div class="code-bar"><b>从每个枝梢生长的交叉卡片</b><span>Python · traveler_assets_v10.py</span></div><pre class="code">def _cards(a, tip, d, size, mat, rnd, n=2, lift=.12):
+    """crossed alpha cards whose bottom edge (sprig stem) sits on the twig tip, growing along d"""
+    d = d.normalized(); side = d.cross(Vector((0, 0, 1)))
+    if side.length &lt; 1e-3: side = Vector((1, 0, 0))
+    side.normalize(); rot0 = rnd.uniform(0, math.pi)
+    for k in range(n):
+        ang = rot0 + k * math.pi / n
+        right = side * math.cos(ang) + d.cross(side) * math.sin(ang)
+        s = size * rnd.uniform(.85, 1.15); base = tip - d * (lift * s)
+        p0 = base - right * s / 2; p1 = base + right * s / 2; p2 = p1 + d * s; p3 = p0 + d * s
+        a.quad_uv([tuple(p0), tuple(p1), tuple(p2), tuple(p3)], mat, [(0, 0), (1, 0), (1, 1), (0, 1)])</pre></div>
+<h4>叶簇贴图</h4>
+<p>卡片贴图同样由 Python 程序化绘制：先生成枝条骨架，再沿枝布置带主脉与侧脉的叶片；按深度排序，让后方叶片更暗，并生成法线用高度图与光泽图。共有幼树、木兰、开花木兰三组。</p>
+<figure class="fig reveal"><img src="../../assets/img/noWayOut/fol_cluster_cards.jpg" alt="三种带 Alpha 的叶簇卡片贴图：幼树、木兰、开花木兰" width="2400" height="800" loading="lazy"><figcaption><b>叶簇卡片置于棋盘格背景上，展示 Alpha。</b> 幼树、木兰、开花木兰；各 1024²，附法线与 MetallicSmoothness 贴图。</figcaption></figure>
+<div class="gallery g2 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/fol_r13_close.jpg" alt="带花木兰近景" width="1280" height="720" loading="lazy"><figcaption>Blender 审阅渲染：花朵、浅色叶背与柔和体积光照</figcaption></figure><figure><img src="../../assets/img/noWayOut/fol_young_row.jpg" alt="庭院边的一排幼树" width="1280" height="720" loading="lazy"><figcaption>Blender 审阅渲染：同一生成器使用不同随机种子的幼树</figcaption></figure></div>
+<h4>棕榈与绿篱</h4>
+<p>棕榈由弯曲树干、细长枯叶裙与 22 片扇叶组成，每片包含叶柄和扇叶卡。早期测试中叶片曾脱离树冠悬空，审阅渲染在导入 Unity 前发现了问题。绿篱采用修剪后的方形体块，配叶片贴图与相同植被着色器，保证与树木处于一致的光照环境。</p>
+
+</section>
+<section class="p-sec" id="dressing"><h2><span class="n">04</span>场景布置</h2>
+
+<p>建筑必须像人们刚刚离开，故事才成立。每间房的用途与叙事取自真实 SCI 教学楼：留着未结束桌游的游戏实验室、带 VR 工位的试玩实验室、阶梯教室、Fish Bowl 办公室、带环形沙发和街机的地下实验室，以及洗手间、休息区和庭院。我按清单逐间布景，再运行覆盖检查，记录每件家具及所在楼层，帮助发现悬空或穿入 3.6 m 层高楼板的问题。</p>
+<figure class="fig reveal"><img src="../../assets/img/noWayOut/ae_L114_classroom.jpg" alt="L114 实验室，游戏开始的房间" width="1600" height="900" loading="lazy"><figcaption><b>L114 实验室，这一夜的起点。</b> 带格栅灯的黑色开放天花、投影幕、橙色环形沙发与工作站，均依据参考照片。</figcaption></figure>
+<div class="gallery g2 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/ae_305_gamelab.jpg" alt="305 游戏创新实验室" width="1600" height="900" loading="lazy"><figcaption><b>305 游戏实验室。</b> 桌游架、小圆桌与尚未收起的游戏</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_202_playtest.jpg" alt="202 试玩实验室" width="1600" height="900" loading="lazy"><figcaption><b>202 试玩实验室。</b> 工作站、休闲座椅与壁挂电视；线索放在真实用途的道具上</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_101_lecture.jpg" alt="101 阶梯教室" width="1600" height="900" loading="lazy"><figcaption><b>101 阶梯教室。</b> 阶梯式丝绒座椅、舞台铺光与台阶灯</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_205_fishbowl.jpg" alt="205，Fish Bowl" width="1600" height="900" loading="lazy"><figcaption><b>205，Fish Bowl。</b> 围绕共用桌面的玻璃办公室</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_lobby_lounge.jpg" alt="底层大厅休息区" width="1600" height="900" loading="lazy"><figcaption><b>大厅休息区。</b> 地毯上的皮质扶手椅、学生作品屏幕、格构天花下的灯笼</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_B1_corridor.jpg" alt="带讨论桌的地下走廊" width="1600" height="900" loading="lazy"><figcaption><b>地下走廊。</b> 讨论桌，以及远端的教授</figcaption></figure></div>
+
+</section>
+<section class="p-sec" id="lighting"><h2><span class="n">05</span>灯光</h2>
+
+<p>故事发生在 <strong>19:02–19:16</strong>，对应第一段与最后一段记忆的时间。因此灯光同时表达时间与情绪：室外是温暖、尚有安全感的 <strong>黄昏</strong> ，走廊是 <strong>灯笼照亮的夜晚</strong> ，实验室是冷色荧光灯， <strong>红色警报状态</strong> 催促玩家行动，最终进入 <strong>火场调色</strong> 。全部实时运行于 URP <strong>Forward+</strong>，没有逐物体灯光数量限制，因此每盏灯笼、格栅灯与火焰都对应真实灯光。</p>
+
+<h3>灯光目标</h3>
+<p>我以三个目标指导布光：建立时段感、区分叙事状态，并帮助玩家导航。</p>
+<div class="code-list"><div><code>1 · 时间</code><p>故事从 19:02 推进至 19:16。太阳位于地平线上方 6°，让室外保持温暖和可读性，室内灯光逐渐主导。即使没有时钟，玩家也应感到时间流逝。</p></div><div><code>2 · 以色温建立情绪</code><p>暖色代表安全，冷色代表机构空间，红色代表危险。走廊用琥珀色灯笼，实验室用冷色格栅灯，警报将空间染红，结尾燃起橙色火光。仅看截图色彩，也应能判断所处故事阶段。</p></div><div><code>3 · 以灯光引导路径</code><p>每隔一个开间悬挂灯笼，使走廊形成路径；RESET 面板与警报频闪是唯一的高饱和红色；走廊尽头比中部更亮，让玩家先辨认教授剪影，再看见面部。</p></div><div><code>4 · 灯光对应实际光源</code><p>几乎所有灯光都对应我建模的实体灯具或火焰，让光源属于建筑本身。唯一例外是柔和中性的走廊补光，用于保持可读性。</p></div></div>
+<figure class="fig reveal"><img src="../../assets/img/noWayOut/light_color_script.jpg" alt="色彩脚本：黄昏、走廊、实验室、警报、火场" width="2400" height="900" loading="lazy"><figcaption><b>色彩脚本。</b> 美术完善后的关卡中，五种灯光状态及其主色。</figcaption></figure>
+<h3>灯光布置</h3>
+<p>我按房间类型建立布光方案：每类空间规定灯具模型、颜色、强度与范围，再应用到所有同类房间。以下为实际关卡的俯视渲染，按职责标记各灯光；柔边圆盘表示实际影响范围。</p>
+<figure class="fig reveal"><img src="../../assets/img/noWayOut/light_plan_L1.jpg" alt="底层灯光平面图" width="1550" height="664" loading="lazy"><figcaption><b>底层。</b> 走廊与大厅的灯笼、各教室实际灯具、结尾的十二盏火光，以及走廊轴线上的警报频闪灯。</figcaption></figure>
+<div class="gallery g2 reveal" style="--ar:1550/664"><figure><img src="../../assets/img/noWayOut/light_plan_L2.jpg" alt="二层灯光平面图" width="1550" height="664" loading="lazy"><figcaption><b>二层。</b> 每隔一个开间设灯笼，办公室与实验室配置小型实际光源</figcaption></figure><figure><img src="../../assets/img/noWayOut/light_plan_B1.jpg" alt="地下层灯光平面图" width="1550" height="664" loading="lazy"><figcaption><b>地下层。</b> L113/L114 黑色开放天花下的冷色格栅灯</figcaption></figure></div>
+<h3>天空盒与黄昏</h3>
+<p>天空是一张绘制的 360° 全景图（4096 × 2048）：上方为薰衣草灰，点缀橙粉色高积云，地平线低处是一条金色光带，远山与校园天际线形成塔楼和棕榈群的剪影。它使用 <code>Skybox/Panoramic</code> 材质，并旋转到让晚霞位于西侧低太阳背后。</p>
+<figure class="fig reveal"><img src="../../assets/img/noWayOut/sky_panorama.jpg" alt="绘制的加州落日天空全景图" width="2048" height="640" loading="lazy"><figcaption><b>T_Sky_CaliforniaSunset</b>，全景图上半部。天际线剪影属于绘制内容，让校园在可游玩区域之外继续延伸。</figcaption></figure>
+<div class="gallery g3 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/ae_sky_westlawn.jpg" alt="从西侧草坪望向落日" width="1600" height="900" loading="lazy"><figcaption>向西观察：晚霞位于太阳后方</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_ext_fountain.jpg" alt="黄昏下的北侧步道与喷泉" width="1600" height="900" loading="lazy"><figcaption>北侧步道：暖阳照亮立面，远处笼罩冷色雾气</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_ext_north.jpg" alt="通向消防车的北侧步道" width="1600" height="900" loading="lazy"><figcaption>逃生路线，消防车停在远端等待</figcaption></figure></div>
+<div class="code-list"><div><code>太阳</code><p>方向光从西侧地平线上方 6° 照入，暖橙色（1.0、0.56、0.33），强度 1.15；软阴影距离 35 m，4 级级联。</p></div><div><code>天空</code><p>全景落日，旋转 180°，曝光 0.82，染色保持中性默认值。</p></div><div><code>环境光</code><p>采用三色环境光：天空（0.42、0.44、0.54）、地平线（0.38、0.34、0.35）、地面（0.17、0.15、0.14）。</p></div><div><code>雾</code><p>线性雾，45–420 m，暮紫色（0.56、0.46、0.53），让全景图与真实建筑平滑衔接。</p></div><div><code>SSAO</code><p>美术关卡渲染器中的 Renderer Feature：蓝噪声、深度法线，强度 1.1、半径 0.3、直接光照强度 0.2，用于家具下方的接触阴影。</p></div><div><code>相机</code><p>HDR、4× MSAA，远裁剪面 600 m，避免切掉天际线。</p></div></div>
+
+<h3>室内</h3>
+<p>室内各类灯光职责明确，我按组调节：</p>
+<div class="flow reveal"><div><small>灯笼 · 28</small><b>暖色主光</b><span>青铜吊灯与琥珀玻璃，每盏配点光源：强度 1.2，范围 6 m，颜色（1.0、0.82、0.60）</span></div><div><small>房间 · 98</small><b>实际灯具光源</b><span>各灯具下方的小型柔和点光源：强度 0.6，范围 3.5 m，暖白色</span></div><div><small>实验室 · 18</small><b>格栅灯</b><span>偏冷的教室灯光：强度 1.1，范围 6.5 m，灯具面板使用自发光</span></div><div><small>走廊 · 45</small><b>补光</b><span>中性室内补光：强度 0.55，范围 11 m，保证走廊可读性</span></div><div><small>危险 · 28</small><b>火光与警报</b><span>12 盏火光（强度 3.0、范围 8 m、深橙色）与 16 盏红色频闪灯（范围 13 m）</span></div></div>
+<div class="gallery g2 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/ae_lobby.jpg" alt="带灯笼与格构天花的底层大厅" width="1600" height="900" loading="lazy"><figcaption><b>大厅。</b> 灯笼主光照亮格构天花，火光已映上石材地面</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_lantern.jpg" alt="走廊中的吊灯笼" width="1600" height="900" loading="lazy"><figcaption><b>吊灯笼。</b> 自发光琥珀玻璃与独立点光源</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_L1_corridor.jpg" alt="底层走廊与楼梯" width="1600" height="900" loading="lazy"><figcaption><b>底层走廊。</b> 隔开间布置灯笼，右侧为楼梯厅</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_balcony.jpg" alt="俯瞰庭院的二层阳台" width="1600" height="900" loading="lazy"><figcaption><b>阳台。</b> 同一画面中的室内与黄昏室外</figcaption></figure></div>
+<p class="note">性能：场景共 326 盏灯，其中 226 盏照亮建筑，包括太阳、上述灯组与少量特殊光源，如舞台铺光、屏幕溢光和消防车警灯；另 100 盏为小型玩法电源指示灯，默认关闭，由游戏触发。点光源均不投影，仅太阳产生阴影；其中一次提交专门用于降低灯光 GPU 成本。</p>
+
+<h3>警报状态</h3>
+<p>警报响起时，建筑失去温暖感。顶置警报器中的 16 盏红色频闪灯交替闪烁，但底层琥珀色灯笼保持开启，使走廊仍能引导路径。屏幕边缘持续红色脉动，直至玩家到达 RESET 面板。以下录制于美术关卡的 Play 模式：</p>
+<figure class="fig reveal"><video src="../../assets/img/noWayOut/light_alarm_walk.mp4" poster="../../assets/img/noWayOut/light_alarm_walk_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>游戏中的警报状态。</b> 警报响起时行走于二层走廊：红色频闪叠加在琥珀灯光上，画面边缘脉动，警报卡显示距最近 RESET 面板的距离。</figcaption></figure>
+
+<h3>火场调色</h3>
+<p>结尾根据距最近火源的距离和烟雾暴露程度混合后处理体积：3 m 内完整生效，14 m 外不生效。效果包含暖色 Bloom、余烬红暗角、对比度、白平衡、轻微色差与颗粒。结尾触发前，相机维持原有渲染。</p>
+<div class="gallery g2 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/ae_lobby_fire_nopost.jpg" alt="大厅火场，未启用后处理" width="1600" height="900" loading="lazy"><figcaption><b>未启用火场调色</b></figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_lobby_fire_post.jpg" alt="大厅火场，启用火场调色" width="1600" height="900" loading="lazy"><figcaption><b>启用火场调色</b></figcaption></figure></div>
+
+</section>
+<section class="p-sec" id="vfx"><h2><span class="n">06</span>特效 · 火焰与烟雾</h2>
+
+<p>结尾火焰既要从大厅远端可见，也要经得起近看。我制作了可复用预制体 <code>FX_Fire_Floor</code>，由六层粒子、焦痕贴花与燃烧残骸组成，在底层放置十二组，并配合 Katrina 的滚动烟雾与火光。</p>
+<figure class="fig reveal"><video src="../../assets/img/noWayOut/vfx_fire_loop.mp4" poster="../../assets/img/noWayOut/vfx_fire_loop_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>FX_Fire_Floor 实机展示。</b> RESET 面板旁立柱前的火焰、余烬、辉光与烟雾，已启用火场调色。</figcaption></figure>
+<h3>粒子分层</h3>
+<p>单层序列帧近看扁平，从大厅远端又不明显。独立粒子层改善了纵深与可见度。以下将同一火焰逐层展示：</p>
+<div class="gallery g4 reveal" style="--ar:4/3"><figure><img src="../../assets/img/noWayOut/vfx_layer_flames.jpg" alt="火焰" width="600" height="450" loading="lazy"><figcaption><b>火焰。</b> 8 × 8 序列帧公告板，叠加噪声、生命周期颜色与尺寸变化 · 每秒 22 个，寿命 1 s</figcaption></figure><figure><img src="../../assets/img/noWayOut/vfx_layer_flame_base.jpg" alt="底部火焰" width="600" height="450" loading="lazy"><figcaption><b>底部火焰。</b> 更短、更快的火焰，将火势贴合地面</figcaption></figure><figure><img src="../../assets/img/noWayOut/vfx_layer_glow.jpg" alt="辉光" width="600" height="450" loading="lazy"><figcaption><b>辉光。</b> 柔和加法精灵，让周围空气显得灼热</figcaption></figure><figure><img src="../../assets/img/noWayOut/vfx_layer_floor_glow.jpg" alt="地面辉光" width="600" height="450" loading="lazy"><figcaption><b>地面辉光。</b> 火焰帧之间铺于地面的平面辉光</figcaption></figure><figure><img src="../../assets/img/noWayOut/vfx_layer_embers.jpg" alt="余烬" width="600" height="450" loading="lazy"><figcaption><b>余烬。</b> 向上漂移的拉伸公告板，寿命 2.6 s</figcaption></figure><figure><img src="../../assets/img/noWayOut/vfx_layer_fx_smoke_column.jpg" alt="烟柱" width="600" height="450" loading="lazy"><figcaption><b>烟柱。</b> Simple Lit 上的 2 × 2 图集，让烟雾响应灯笼光照</figcaption></figure><figure><img src="../../assets/img/noWayOut/vfx_layer_scorchdebris.jpg" alt="焦痕与残骸" width="600" height="450" loading="lazy"><figcaption><b>焦痕与残骸。</b> 烧焦地面贴花与炭化残骸堆</figcaption></figure><figure><img src="../../assets/img/noWayOut/vfx_layer_all.jpg" alt="全部图层" width="600" height="450" loading="lazy"><figcaption><b>全部图层。</b> 完成的 FX_Fire_Floor 预制体</figcaption></figure></div>
+<figure class="fig reveal"><video src="../../assets/img/noWayOut/vfx_lobby_loop.mp4" poster="../../assets/img/noWayOut/vfx_lobby_loop_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>从大厅另一端观察。</b> 远处主要依靠辉光、地面辉光与火光传达火势；烟雾从灯笼下方飘过。</figcaption></figure>
+<div class="code-list"><div><code>软粒子</code><p>启用 URP 深度纹理，使火焰、辉光与烟雾在地面和墙体交界处渐隐，避免硬切边。</p></div><div><code>受光烟雾</code><p>烟雾使用 Alpha 混合的 Simple Lit，接受灯笼与火光照明，而非自行发亮。</p></div><div><code>HDR 火焰</code><p>火焰、辉光和余烬采用带 HDR 染色的加法 Unlit，让 Bloom 捕捉明亮核心。</p></div><div><code>Gameplay-safe</code><p>烟柱保留结尾脚本查找的名称，让 Katrina 的烟雾倍率继续驱动它。</p></div></div>
+<figure class="fig reveal"><img src="../../assets/img/noWayOut/vfx_textures.jpg" alt="特效贴图：8×8 火焰序列帧、2×2 烟雾图集、辉光与余烬精灵" width="2400" height="1240" loading="lazy"><figcaption><b>使用的贴图。</b> 8 × 8 火焰序列帧、2 × 2 烟雾图集、辉光与余烬精灵，均由 Python 程序化绘制。</figcaption></figure>
+
+</section>
+<section class="p-sec" id="ui"><h2><span class="n">07</span>UI 与交互</h2>
+
+<p>带恐怖氛围的游戏需要克制的界面：小型、深色、略透明的卡片，将颜色留给明确含义： <strong>青绿色</strong> 表示维修与出口， <strong>琥珀色</strong> 表示记忆， <strong>蓝色为</strong> 表示线索与地点， <strong>红色</strong> 表示危险。所有界面均使用 <strong>UI Toolkit</strong> ，由一个 C# 控制器与一份样式表管理，以 1920 × 1080 为缩放基准；界面正文采用 Inter，思绪与记忆采用 Lora Italic。以下截图均来自当前美术关卡构建。</p>
+<figure class="fig reveal"><img src="../../assets/img/noWayOut/ae_ui_menu.jpg" alt="主菜单" width="1600" height="900" loading="lazy"><figcaption><b>主菜单。</b> 封面取自调色后的地下走廊截图，教授在远端逆光站立。</figcaption></figure>
+<div class="gallery g2 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/ae_ui_hud_start.jpg" alt="游戏开始时的 HUD" width="1600" height="900" loading="lazy"><figcaption><b>HUD。</b> 目标卡、带房间名与下次警报计时的旋转小地图，以及按键提示</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_ui_alarm_L2.jpg" alt="警报期间的 HUD" width="1600" height="900" loading="lazy"><figcaption><b>警报。</b> 红色边缘、显示最近 RESET 面板距离的警报卡与字幕</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_ui_map.jpg" alt="完整楼层地图" width="1600" height="900" loading="lazy"><figcaption><b>地图。</b> 加载时从实际关卡几何体扫描走廊；仅显示当前楼层</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_ui_journal.jpg" alt="日志时间线" width="1600" height="900" loading="lazy"><figcaption><b>日志。</b> 维修清单、找回的记忆，以及需要排序的时间线</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_ui_memory.jpg" alt="记忆恢复界面" width="1600" height="900" loading="lazy"><figcaption><b>恢复的记忆。</b> 带时间戳的监控风格场景截图</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_ui_evidence.jpg" alt="线索界面" width="1600" height="900" loading="lazy"><figcaption><b>线索。</b> 带插图的告示，指向房间与楼层</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_ui_pause.jpg" alt="暂停界面" width="1600" height="900" loading="lazy"><figcaption><b>暂停。</b> 当前位置、进度与设置；警报也随之暂停</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_ui_ending.jpg" alt="结局界面" width="1600" height="900" loading="lazy"><figcaption><b>结局。</b> 黄昏室外与消防车、游玩统计、制作名单</figcaption></figure></div>
+<div class="gallery g2 reveal" style="--ar:16/9"><figure><img src="../../assets/img/noWayOut/ae_ui_howto.jpg" alt="玩法说明浮层" width="1600" height="900" loading="lazy"><figcaption><b>玩法说明。</b> 操作与三条规则，以颜色区分</figcaption></figure><figure><img src="../../assets/img/noWayOut/ae_ui_settings.jpg" alt="设置浮层" width="1600" height="900" loading="lazy"><figcaption><b>设置。</b> 灵敏度、音量与减少动态效果选项</figcaption></figure></div>
+<h3>交互描边</h3>
+<p>在杂乱房间中拾取物品，需要明确指出当前目标。我编写了双 Pass 屏幕空间描边：遮罩 Pass 绘制目标物体，描边 Pass 扩张遮罩。通过读取深度，墙体与局部遮挡能正确裁切描边；仅在七米内显示，使高亮限于附近可见物体。</p>
+
+</section>
+<section class="p-sec" id="animation"><h2><span class="n">08</span>动画</h2>
+
+<p class="note"><b>资产署名。</b> 教授基础网格、贴图与 33 段原始动画来自已授权的 <strong>Dexsoft Games 的 Priest 角色</strong> ，购自 Unity Asset Store。我的工作包括动画选择与集成、贴图修复、灯光、调度、Maya 控制绑定，以及下方展示的行走循环修改。</p>
+
+<h3>Unity 中的原始动画</h3>
+<p>教授 Animator 包含四种状态： <strong>Idle、Walk、Run、Close</strong>，由移动速度与关门标记驱动，结尾另使用 Stand。以下循环为资产包原动画，在美术关卡中的模型上直接由 Unity 播放：</p>
+<div class="gallery g4 reveal" style="--ar:4/5"><figure><video src="../../assets/img/noWayOut/anim_Idle.mp4" poster="../../assets/img/noWayOut/anim_Idle_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption><b>待机。</b> 搜索间隙的重心移动与轻微张望</figcaption></figure><figure><video src="../../assets/img/noWayOut/anim_PriestWalk.mp4" poster="../../assets/img/noWayOut/anim_PriestWalk_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption><b>行走</b> （资产包：PriestWalk）。双手合于下巴下方；下文展示 Maya 修改</figcaption></figure><figure><video src="../../assets/img/noWayOut/anim_Run.mp4" poster="../../assets/img/noWayOut/anim_Run_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption><b>奔跑。</b> 警报期间的追逐</figcaption></figure><figure><video src="../../assets/img/noWayOut/anim_HoldItem.mp4" poster="../../assets/img/noWayOut/anim_HoldItem_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption><b>关门</b> （资产包：HoldItem）。伸手向玩家关门</figcaption></figure></div>
+<div class="code-list"><div><code>步频</code><p>行走片段随移动速度加快，最高 1.5 倍，让脚步匹配 NavMesh Agent，减少滑步。</p></div><div><code>平静的追逐</code><p>警报关闭时，即使追逐也保持行走，最高 3.4 m/s；玩家步行 4 m/s、冲刺 6.2 m/s。因此移动可甩开他，停留则会被抓住。</p></div><div><code>告别</code><p>结尾中，他以平静的 Stand 动画站在消防车旁，转头看向玩家，并在自己的台词期间做轻微手势。</p></div></div>
+<figure class="fig reveal"><img src="../../assets/img/noWayOut/ae_B1_corridor.jpg" alt="地下走廊远端的教授" width="1600" height="900" loading="lazy"><figcaption><b>初次看见。</b> 灯光让他先以走廊尽头的剪影出现，之后才看清面部。</figcaption></figure>
+<h3>其他源动画</h3>
+<p>其余片段未用于当前构建，但展示了教授可用的动作范围，也是新增状态的起点：手势、讲道、工具操作、战斗、跌倒、坐姿与睡眠。以下以同样方式，在我们的大厅与模型上采样。</p>
+<figure class="fig reveal"><video src="../../assets/img/noWayOut/anim_pack_library.mp4" poster="../../assets/img/noWayOut/anim_pack_library_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>16 段未使用动画</b>，各按自身时长循环。来自 Dexsoft Games 授权的 Priest 资产包。</figcaption></figure>
+
+<h3>在 Maya 中重新绑定，扩展动作</h3>
+<p>导入的 FBX 带烘焙动画，并需按建筑尺度调整。我在 Maya 中建立控制绑定，以制作所需姿势和运动，每个阶段保存独立场景。主要变化：</p>
+<div class="code-list"><div><code>真实身高</code><p>缩放至约 1.83 m，匹配 1 单位 = 1 m 的建筑尺度。</p></div><div><code>与 Unity 兼容的关节</code><p>关节名称与源 FBX 一致，确保从蒙皮关节烘焙的动画仍可驱动 Unity 中现有模型。</p></div><div><code>游戏状态</code><p>围绕实际行为制作姿势：巡逻、警觉张望、指责、蹲身搜索与追逐。</p></div><div><code>长袍</code><p>角色大部分被长袍覆盖，因此为袍身与裙摆增加次级控制，支持蹲伏与大跨步。</p></div></div>
+<p>绑定制作阶段：</p>
+<div class="flow reveal"><div><small>v00 → v01</small><b>整理骨架</b><span>导入原始模型与动画，再整理为按真实身高（约 1.83 m）缩放的绑定姿态，并分为 <code>GEO_GRP</code> / <code>RIG_GRP</code></span></div><div><small>v02</small><b>FK</b><span>为全部身体关节与手指建立控制器，置于 <code>Global_CTRL</code> 与 <code>COG_CTRL</code></span></div><div><small>v03</small><b>IK/FK</b><span>四肢支持带极向量的 FK/IK 切换；反向脚部绑定支持脚跟、前掌、脚尖滚动，以及脚尖点地和扭转</span></div><div><small>v04</small><b>面部与衣物</b><span>下颌、36 个面部控制器、带眨眼的视线目标，以及袍身与裙摆次级控制</span></div><div><small>v05 → v06</small><b>姿势与测试</b><span>六个引用绑定的姿势副本，再制作 533 帧运动范围测试</span></div></div>
+<div class="gallery g3 reveal" style="--ar:4/5"><figure><img src="../../assets/img/noWayOut/maya_rig_controls.jpg" alt="显示全部控制器的最终教授绑定" width="960" height="1200" loading="lazy"><figcaption><b>最终绑定（v04）。</b> 左蓝、右红、中黄、IK 青、袍身绿、面部粉</figcaption></figure><figure><img src="../../assets/img/noWayOut/maya_rig_front.jpg" alt="教授最终绑定正面" width="960" height="1200" loading="lazy"><figcaption>正面：IK 脚部、手部设置开关，以及正面的袍身和裙摆控制</figcaption></figure><figure><img src="../../assets/img/noWayOut/maya_rig_face.jpg" alt="教授面部控制器" width="960" height="1200" loading="lazy"><figcaption>面部：眉、眼睑、脸颊、鼻与唇，视线目标位于头部旁</figcaption></figure></div>
+<div class="code-list"><div><code>Global_CTRL</code><p>全局缩放，以及面部、次级、手指控制器、骨架与网格可选择性开关，让动画师只看到当前需要的内容。</p></div><div><code>*_SETTINGS</code><p>每条肢体一个 <code>ikFk</code> 属性。腿部默认 IK，手臂默认 FK。</p></div><div><code>IK_*_Foot_CTRL</code><p>脚跟、前掌、脚尖滚动，脚尖点地，以及脚跟和脚尖扭转，支持脚部着地动作。</p></div><div><code>Face_Eyes_AIM</code><p>双眼可跟随同一目标，也可分别跟随；以下参数控制眨眼： <code>blinkL</code> / <code>blinkR</code>。</p></div><div><code>选择集</code><p><code>Professor_ALL_CTRLS</code> 可一次为整套绑定设置关键帧； <code>Professor_FACE_CTRLS</code> 用于面部动画。</p></div><div><code>关节名称</code><p>与源 FBX 保持一致，确保从蒙皮关节烘焙的动画仍能驱动 Unity 模型。</p></div></div>
+
+<h3>新姿势与运动范围测试</h3>
+<p>我用六个引用副本测试绑定，姿势对应教授的巡逻、搜索与追逐状态。</p>
+<figure class="fig reveal"><img src="../../assets/img/noWayOut/maya_pose_lineup.jpg" alt="教授绑定的六种姿势：站立、巡逻行走、警觉张望、指向、蹲身搜索与奔跑" width="2400" height="1000" loading="lazy"><figcaption><b>姿势排列（v05）。</b> 绑定姿态、巡逻行走、警觉张望、指责/指向、蹲身搜索、追逐奔跑。各副本引用同一 v04 文件，绑定修复可同步更新全部姿势。</figcaption></figure>
+<p>这段 <strong>533 帧运动范围测试</strong> 覆盖脊柱、头部、手臂、手指、深蹲、抬腿、脚掌滚动与面部控制。我用它检查肩、髋、膝与面部变形。</p>
+<figure class="fig reveal"><video src="../../assets/img/noWayOut/maya_rom.mp4" poster="../../assets/img/noWayOut/maya_rom_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>运动范围测试（v06），Maya 视口。</b> 左侧显示身体与控制器，右侧相机锁定头部，用于面部检查。</figcaption></figure>
+
+<h3>迭代行走：从 Maya 回到 Unity</h3>
+<p>原始行走中教授双手合于下巴下方。巡逻动作需要放松的手臂与更丰富的躯干运动，因此我在 Maya 绑定上修改循环，再导入 Unity，同时保留下文所述的原腿部节奏。</p>
+<figure class="fig reveal"><video src="../../assets/img/noWayOut/anim_walk_maya_compare.mp4" poster="../../assets/img/noWayOut/anim_walk_maya_compare_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>同一 32 帧循环的三个版本。</b> Unity 中的资产包动画；我在 Maya 中修改后的 Playblast（<code>Professor_v07_PatrolWalkCycle.ma</code>）；重新导入 Unity 的片段。</figcaption></figure>
+<div class="code-list"><div><code>保留腿部节奏</code><p>腿部与髋部节奏来自原循环：我在 Unity 中采样落脚时刻，在 Maya 中对应设置 IK 脚与 COG，让步幅继续匹配 NavMesh 速度，并避免长袍碰到膝部。</p></div><div><code>自然摆臂</code><p>双手分开，手指自然弯曲；每只手臂与同侧腿反向摆动，延迟两帧。前摆时肘部弯曲更多，并滞后肩部数帧。</p></div><div><code>躯干与头部</code><p>肩部与髋部反向旋转，脊柱前倾并在每次落脚时轻微缓冲；头部反向补偿肩部转动，让视线持续朝向走廊。</p></div><div><code>导回 Unity</code><p>两端使用相同关节名称与绑定姿态，已检查 44 根关节角度差均为 0.00°。因此可逐帧转换 Maya 的右手坐标，叠加在原腿部与袍身动画上，再烘焙为新片段。</p></div><div><code>按任务适用性选择</code><p>美术关卡使用 Animator Controller 副本并替换新行走；其他关卡保留原版。</p></div></div>
+<p class="note">若继续开发，我会将 v05 中的警觉张望与蹲身搜索姿势，通过相同 Maya → Unity 流程扩展为教授的新状态。</p>
+
+</section>
+<section class="p-sec" id="pipeline"><h2><span class="n">09</span>AI 集成美术管线</h2>
+
+<p>我用 AI 辅助重复性的 Blender 资产生成与审阅渲染。下方明确区分这些任务，以及我负责的美术指导、Maya 制作与场景工作。</p>
+<div class="cs"><div class="cs-item reveal"><div class="ch"><small>AI 辅助</small><h4>资产生成与自动化</h4><p>Blender 灰模细化、125 件道具库、程序化叶片/桌游/特效贴图、树木与棕榈生成器、相机巡检、差分图与批量渲染。</p></div><div class="so"><small>我的工作</small><h4>美术指导与制作</h4><p>参考采集、资产清单与优先级、逐轮审阅意见、Maya 重点道具、教授 IK/FK 重绑定、姿势与行走修改、场景布置、灯光、特效设计和 UI 设计。</p></div></div></div>
+
+<h3>逐步执行流程</h3>
+<div class="flow reveal"><div><small>规划</small><b>资产清单</b><span>制作前为每件资产确定编号、尺寸、优先级与方法</span></div><div><small>制作</small><b>版本化生成器</b><span>Blender 工具脚本从 v2 迭代至 v11，任意资产可重新生成或调整尺寸</span></div><div><small>审阅</small><b>渲染检查</b><span>每次修改都输出固定相机渲染与差分图</span></div><div><small>交付</small><b>一键导入</b><span>Unity 中的贴图规则、JSON 材质清单与 FBX 重映射</span></div><div><small>隔离</small><b>独立场景</b><span>美术集中在独立完善场景中，保留 Katrina 的玩法场景</span></div></div>
+<div class="code-list"><div><code>Blender 连接</code><p>MCP 连接让智能体在 Blender 内运行资产脚本与渲染迭代，并遵循项目单位和命名规范。</p></div><div><code>导出规范</code><p>米制、从 Z 向上转换到 Unity 的 +Z 向前、按资产类型设置轴心、 <code>SM_</code> / <code>T_</code> / <code>M_</code> 命名与统一材质清单。这些约定保证生成资产导入一致。</p></div><div><code>调整制作方法</code><p>第 12 轮植被不再改善时，我调整了枝干和叶片卡的构建方式；Maya 精细制作则作为独立阶段，进一步完善选定道具。</p></div><div><code>共用项目设置</code><p>美术迭代中修改的共用资产，如天空、植被与渲染器，均建立副本，使 Katrina 的场景维持原有渲染，她可按需引入美术内容。</p></div></div>
+
+<h3>三周制作过程</h3>
+<ol class="steps"><li><b>第 1 周 · 参考与工具。</b> 拍摄建筑、建立资产清单、配置 Blender 工具与导出规则。Katrina 于 9 月 27 日提交包含门、楼梯与四层电梯的可玩白盒。</li><li><b>第 2 周 · 美术迭代。</b> 9 月 28–29 日每日向 Unity 提交美术：SCI 建筑外壳、房间、灯光，以及降低灯光 GPU 成本的优化。推进第 4–32 轮审阅、重制植被并迁移至 URP。</li><li><b>第 3 周 · 打磨与集成。</b> Katrina 于 10 月 4 日完成玩法；我于 5 日在其上构建美术完善关卡，加入火焰特效、火场调色、植被着色器、新 UI、地图引导点、平静行走的教授与告别结尾；6 日修复 UI 缩放，7 日将 Maya 修改的行走导回。Maya 重点道具与绑定最后作为独立深化阶段完成。</li></ol>
+
+<h3>Unity 导入工具</h3>
+<p>位于 <code>Tools › Traveler</code> 的两款编辑器工具将导入简化为一次操作：贴图导入规则（最大 1024、8× 各向异性、线性 MetallicSmoothness、植被 Mip 保留 Alpha 覆盖率），以及 <em>Build URP Materials</em>，读取一份 <code>TravelerMaterials.json</code> ，根据真实尺度设置平铺并生成全部材质。</p>
+<div class="code-wrap full reveal"><div class="code-bar"><b>Build URP Materials（节选）</b><span>C# · TravelerArtTools.cs</span></div><pre class="code">foreach (var d in defs) {                       // one entry per material in TravelerMaterials.json
+    var mat = LoadOrCreate($"{matDir}/{d.name}.mat", urpLit);
+    mat.SetTexture("_BaseMap", Tex(d.texPrefix + "_BaseColor"));
+    if (nrm) { mat.SetTexture("_BumpMap", nrm); mat.EnableKeyword("_NORMALMAP"); }
+    if (ms)  { mat.SetTexture("_MetallicGlossMap", ms); mat.EnableKeyword("_METALLICSPECGLOSSMAP"); }
+
+    // meshes are UV'd in metres (1 UV = 1 m), so tiling = 1 / texture size in metres
+    float s = 1f / Mathf.Max(0.01f, d.tileMeters);
+    mat.SetTextureScale("_BaseMap", new Vector2(s, s));
+
+    if (d.alphaClip &gt; 0) {                         // leaves, fronds, decals
+        mat.SetFloat("_AlphaClip", 1); mat.SetFloat("_Cutoff", d.alphaClip);
+        mat.renderQueue = (int)RenderQueue.AlphaTest;
+    }
+    mat.SetFloat("_Cull", d.doubleSided ? 0f : 2f);
+}</pre></div>
+
+</section>
+<section class="p-sec" id="contribution"><h2><span class="n">10</span>贡献与挑战</h2>
+
+<p>以下总结我的贡献。Katrina 负责关卡设计与玩法工程；授权角色资产署名见 <a href="#animation">第 08 节</a>，AI 辅助任务说明见 <a href="#pipeline">第 09 节</a>。</p>
+<div class="code-list"><div><code>参考与规划</code><p>真实建筑参考照片，以及带优先级的 226 项美术资产清单。</p></div><div><code>3D 美术</code><p>Blender 道具库：在我的灰模基础上由 AI 辅助细化，逐轮审阅；包含玩法道具。</p></div><div><code>Maya</code><p>Maya 重点资产深化与材质制作、转台和优化说明；教授绑定、姿势、运动范围测试与行走修改。</p></div><div><code>植被</code><p>树木与棕榈生成器、程序化叶簇贴图、自定义 URP 植被着色器。</p></div><div><code>场景布置</code><p>四层楼的 27 间房、走廊与庭院。</p></div><div><code>灯光</code><p>天空、黄昏、环境光、雾、实际灯具光源、警报状态与火场调色。</p></div><div><code>VFX</code><p>地面火焰预制体、余烬、烟雾及其贴图。</p></div><div><code>UI</code><p>全部 UI Toolkit 界面、从关卡几何体扫描的地图，以及交互描边。</p></div><div><code>动画</code><p>动画选择与连接、步频和平静行走调节、告别场景调度。</p></div><div><code>技术美术</code><p>Blender 工具、Unity 导入工具、材质清单与 AI 审阅循环。</p></div></div>
+<div class="cs"><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>小团队条件下的数百盏灯</h4><p>夜间建筑的每盏灯笼与灯具都需光源，远超普通前向渲染的逐物体灯光限制。</p></div><div class="so"><small>解决方案</small><h4>URP Forward+ 与灯光分工</h4><p>Forward+ 移除逐物体上限；按灯笼、房间、火焰、警报分组控制，让每种氛围只需少量决策。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>火焰可见度</h4><p>单层序列帧近看扁平，从大厅远端又不明显。</p></div><div class="so"><small>解决方案</small><h4>分层粒子特效</h4><p>火焰塑形、底层贴地、辉光传达热量、余烬建立尺度、受光烟雾增加纵深，再配真实火光。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>近距离植被</h4><p>团块树冠与贴卡团块，在玩家走到下方时都暴露问题。</p></div><div class="so"><small>解决方案</small><h4>枝干结构与树冠光照</h4><p>枝干延伸到冠层表面，枝梢长出叶簇卡，法线背离树冠中心。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>125 件道具，统一外观</h4><p>逐件配置材质容易造成平铺、过滤与着色设置不一致。</p></div><div class="so"><small>解决方案</small><h4>米制 UV 与材质清单</h4><p>所有网格按米展开 UV，材质从同一 JSON 生成，贴图在导入时统一配置。</p></div></div></div>
+</section>
+
+    <div class="p-next">
+      <a href="headspace.html"><small>← 上一个项目</small><b>Headspace</b></a>
+      <a class="r" href="littleWorld.html"><small>下一个项目 →</small><b>Little World</b></a>
+    </div>
+    </main>
+  </div>
+</div>
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>联系我</h3>
+        <p>欢迎来信交流技术美术相关机会或项目合作： <a href="mailto:xingyan@usc.edu" style="color:var(--accent)">xingyan@usc.edu</a></p>
+      </div>
+      <div class="socials">
+        <a href="mailto:xingyan@usc.edu" aria-label="邮箱"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/liu-xingyan-yolanda6" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://yollienarae.itch.io" target="_blank" rel="noopener" aria-label="itch.io"><i class="fa-brands fa-itch-io"></i></a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Yolanda Liu · 保留所有权利</div>
+  </div>
+</footer>
+<script src="../../assets/js/gl.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

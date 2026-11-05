@@ -29,9 +29,9 @@ PROJECTS = [
          tags=["Unity URP", "Blender + AI (MCP)", "Maya", "Rigging", "Lighting", "Particle VFX", "UI Toolkit"]),
     dict(slug="littleWorld", cat="render", when="2026 · Team of 2",
          title="Little World",
-         hook="Maya modelling, materials, rigging and animation for a stylised boat ride in Unreal Engine 5.8. Work in progress.",
-         role="3D Art · Texturing · Rigging · Animation",
-         tags=["Maya", "Unreal 5.8", "Rigging", "Skinning", "Animation", "Material instances"]),
+         hook="23 dolls on one rig, gameplay-driven singing faces, and first-person interaction art for a VR horror boat ride.",
+         role="3D Art · Tech Art · Lighting · VFX",
+         tags=["Maya", "Unreal 5.8", "VR", "Rigging", "Material authoring", "Niagara"]),
     dict(slug="theFeeding", cat="render", when="2025 · Solo",
          title="The Feeding",
          hook="A solo Unreal Engine short film combining environment art, procedural placement, character animation and cinematic lighting.",
@@ -42,7 +42,7 @@ PROJECTS = [
          hook="Lighting, rhythm programming and production for a nine-person Unreal Engine game-jam team.",
          role="Producer · Developer · Technical Artist",
          tags=["Unreal 5.6", "Lumen", "Skies & lighting", "Quartz", "Blueprints"]),
-    dict(slug="bubbleFactory", cat="render", when="2025 · Global Game Jam",
+    dict(slug="bubbleFactory", cat="render", when="2025 · Team of 5 · Global Game Jam",
          title="Bubble Factory",
          hook="Unity gameplay programming, level design and stylised materials for a 48-hour Global Game Jam project.",
          role="Lead Developer · Level Designer · Technical Artist",
@@ -62,17 +62,17 @@ PROJECTS = [
          hook="Unity room-loading and puzzle systems for a browser-playable deduction game, developed with a seven-person team.",
          role="Lead Developer · Producer · Level Designer",
          tags=["Unity", "C#", "WebGL", "Scene management", "Team lead"]),
-    dict(slug="gravitas", cat="beyond", when="2024 · Team game",
+    dict(slug="gravitas", cat="beyond", when="2024 · Team of 3",
          title="Gravitas",
          hook="Original music, sound effects and narrative design for a pixel-art tower-defense game.",
          role="Audio Designer · Narrative Designer",
          tags=["Original soundtrack", "SFX", "Narrative pacing", "Unity"]),
     dict(slug="theVillage", cat="beyond", when="2024 · NUS",
          title="The Village",
-         hook="Costume and makeup direction for 33 characters, leading a 29-person theatre team.",
+         hook="Costume and makeup direction for a 51-person theatre production: 29 styling designs and a 9-person makeup team.",
          role="Costume & Makeup Head",
          tags=["Art direction", "Costume design", "Character styling", "Team lead"]),
-    dict(slug="theInsanity", cat="beyond", when="2023 · NUS",
+    dict(slug="theInsanity", cat="beyond", when="2023 · Team of 37 · NUS",
          title="The Insanity",
          hook="Costume design, sponsorship and production coordination for a contemporary ensemble play.",
          role="Costume Designer · Assistant Producer",
@@ -115,15 +115,16 @@ def hero():
     <div class="hero-grid">
       <div>
         <div class="eyebrow">Portfolio · 2026</div>
-        <h1>Yolanda Liu<span class="role">Technical Artist<br>&amp; Producer</span></h1>
-        <p class="lede">I develop DCC tools, shaders and real-time environments. My work includes AI-assisted production tools for Tencent&#8217;s Delta Force art team and game projects in Unreal Engine and Unity.</p>
+        <h1>Yolanda Liu<span class="role">Technical Artist</span></h1>
+        <p class="hero-specialty">AI pipelines &amp; artist tools</p>
+        <p class="lede">I build tools in the applications artists already use, and make characters, materials and environments for games. My work includes AI-assisted art pipelines for Tencent&#8217;s Delta Force team and projects in Unreal Engine and Unity.</p>
         <ul class="hero-meta">
           <li><span>Now</span><span>MFA, Interactive Media &amp; Games, USC (2026–2029)</span></li>
           <li><span>Recently</span><span>Technical Art Intern, Tools &amp; Pipeline · <em>Delta Force</em>, Tencent TiMi J3</span></li>
-          <li><span>Focus</span><span>DCC tools · AI art pipelines · Lighting &amp; shading · Production</span></li>
+          <li><span>Focus</span><span>AI integration · DCC tools · Model evaluation · Procedural systems</span></li>
         </ul>
         <div class="hero-actions">
-          <a class="btn primary" href="#professional"><i class="fa-solid fa-briefcase"></i> Professional work</a>
+          <a class="btn primary" href="#work"><i class="fa-solid fa-layer-group"></i> Explore projects</a>
           <a class="btn" href="shaders.html"><i class="fa-solid fa-code"></i> Shader Lab</a>
           <a class="btn" href="resume.html"><i class="fa-solid fa-file-lines"></i> Resume</a>
           <a class="btn" href="mailto:{EMAIL}"><i class="fa-solid fa-envelope"></i> Email</a>
@@ -145,19 +146,11 @@ def hero():
           <button data-base="0.230,0.085,0.048" data-rough="0.78" data-metal="0" data-detail="0.055" data-dscale="6.5" data-aniso="0.0" data-coat="0" data-trans="0" data-sss="0,0,0" data-thick="0" data-vein="0">Terracotta</button>
           <button data-base="0.140,0.135,0.125" data-rough="0.9" data-metal="0" data-detail="0.08" data-dscale="5.5" data-aniso="0.0" data-coat="0" data-trans="0" data-sss="0,0,0" data-thick="0" data-vein="0">Weathered stone</button>
         </div>
-        <p class="orb-note">Not a render. Every pixel is solved on your GPU each frame: GGX distribution,
+        <p class="orb-note">Rendered live on your GPU each frame: GGX distribution,
           height-correlated Smith visibility, anisotropic microfacets on the brushed metal, and
           Beer-Lambert transmission through the jade. <a href="shaders.html">Read the code &rarr;</a></p>
       </div>
     </div>
-    <nav class="jump" aria-label="Jump to section">
-      <a href="#professional"><small>01</small><b>Professional Work</b></a>
-      <a href="#work-render"><small>02 · PROJECTS</small><b>Rendering &amp; Shading</b></a>
-      <a href="#work-pipeline"><small>03 · PROJECTS</small><b>Tools &amp; AI Pipeline</b></a>
-      <a href="#work-gameplay"><small>04 · PROJECTS</small><b>Gameplay Systems</b></a>
-      <a href="#skills"><small>05</small><b>Core Skills</b></a>
-      <a href="shaders.html"><small>06</small><b>Shader Lab <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:.7em;opacity:.6"></i></b></a>
-    </nav>
   </div>
 </header>"""
 
@@ -174,7 +167,7 @@ def carousel(slides):
         </div>"""
 
 
-def professional():
+def experience_detail():
     A = "assets/img/psAiToolkit/"
     car1 = carousel([
         slide(A + "ps_hero.jpg", "Photoshop AI toolkit: generation, editing, segmentation and analysis in one panel"),
@@ -360,7 +353,7 @@ SOFTWARE = [
 ]
 
 
-def skills():
+def skills_reference():
     def tags(xs):
         return "".join(f'<span class="tag">{x}</span>' for x in xs)
     hard = "".join(f"""
@@ -375,19 +368,19 @@ def skills():
     sw = "".join(f"""
       <div class="skill-card {cls}"><div class="ico"><i class="{ico}"></i></div><h4>{title}</h4><div class="tags">{tags(t)}</div></div>""" for cls, ico, title, t in SOFTWARE)
     return f"""
-<section id="skills">
+<section id="reference">
   <div class="wrap">
     <div class="section-head">
       <div>
         <div class="eyebrow">What I bring</div>
-        <h2>Core skills</h2>
+        <h2>Technical skills &amp; working methods</h2>
       </div>
-      <p>My experience spans rendering, DCC tools, gameplay scripting and production coordination.</p>
+      <p>Explore the project examples above, then use this reference for specific techniques, working methods and software.</p>
     </div>
     <div class="tabs skills-tabs" role="tablist" data-tabs="skills">
-      <button class="tab active" role="tab" aria-selected="true"><small>A</small>Hard skills</button>
-      <button class="tab" role="tab" aria-selected="false"><small>B</small>Soft skills</button>
-      <button class="tab" role="tab" aria-selected="false"><small>C</small>Software</button>
+      <button class="tab active" role="tab" aria-selected="true"><small>A</small>Technical practice</button>
+      <button class="tab" role="tab" aria-selected="false"><small>B</small>Working with teams</button>
+      <button class="tab" role="tab" aria-selected="false"><small>C</small>Software &amp; languages</button>
     </div>
     <div class="skill-panel active" data-panel-of="skills"><div class="skills-grid">{hard}
     </div></div>
@@ -399,52 +392,18 @@ def skills():
 </section>"""
 
 
-def about():
-    thumbs = "".join(f'<img src="assets/img/{"theVillage" if n.startswith("village") else "theInsanity"}/{n}.jpg" alt="Costume portrait" loading="lazy">'
-                     for n in ["village_01", "village_03", "village_05", "insanity_04", "insanity_10", "insanity_11"])
-    tracks = "".join(f"""
-            <div class="track-row"><button class="play" data-audio="assets/audio/{f}" aria-label="Play {t}">▶</button><div><b>{t}</b><span>{d}</span><div class="bar"><i></i></div></div><span class="t"></span></div>"""
-                     for f, t, d in [("gravitas_003_main_menu.mp3", "Main Menu", "Gravitas · original score"),
-                                     ("gravitas_005_combat_1.mp3", "Combat I", "Gravitas · battle cue"),
-                                     ("gravitas_001_interlude.mp3", "Interlude", "Gravitas · story beat")])
-    return f"""
+def about_detail():
+    return """
 <section id="about">
   <div class="wrap">
     <div class="about-grid">
       <div class="about-photo reveal"><img src="assets/img/profile.jpg" alt="Portrait of Yolanda Liu"></div>
       <div class="about-text reveal">
-        <div class="eyebrow">About</div>
-        <h2>Art, tools and production</h2>
-        <p>I'm Yolanda (Liu Xingyan), a Technical Artist pursuing an MFA in Interactive Media &amp; Games at the University of Southern California. Before USC, I was a Technical Art Intern at Tencent Games' TiMi J3 Studio on <em>Delta Force</em>, working on shader development, art pipelines, production tools and AI-assisted workflows.</p>
-        <p>My main interests are shaders, real-time VFX, procedural systems and rendering tools. I enjoy working with artists to turn a visual idea into something the team can use and maintain.</p>
-        <p>I also work in theatre, music and production:</p>
-
-        <details class="acc">
-          <summary><span class="ico"><i class="fa-solid fa-shirt"></i></span><div><b>Costume &amp; makeup design</b><span class="s">→ character readability, palette and visual systems</span></div></summary>
-          <div class="acc-body">
-            <p>As Costume &amp; Makeup Head for <em>The Village</em>, I led 29 people to style 33 characters in one period look. As costume designer for <em>The Insanity</em>, I used silhouette and color to separate personalities that still read as one ensemble. Both projects taught me to balance a consistent overall style with distinct characters.</p>
-            <div class="thumbs">{thumbs}</div>
-            <a class="btn" href="projects/theVillage.html">See the costume work <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </details>
-
-        <details class="acc">
-          <summary><span class="ico"><i class="fa-solid fa-music"></i></span><div><b>Music &amp; sound</b><span class="s">→ rhythm systems, pacing and feedback</span></div></summary>
-          <div class="acc-body">
-            <p>I composed the original soundtrack and sound effects for <em>Gravitas</em>, a Featured Game at UCSD Triton Ware 2024. Thinking in cues and tempo helped me design rhythm mechanics in <em>Rhythm: Echo of the Disciple</em> and pace a cinematic in <em>The Feeding</em>.</p>
-            <div class="tracks">{tracks}
-            </div>
-            <a class="btn" href="projects/gravitas.html">All tracks &amp; SFX <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </details>
-
-        <details class="acc">
-          <summary><span class="ico"><i class="fa-solid fa-masks-theater"></i></span><div><b>Theatre production</b><span class="s">→ budgets, risk and shipping on a fixed date</span></div></summary>
-          <div class="acc-body">
-            <p>As assistant producer for <em>The Insanity</em>, I secured SGD 7,000 in sponsorship, managed the budget and coordinated timelines, resources and risk for a show seen by 600 people. This involved planning around a fixed performance date and coordinating several departments.</p>
-            <a class="btn" href="projects/theInsanity.html">Production details <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </details>
+        <div class="eyebrow">Yolanda Liu · Liu Xingyan</div>
+        <h2>Hi, I’m Yolanda.</h2>
+        <p>I’m a technical artist pursuing an MFA in Interactive Media &amp; Games at the University of Southern California. Before USC, I worked at Tencent Games’ TiMi J3 Studio on <em>Delta Force</em>, developing production tools and AI-assisted art workflows and contributing to shader development.</p>
+        <p>My focus is AI pipelines and artist tools. I enjoy working with artists to turn a visual idea into something the team can use and maintain. My interests also include shaders, real-time VFX, procedural systems and rendering tools.</p>
+        <p>I also bring experience in game production: at TiMi G1 Studio, I coordinated schedules, integration and delivery for gameplay and technical-art/VFX teams. That experience helps me think about how a tool or asset fits into the rest of a project.</p>
       </div>
     </div>
   </div>
@@ -455,7 +414,8 @@ MARQUEE = '\n<div class="marquee" aria-hidden="true">\n  <div class="marquee-tra
 
 
 def build():
-    html = head("Yolanda Liu · Technical Artist",
-                "Technical Artist portfolio of Yolanda Liu: AI art pipeline tools, real-time rendering and shading in Unreal Engine 5, and gameplay systems.")
-    html += '<body>\n' + nav() + hero() + MARQUEE + professional() + work() + skills() + about() + hero_script() + orb_script() + footer()
-    return html
+    from hub import project_gallery, skills_summary, experience_summary, about_summary
+    html = head("Yolanda Liu · Technical Artist, AI Pipelines & Tools", "AI pipeline and tools technical art: DCC integration, model routing, ComfyUI, LoRA workflow research and artist tools developed at Tencent.")
+    html += '<body class="home-page">\n' + nav() + hero()
+    html += '<main>' + project_gallery() + experience_summary() + skills_summary() + about_summary() + '</main>'
+    return html + hero_script() + orb_script() + footer()

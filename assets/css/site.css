@@ -1024,3 +1024,8 @@ pre.glsl .g { color: #8C3A7A; }
 .p-table td { padding: 11px 14px; border-bottom: 1px solid var(--rule); color: var(--ink-2); vertical-align: top; line-height: 1.5; }
 .p-table tr:last-child td { border-bottom: 0; }
 .p-table td:first-child { color: var(--ink); white-space: nowrap; }
+
+/* Block listings use the pre background, not the inline-code chip styling. */
+pre.code code { background:none; padding:0; border:0; color:inherit; font:inherit; }
+/* Keep the mobile menu recognizable if the external icon font is unavailable. */
+.nav-toggle .fa-bars::before { content:"☰"; font-family:var(--font-body); font-size:20px; }

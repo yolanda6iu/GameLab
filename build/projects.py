@@ -406,7 +406,7 @@ def rhythm():
 {gallery([("itch_1.jpg", "Instrument trial chamber"), ("itch_2.jpg", "The World Tree gate at dusk"), ("itch_3.jpg", "Instrument altar: a trial in progress")], cols=3, ar="16/9")}
 """))
     S.append(("pipeline", "Production: an agile month", f"""
-<p>Kyrene Zhang and I organised the nine-person team into four weekly sprints, each ending with a playable build. Playtest feedback helped us reduce the initial nine-realm scope to a four-realm demo.</p>
+<p>Kyrene Zhang and I organised the nine-person team over one month, including two weeks of implementation. We worked in four weekly sprints, each ending with a playable build. Playtest feedback helped us reduce the initial nine-realm scope to a four-realm demo.</p>
 {pipeline()}
 <p>I also handled integration. When hand-offs caused problems, I updated the team&#8217;s delivery requirements: tempo and bar count for music, CN / EN fields for dialogue and placement-ready meshes for art.</p>
 """))
@@ -493,7 +493,7 @@ def rhythm():
         ("Nine people, six disciplines, one build",
          "Music, writing, art and three developers all had to land in the same Unreal project inside one month.",
          "Weekly sprints and data hand-offs",
-         "Four one-week sprints, each ending in a shared playtest build. Songs came in with tempo and bar count, dialogue as CN / EN fields, art as ready meshes; delivery requirements were revised when integration issues appeared."),
+         "One month overall, including two weeks of implementation, organised into four weekly sprints with shared playtest builds. Songs came in with tempo and bar count, dialogue as CN / EN fields, art as ready meshes; delivery requirements were revised when integration issues appeared."),
         ("Three puzzles by different hands",
          "Separate puzzle Blueprints risked three disconnected mini-games.",
          "Shared progress state",
@@ -982,7 +982,7 @@ def gravitas():
         tags=["Original soundtrack", "Sound design", "Narrative design", "Unity", "Game jam"],
         hero_mode="wide",
         hero="gameplay_01.jpg",
-        facts=[("Role", "Audio Designer · Narrative Designer"), ("Year", "2024"), ("Event", "UCSD Triton Ware · Featured Game"), ("Genre", "Pixel tower defense"), ("Deliverables", "11 music cues + SFX set")],
+        facts=[("Role", "Audio Designer · Narrative Designer"), ("Team", "3 people"), ("Year", "2024"), ("Event", "UCSD Triton Ware · Featured Game"), ("Genre", "Pixel tower defense"), ("Deliverables", "11 music cues + SFX set")],
         links=[("fa-brands fa-itch-io", "Play on itch.io", "https://misakizzzzz.itch.io/gravitas")],
         ta=["Original score mapped to game states",
             "Readable SFX for dense combat",
@@ -996,14 +996,14 @@ def village():
     set_slug("theVillage")
     S = []
     S.append(("overview", "Overview", f"""
-<p class="lead">Costume &amp; Makeup Head for <em>The Village</em>, NUS King Edward VII Hall Chinese Drama. I directed a 29-member team to design and produce costumes and makeup for <strong>33 characters</strong> – balancing period styling with movement, quick changes and stage lighting.</p>
+<p class="lead">Costume &amp; Makeup Head for <em>The Village</em>, NUS King Edward VII Hall Chinese Drama. I led a 9-person makeup team and developed <strong>29 costume and makeup designs</strong> – balancing period styling with movement, quick changes and stage lighting.</p>
 <p>The production received the <strong>NUS Achievement Award (Commendation) for Arts Production of the Year</strong>.</p>
-{stats([("33", "Characters styled"), ("29", "Team members led"), ("1", "Shared period palette"), ("Award", "Arts Production of the Year")])}
+{stats([("29", "Styling designs"), ("9", "Makeup team members"), ("1", "Shared period palette"), ("Award", "Arts Production of the Year")])}
 """))
     S.append(("contributions", "My contributions", contrib([
-        ("fa-solid fa-palette", "Cast-wide visual language", "Fixed a shared palette, silhouette vocabulary and set of traditional collars and closures so 33 characters read as one world."),
+        ("fa-solid fa-palette", "Cast-wide visual language", "Established a shared palette, silhouette language and traditional collar and closure details across 29 costume and makeup designs."),
         ("fa-solid fa-user-pen", "Character styling concepts", "Derived each look from the character's personality, narrative arc and position in the stage composition, rather than from costume references alone."),
-        ("fa-solid fa-users", "Leading a 29-person team", "Broke the cast into character concepts and production tasks so the team could work in parallel toward one look, with clear briefs and ownership."),
+        ("fa-solid fa-users", "Leading a 9-person makeup team", "Broke the cast into character concepts and production tasks so the team could work in parallel toward one look, with clear briefs and ownership."),
         ("fa-solid fa-scissors", "Production under constraints", "Chose silhouettes and materials that survived movement, quick changes and stage lighting."),
     ])))
     S.append(("looks", "The cast", f"""
@@ -1013,7 +1013,7 @@ def village():
 {video("jYukGMt2NT4", "The Village · King Edward VII Hall Chinese Drama")}
 """))
     S.append(("challenges", "Challenges & solutions", cs([
-        ("33 characters, one world",
+        ("29 styling designs, one world",
          "Every character needed to be instantly distinct, but the cast had to read as one coherent period on a single stage.",
          "Shared rules, individual variation",
          "Fixed a shared palette and garment language for the whole cast, then varied texture, pattern and hair per character."),
@@ -1021,25 +1021,25 @@ def village():
          "Costumes had to survive movement, quick changes and hot stage lighting while still looking right from the back row.",
          "Materials and performance needs",
          "Chose silhouettes and materials that held up in performance. Movement, quick changes and stage lighting informed those choices."),
-        ("A 29-person art team",
-         "Large art teams drift without clear direction and hand-offs.",
+        ("A 9-person makeup team",
+         "A makeup team needs clear references and task assignments to keep character styling consistent.",
          "Clear briefs and ownership",
          "Split the cast into character concepts and production tasks so work ran in parallel without the look fragmenting."),
     ])))
     S.append(("ta-link", "What I learned", ul([
         "The production taught me to establish <strong>shared styling guidelines</strong>, then check individual looks under stage lighting.",
-        "Leading 29 people also taught me how clear references and task assignments help a team maintain a consistent result.",
+        "Leading the 9-person makeup team also taught me how clear references and task assignments help a team maintain a consistent result.",
     ])))
     return dict(
         slug="theVillage", title="The Village", cat="beyond", catname=CATNAME["beyond"],
-        question="Costume and makeup direction for 33 characters, leading a 29-person theatre team.",
+        question="Costume and makeup direction for a 51-person theatre production: 29 styling designs and a 9-person makeup team.",
         tags=["Art direction", "Costume design", "Makeup", "Character styling", "Team leadership"],
         hero_mode="poster", hero_caption="Production poster &middot; 寶島一村 &middot; NUS King Edward VII Hall Chinese Drama",
         hero="poster.jpg",
-        facts=[("Role", "Costume &amp; Makeup Head"), ("Production", "NUS KE VII Hall Chinese Drama"), ("Year", "2024"), ("Team", "29 people"), ("Award", "NUS Achievement Award (Commendation)")],
+        facts=[("Role", "Costume &amp; Makeup Head"), ("Presented by", "NUS KE VII Hall Chinese Drama"), ("Year", "2024"), ("Team", "51 people"), ("Award", "NUS Achievement Award (Commendation)")],
         links=[("fa-brands fa-youtube", "Watch The Village", "https://www.youtube.com/watch?v=jYukGMt2NT4")],
-        ta=["Developed costume and makeup guidelines for 33 characters",
-            "Led a 29-person costume and makeup team",
+        ta=["Developed 29 costume and makeup designs",
+            "Led a 9-person makeup team",
             "Balanced art intent against practical performance constraints"],
         sections=S)
 
@@ -1087,7 +1087,7 @@ def insanity():
         tags=["Costume design", "Character styling", "Production", "Sponsorship", "Budget management"],
         hero_mode="wide",
         hero="insanity_02.jpg",
-        facts=[("Roles", "Costume Designer · Assistant Producer"), ("Production", "NUS KE VII Hall Chinese Drama"), ("Year", "2023"), ("Sponsorship", "SGD 7,000 secured"), ("Audience", "600")],
+        facts=[("Roles", "Costume Designer · Assistant Producer"), ("Team", "37 people"), ("Presented by", "NUS KE VII Hall Chinese Drama"), ("Year", "2023"), ("Sponsorship", "SGD 7,000 secured"), ("Audience", "600")],
         links=[],
         ta=["Designed a contemporary ensemble around one signature per character",
             "Secured SGD 7,000 sponsorship and managed the production budget",
@@ -1226,7 +1226,7 @@ def bubble():
         tags=["Unity URP", "Shader Graph", "Fresnel", "Transparency", "HDR emission", "C#", "Game jam"],
         hero_mode="inset",
         hero="gum_lake.jpg",
-        facts=[("Role", "Lead Developer · Level Designer · Technical Artist"), ("Year", "2025"), ("Event", "Global Game Jam · 48 hours"), ("Engine", "Unity (URP), C# · Windows"), ("Team", "Art, audio & 3 programmers")],
+        facts=[("Role", "Lead Developer · Level Designer · Technical Artist"), ("Year", "2025"), ("Event", "Global Game Jam · 48 hours"), ("Engine", "Unity (URP), C# · Windows"), ("Team", "5 people · art, audio & 3 programmers")],
         links=[("fa-brands fa-itch-io", "Play on itch.io", "https://yollienarae.itch.io/bubble-factory"), ("fa-brands fa-github", "Source on GitHub", "https://github.com/Yolanda699/ggj")],
         ta=["Translucent bubble/shield material: Fresnel, normal distortion, premultiplied alpha",
             "Glossy gum-lake surface tuned to the art direction",

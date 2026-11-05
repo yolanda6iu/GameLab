@@ -1,10 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const isChinese = document.documentElement.lang === 'zh-CN';
+  // Language links open the counterpart page at the top.
   // Mobile nav
   const toggle = document.querySelector('.nav-toggle');
   const links = document.querySelector('.nav-links');
   if (toggle && links) {
-    toggle.addEventListener('click', () => links.classList.toggle('open'));
-    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+    toggle.addEventListener('click', () => { const open = links.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }));
   }
 
   // Reveal on scroll
@@ -13,16 +15,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }), { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Work filters (home)
-  const filters = document.querySelectorAll('.filter');
-  filters.forEach(btn => btn.addEventListener('click', () => {
-    filters.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.dataset.filter;
-    document.querySelectorAll('.work-group').forEach(g => {
-      g.hidden = !(f === 'all' || g.dataset.cat === f);
-    });
+  // One gallery, with overlapping disciplines and shareable filter links.
+  const filters = [...document.querySelectorAll('[data-project-filter]')];
+  const projects = [...document.querySelectorAll('[data-disciplines]')];
+  function applyFilter(key) {
+    if (!filters.some(b => b.dataset.projectFilter === key)) key = 'all';
+    filters.forEach(b => { const active = b.dataset.projectFilter === key; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); });
+    projects.forEach(p => { p.hidden = key !== 'all' && !p.dataset.disciplines.split(' ').includes(key); });
+    const count = document.querySelector('#project-count');
+    if (count) count.textContent = isChinese ? `显示 ${projects.filter(p => !p.hidden).length} / ${projects.length} 个项目` : `${projects.filter(p => !p.hidden).length} of ${projects.length} projects`;
+  }
+  const filterHash = () => { const key = location.hash.replace('#work-', ''); if (location.hash.startsWith('#work-')) applyFilter(key); else if (location.hash === '#work') applyFilter('all'); };
+  filters.forEach(b => b.addEventListener('click', () => {
+    applyFilter(b.dataset.projectFilter);
+    history.replaceState(null, '', b.dataset.projectFilter === 'all' ? '#work' : '#work-' + b.dataset.projectFilter);
   }));
+  window.addEventListener('hashchange', filterHash);
+  filterHash();
+  document.querySelector('[data-print-resume]')?.addEventListener('click', () => window.print());
 
   // Scrollspy for nav + project TOC
   const spyLinks = [...document.querySelectorAll('.nav-links a[href^="#"], .toc a[href^="#"]')];
@@ -112,6 +122,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const lb = document.createElement('div');
   lb.className = 'lightbox';
   lb.innerHTML = '<button class="x" aria-label="Close">✕</button><button class="prev" aria-label="Previous">‹</button><img alt=""><div class="cap"></div><button class="next" aria-label="Next">›</button>';
+  if (isChinese) {
+    lb.querySelector('.x').setAttribute('aria-label', '关闭');
+    lb.querySelector('.prev').setAttribute('aria-label', '上一张');
+    lb.querySelector('.next').setAttribute('aria-label', '下一张');
+  }
   document.body.appendChild(lb);
   const lbImg = lb.querySelector('img'), cap = lb.querySelector('.cap');
   let idx = 0;
