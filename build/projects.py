@@ -1518,15 +1518,238 @@ def opt_gallery(items, **kw):
     return gallery(have, **kw) if have else ""
 
 
+def vgallery(items, cols=2, ar="16/9"):
+    """Grid of looping, muted clips (GIF-style). items: (file, caption, poster)."""
+    out = f'<div class="gallery g{cols} reveal">'
+    for name, cap, poster in items:
+        if not os.path.exists(os.path.join(SITE_ROOT, "assets/img/headspace", name)):
+            continue
+        p = f' poster="../assets/img/headspace/{poster}"' if poster else ""
+        out += (f'<figure><video src="../assets/img/headspace/{name}"{p} autoplay muted loop playsinline preload="metadata" '
+                f'style="width:100%;aspect-ratio:{ar};object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video>'
+                f'<figcaption>{cap}</figcaption></figure>')
+    return out + "</div>"
+
+
+def timeline(items):
+    return '<div class="flow reveal">' + "".join(f"<div><small>{a}</small><b>{b}</b><span>{c}</span></div>" for a, b, c in items) + "</div>"
+
+
+def specs(items):
+    """Label / description rows that are prose (translated), unlike code_list keys."""
+    return '<div class="code-list">' + "".join(f"<div><b>{a}</b><p>{b}</p></div>" for a, b in items) + "</div>"
+
+
+L05_FALL_NOTES = """// BP_GuitarPiano_FallDirector · FallPerform (summary of the scripted drop)
+// One director drives body, camera, lighting and audio from the same clock.
+
+FpTick       : fall speed -170 -> -900 uu/s, three downward yanks, slow-mo 0.3
+FpPoseTick   : reach for the strings, grasp and miss, give up, brace for landing
+FpCamTick    : rig A (low, looking up at the strings) -> rig B (top-down, FOV 38)
+               -> landing orbit: inside the well -> Mia's gameplay camera
+UpdateGuitarLight : post-process weight = smoothstep(player Z over the drop)
+FpAudio      : Shepard-tone fall bed; volume and pitch follow |speed|
+               touchdown -> landing thump, bed fades over 1.8 s, hand over control
+"""
+
+
 def headspace():
     set_slug("headspace")
     S = []
     S.append(("overview", "Overview", f"""
-<p class="lead"><em>Headspace</em> is a narrative game in Unreal Engine 5.8, built by a 14-person team for USC's CTIN 594 studio. The player follows Mia through the inside of her own mind: the game opens by walking out of an eye along a path of tears, and each act ends with a memory breaking apart.</p>
-<p>I am the team&#8217;s <strong>technical artist</strong>, working on adjustable materials, editor tools and a <strong>destruction workflow</strong> that brings Houdini animation into Unreal. Current examples include the tear path, shattering screen and collapsing piano staircase.</p>
-{stats([("14", "People on the team"), ("2", "Systems I own: materials & destruction"), ("2", "Editor tools shipped to the team"), ("0.001 mm", "Max error, Houdini → Unreal")])}
-{fig("tearpath_eye.jpg", "<b>The entrance.</b> The player starts at the foot of the eye and follows the tear path out into the headspace.")}
-{note("In active development: more materials and the Act 3 destruction are in progress. Characters and the eye are placeholders from the team's art pipeline.")}
+<p class="lead"><em>Headspace</em> is a narrative game in Unreal Engine 5.8, built by a 14-person team for USC&#8217;s CTIN 594 studio. The player follows Mia through the inside of her own mind, from the tear path out of her eye to a staircase of piano keys that breaks apart under her feet.</p>
+<p>I am the team&#8217;s <strong>technical artist and tool engineer</strong>. I own Level 5 from prototype to build, connect all levels into one playthrough, write the editor plugins the team uses every day, and keep the game inside its performance budget. For the December build freeze I was the lead engineer.</p>
+{stats([("9", "Maps in one continuous playthrough"), ("4", "Editor plugins built for the team"), ("7", "Mocap-driven shadow performances"), ("3", "Full test builds packaged and documented")])}
+{clip("l05_overview.mp4", "<b>Level 5 in engine.</b> Mia meets a shadow memory on the spiral piano. Every key is a step, and every step is a note.", poster="l05_overview_poster.jpg")}
+<h3>What I own</h3>
+{contrib([
+    ("fa-solid fa-music", "Level 5 · Guitar to piano", "Gameplay integration, the spiral piano, the scripted fall, seven shadow memories, the finale and all of its camera, lighting and audio cues."),
+    ("fa-solid fa-screwdriver-wrench", "Editor tools", "Perf Checker, QA Start Points, Level Flow (C++) and Headspace Tools (Python), each with a written guide for the team."),
+    ("fa-solid fa-route", "Level streaming & builds", "The level order, transitions and end points for every map, the packaged build settings, and release notes for each build."),
+    ("fa-solid fa-gauge-high", "Performance", "Device tiers and budgets, a one-click check of the whole build, and a batch plan that clears most flags in a few passes."),
+    ("fa-solid fa-person-walking", "Characters & animation", "MetaHuman retargeting, one master player character, a phone-video mocap pipeline and Marvelous Designer outfits."),
+    ("fa-solid fa-droplet", "Materials & destruction", "The tear-path material and its tools, and a Houdini-to-Unreal destruction workflow for the screen and the piano."),
+])}
+<h3>How the work evolved</h3>
+{timeline([
+    ("Sep", "Direction & research", "Art-direction notes per level, reference boards, the first tear-path material"),
+    ("Sep – Oct", "Destruction", "Feasibility study, the shattering Mia screen, the impossible piano prototype"),
+    ("Oct", "Team tools", "Perf Checker, QA Start Points, level streaming for the first full build"),
+    ("Nov", "Level 5", "Spiral piano, mocap-driven shadows, guitar and piano integrated into one level"),
+    ("Dec", "Build freeze", "Formal MetaHumans in every level, Wwise wiring, outfits, PerfCheck and the 12/9 build"),
+])}
+{note("In active development. Voice lines are temporary placeholders until the final recordings, and characters, the eye and several environments are made by teammates.")}
+"""))
+    # ---------------------------------------------------------------- LEVEL 5
+    S.append(("level5", "Level 5 · Guitar to piano", f"""
+<p>Level 5 is the turn from Act 2 to Act 3. Mia walks across giant guitar strings while memories of her friend Alex play on TV screens. Alex appears as a giant and her words snap the strings, and Mia falls into a spiral staircase of piano keys. On the way down she meets seven shadow memories, touches each one, and the piano finally breaks into white.</p>
+<p>I own the level: the spiral piano and its gameplay, the integration of the guitar bridge built by our gameplay engineer, and every camera, lighting, VFX and audio cue that connects the two halves.</p>
+{timeline([
+    ("1", "Guitar bridge", "Walk the strings; TVs play memories and fall away"),
+    ("2", "Alex event", "One continuous camera move; the strings strain and snap"),
+    ("3", "The fall", "A scripted drop down the centre of the spiral"),
+    ("4", "Seven shadows", "Mocap-driven performances, each erased into sand"),
+    ("5", "Finale", "The last reach, the piano breaks, fade to white"),
+])}
+{clip("l05_strings.mp4", "<b>Guitar bridge.</b> Mia walks the strings while a TV plays a memory, then breaks up into static. Steps on a string trigger its pitch.", poster="l05_strings_poster.jpg")}
+
+<h3>From impossible stairs to a spiral</h3>
+<p>The first version was a Penrose staircase of piano keys (see the prototype further down). It only worked from one camera, so after a team vote the level moved to a spiral: real piano keys fanned into a helix, black keys on the outer edge and raised above the whites. Three turns are playable, and three more continue above and below, so neither end of the staircase is ever visible.</p>
+<p>Below the landing the white keys stretch inward until they meet at the axis, so looking down the well during the fall shows a closed sunburst of keys instead of a bottomless hole. Only keys below the playable range change, so collision, key notes and the climb are untouched.</p>
+<p>Jumping was removed and invisible walls keep the player on the keys. Each step plays a piano note, and the octave rises with every shadow the player has finished.</p>
+
+<h3>The Alex event: one camera, no cuts</h3>
+<p>The level sequence originally cut between cameras, and its camera track kept snapping the view back to the intro shot. I replaced the cuts with one camera that the event Blueprint moves every frame: it starts exactly at the player camera, pulls back behind Alex, cranes around to her face and slowly pushes in while she talks. Because the move ends where the fall camera begins, the snap is seamless too.</p>
+{clip("l05_alex.mp4", "<b>Alex event.</b> A single moving camera from the walker to Alex's face. The strings stay still while she talks, then tremble and snap.", poster="l05_alex_poster.jpg")}
+{specs([
+    ("Look-at blend", "Rotation blends from the walker's look point to Alex's head, so there is no roll and no snap."),
+    ("Giant Alex kept clear", "Instead of re-keying the performance, the whole actor is pushed back during her lunge, timed on the sequence's own clock so it stays in sync at any frame rate."),
+    ("Strings under tension", "The strings are muted while Alex talks, then strain with a cubic build-up for three seconds before they snap. Mia's body sways with the string she stands on."),
+    ("Guitar brighter than piano", "An unbound post-process volume brightens the guitar and fades out over the drop, so the piano below reads darker."),
+])}
+
+<h3>The fall</h3>
+<p>The fall is scripted from the snap to the landing by one director Blueprint. A straight drop onto the first step was not possible, because the turn above the landing roofs it and those keys are gameplay keys. The path therefore drifts very slowly toward the landing angle, stays under five degrees from vertical over the long drop, and eases under the roof key in the last fifteen metres.</p>
+{clip("l05_fall.mp4", "<b>The fall.</b> Mia drops down the centre of the spiral, where the keys close into a floor below the landing. Top-down rig, then a landing orbit that ends on the gameplay camera.", poster="l05_fall_poster.jpg")}
+{hs_listing("Fall director", "Blueprint functions · one clock for body, camera, light and sound", L05_FALL_NOTES)}
+{specs([
+    ("Body", "A hidden copy of the player mesh is posed procedurally: a reach and grasp, a weaker second try, surrender, then a brace before the touchdown, with a short cushioning crouch on landing."),
+    ("Camera", "A low rig looking up at the strings, a top-down rig for the long drop, then an orbit from inside the well to Mia's gameplay camera, checked against every key turn for clipping."),
+    ("Lighting", "The hidden guitar parts keep casting their shadow, so the spiral does not suddenly brighten when the guitar disappears."),
+    ("Audio", "A looping Shepard-tone scale that never bottoms out; its pitch and volume follow the fall speed. Wwise plays the final cue when it is available, Unreal audio otherwise."),
+])}
+
+<h3>Seven shadow memories</h3>
+<p>Each shadow is a memory of Alex, performed from motion capture (see the next section) and played back on a poseable mesh. When the player touches it, it erodes into sand while the line of dialogue finishes.</p>
+{vgallery([
+    ("l05_shadow.mp4", "A shadow performs on the stairs; foot IK keeps its feet on the keys.", "l05_shadow_poster.jpg"),
+    ("l05_shadow_stay.mp4", "\"Stay\": touched, the shadow erodes into sand from the feet up.", "l05_shadow_stay_poster.jpg"),
+], cols=2, ar="16/9")}
+{specs([
+    ("Playback", "Every frame, the shadow Blueprint reads 15 bone rotations and the pelvis position from a CurveTable and sets them on a poseable mesh. No animation Blueprint is involved, so new takes are a data import."),
+    ("Fitting to the stairs", "The body is raised or lowered so the lowest foot or knee rests on the key below it, and foot IK eases off between 2.5 and 4 cm of foot height instead of letting go at once."),
+    ("Sand dissolve", "M_L05_SandDissolve: 3D noise stretched into horizontal strands, a front that sweeps from the feet and the downwind side, and a world-position smear along the camera's horizontal axis."),
+    ("Data cleanup", "A one-key pop in a leg raise came from the dance data, not the IK. I scanned all 651 curve rows for the same kind of jump and smoothed the only one I found."),
+])}
+
+<h3>Finale</h3>
+<p>After the last shadow, Mia holds her reach while the shadow erodes, then lowers her hand as the camera pulls back. The shake builds for about eight seconds, the piano breaks at 8.6 s, and the level fades to white. Its end flag tells the level flow to open the next map, which starts from white.</p>
+{vgallery([
+    ("l05_reach.mp4", "The final touch. The forearm twist bones blend between elbow and hand, so the reaching wrist never looks reversed.", "l05_reach_poster.jpg"),
+    ("l05_finale.mp4", "The spiral breaks apart and the level fades to white.", "l05_finale_poster.jpg"),
+], cols=2, ar="16/9")}
+<h3>Audio: Wwise first, Unreal as fallback</h3>
+<p>The audio engineer owns the Wwise project. On the Unreal side I wired every Level 5 moment on the audio master list to its Wwise event, and kept the previous Unreal sound as a fallback that plays only when Wwise does not start the event. Footsteps on a string set the string switch and a pitch parameter from the position along it; piano keys raise their octave with each finished shadow.</p>
+{note("Voice lines in the clips are temporary placeholders generated for timing, labelled on screen, and are being replaced by recorded dialogue.")}
+"""))
+    # ---------------------------------------------------------------- MOCAP
+    S.append(("mocap", "Animation · Phone-video mocap", f"""
+<p>The shadow performances had to exist before the motion-capture session was booked. I built a pipeline that turns rehearsal footage filmed on an iPhone into animation on the Unreal mannequin skeleton, so the level could be timed, played and reviewed weeks earlier. The results also served as a reference for the formal capture.</p>
+{fig("mocap_landmarks.jpg", "<b>Step 1.</b> 33 body landmarks per frame from Google MediaPipe Pose Landmarker (heavy model), run locally on the rehearsal video.")}
+{steps([
+    "<b>Track.</b> The video is cropped to the performance area and fed to the pose model frame by frame in video mode, so each frame is tracked from the previous one. Frames where the actor is lost are marked and filled later.",
+    "<b>Rebuild the skeleton.</b> Gaps are interpolated, a 0.1 s Gaussian filter removes jitter, axes and units are converted to Unreal's, and the take is turned to face the player and scaled to the mannequin's leg length.",
+    "<b>Retarget.</b> 15 mannequin bones are rotated from their rest direction to the direction of the matching limb in the video, then the body is grounded so the lowest foot or knee touches the floor.",
+    "<b>Refine.</b> Motions that did not read well in game were rebuilt as readable keyframe poses on the same skeleton and passed through the same solver, so tracked and authored shots share one format.",
+    "<b>Export.</b> One CSV with six direction rows per bone plus the pelvis position, 651 curves for seven shadows, imported as a CurveTable that the shadow Blueprint plays every frame.",
+])}
+{gallery([("mocap_raw_vs_refined.jpg", "Raw capture (a half-kneel on a stool) vs. the refined pose (a true kneel on the key)"), ("mocap_retarget.jpg", "Retargeted to the mannequin: 15 bones, grounded, facing the player")], cols=2, ar="1320/715")}
+{gallery([("mocap_curves.jpg", "A few of the 651 curve rows for one shot"), ("mocap_shadows_ingame.jpg", "The result in engine: shadows performing on the piano")], cols=2, ar="2/1")}
+<h3>Moving to the formal capture</h3>
+<p>For the suit-capture session I wrote a mocap request sheet with a description and a sketch for every motion. The selected takes replaced the phone-video data on the same skeleton, so the shadow Blueprint played them unchanged. I then aligned the shadow silhouette with Mia&#8217;s MetaHuman, smoothed the captured motion, and re-timed the placeholder voice lines to the performances.</p>
+"""))
+    # ---------------------------------------------------------------- CHARACTERS
+    S.append(("characters", "Characters · MetaHumans & outfits", f"""
+<p>When the formal Mia MetaHuman arrived, every level still used a stand-in. Each level also has its own pawn, controls and walking speed, set by its owner. I needed to put Mia in every level without editing anyone&#8217;s player setup.</p>
+<h3>One master character for every level</h3>
+{specs([
+    ("Master asset", "BP_MC_Mia is only the visible character: no controls, camera or movement of its own. Swapping the character later means changing this one asset or one class path in the level flow."),
+    ("Retargeting", "In levels with their own pawn, the level flow spawns Mia on the pawn and hides its mannequin. An IK retargeter (mannequin to Mia) copies the animation, so she moves on her own skeleton and proportions."),
+    ("Placed characters", "In the title and final scenes, Mia is placed at the stand-in's transform with the same face-capture settings and the component our engineer's code looks for."),
+    ("Outfit at distance", "The outfit broke (bare leg, spiking sleeves) when the body switched to a lower level of detail, so body and outfit stay at full detail while face and hair still reduce."),
+])}
+{fig("mia_ingame_title.jpg", "<b>Mia in the build.</b> The formal MetaHuman in her finished outfit on the title screen: the same master character that plays every level.")}
+<h3>Outfits in Marvelous Designer</h3>
+<p>I designed both outfits in Marvelous Designer with proper patterns and sewing, so collars, cuffs and hems are part of each garment rather than separate meshes. Blender was used for retopology, accessories and clean-up, and each outfit was checked in engine in the poses the story needs.</p>
+{vgallery([
+    ("mia_outfit_turntable.mp4", "<b>Mia, the guitarist.</b> Denim bib overalls over a ribbed henley, with boots.", "mia_outfit_turntable_poster.jpg"),
+    ("alex_outfit_turntable.mp4", "<b>Alex, the pianist.</b> Button-up shirt with rolled sleeves, knit V-neck vest, pleated trousers with turn-ups, belt, watch and derby shoes.", "alex_outfit_turntable_poster.jpg"),
+], cols=2, ar="3/4")}
+{fig("alex_outfit_poses.jpg", "<b>Pose testing.</b> Playing the piano is Alex's key animation, so the outfit was reviewed seated and reaching, where belt and waist breaks are most visible.")}
+{specs([
+    ("Garment collisions", "Clipping between garments is solved with patterns, layering and collision settings in Marvelous Designer, not hidden with body masking."),
+    ("Body masking", "A reusable mask hides the body under the clothes in engine, built so the same setup can be applied to both characters."),
+    ("Engine checks", "Animations retargeted to the final MetaHumans, with foot placement corrected on the guitar strings and seated poses checked for mesh clipping."),
+])}
+"""))
+    # ---------------------------------------------------------------- TOOLS
+    S.append(("tools", "Tools · Performance & QA", f"""
+<p>We target ordinary Windows laptops, and most of the team are artists and designers rather than programmers. I wrote editor plugins that answer two everyday questions without reading profiler output: will this run on our laptops, and how do I test the part of the level I just changed?</p>
+<div class="toolbox reveal">
+<span class="toolbox-tag">C++ editor plugin</span>
+<h3>Perf Checker</h3>
+<p>Three ways to check performance, all judged against the same device tiers. The plugin is editor-only and never packaged into the game. Budgets live in project settings, so the team can change them without a rebuild.</p>
+{specs([
+    ("Asset Audit", "Scans a folder and gives every texture, mesh, material and Niagara system a status, the reason and the exact setting to fix. Also on the folder right-click menu."),
+    ("Play with Profiler", "Plays the level as a real game with a live panel beside it: frame time, what limits the frame, video memory, draw calls and triangles. Every session is saved with a plain-language summary."),
+    ("Game Build PerfCheck", "Opens every level of the build in turn, audits everything it uses, measures its start view and writes a report with marked screenshots."),
+])}
+{fig("perf_asset_audit.jpg", "<b>Asset Audit.</b> Each flagged asset with its key numbers, the reason it is flagged and how to fix it.")}
+{split("""<p><b>Play with Profiler</b> runs the level as a real game and docks a live panel beside the game window. It reads the numbers as you play, so anyone can see whether the frame is on budget and what is holding it back.</p>
+<p>F8 marks a slow moment, and closing the game window saves a plain-language summary of the session.</p>""", fig("perf_play_profile.jpg", "The live panel during a play session."))}
+<h3>Device tiers</h3>
+<p>The tiers come from current hardware data: a laptop RTX 4060 is the single most used GPU on Steam, 8 GB is the common laptop limit, and the low tier has to run on integrated graphics.</p>
+<div class="ptable-wrap reveal"><table class="ptable"><thead><tr><th>Tier</th><th>Example laptop GPUs</th><th style="text-align:right">VRAM budget</th><th style="text-align:right">Target</th></tr></thead><tbody>
+<tr><td class="p">Low</td><td class="d">Integrated Radeon 780M / Arc 140V, RTX 3050 Laptop</td><td class="v">3 GB</td><td class="v">30 fps</td></tr>
+<tr><td class="p">Mid</td><td class="d">RTX 4050 / 4060 / 5060 Laptop</td><td class="v">5 GB</td><td class="v">60 fps</td></tr>
+<tr><td class="p">High</td><td class="d">RTX 5070 Ti / 5080 Laptop</td><td class="v">9 GB</td><td class="v">60 fps</td></tr>
+</tbody></table></div>
+<h3>Game Build PerfCheck</h3>
+<p>Before each test build I run one check over every map in the build. It compares the maps with the packaging list, audits the full dependency tree of each level, measures 90 frames of its start view at the tier&#8217;s scalability, and circles the riskiest assets on a screenshot.</p>
+{fig("perf_l05_marked.jpg", "<b>Marked start view.</b> Numbered rings show the riskiest placed assets; the numbers match the ranked CSV for the level.")}
+<p>From the 12/9 report I prepared an engineering meeting. Instead of a list of problems per level, it groups them into six batch fixes that each clear the same flag in several levels in one pass, and leaves only three items for level owners.</p>
+{fig("perf_meeting_batches.jpg", "<b>Batch plan.</b> Six passes (textures, meshes, Niagara effect types, a shared screen material, one player setup and prototype cleanup) clear most flags across seven levels.")}
+</div>
+
+<div class="toolbox reveal">
+<span class="toolbox-tag">C++ editor plugin</span>
+<h3>QA Start Points</h3>
+<p>Lets anyone start Play from any step of a level instead of from the beginning, with every earlier step counted as done. It only affects Play-in-Editor, and only while QA mode is on, so it never changes a teammate&#8217;s Play button.</p>
+{specs([
+    ("Three ways to add checkpoints", "Add one at the camera or at a selected actor, auto-scan the level for player starts and triggers, or press Ctrl+Shift+C during Play to record the spot where the player stands."),
+    ("Skipping earlier steps", "Level Blueprints listen for a QA start through an interface, or branch on Is QA Start At Or After with a checkpoint label."),
+    ("Team rollout", "A guide document and an annotated tutorial video, with Level 5 set up as the reference example."),
+])}
+</div>
+<p>All C++ plugins open through one launcher script, OpenHeadspace.bat, which rebuilds only the plugin code that changed before starting the editor, so artists never need to open an IDE.</p>
+"""))
+    # ---------------------------------------------------------------- STREAMING
+    S.append(("streaming", "Pipeline · Level streaming & builds", f"""
+<p>Seven levels made by different owners, each with its own game mode, player and lighting, had to play as one game. I wrote Level Flow, a C++ game-instance subsystem that keeps the level order and every transition in one place, without placing anything in the maps or saving into anyone&#8217;s Blueprints.</p>
+{timeline([
+    ("L01", "Smile Gate", "Title; its zoom ends in black on Mia's eye"),
+    ("L02", "Tear Pathway", "Walk into the eye; it blinks shut"),
+    ("L03", "Optic Nerve", "Eyelids open in the tunnel"),
+    ("L04", "Hatred Wall", "The Mia screen shatters"),
+    ("CS1", "Cutscene", "Full-screen video"),
+    ("L05", "Guitar Piano", "Ends on white"),
+    ("L06 – L07", "Act 3", "White fade in, the final scene"),
+])}
+{specs([
+    ("One level table", "The order, fades and end point of every level are defined in one place; changing a transition is one line."),
+    ("Exits redirected at load", "Levels that open the next map themselves are pointed at the right map by reflection when they load, so an outdated path saved in a Blueprint or config cannot skip a level."),
+    ("End points", "Levels without an ending get one from the flow: a flag it watches, an event, a timer or a placeholder button."),
+    ("Cutscenes", "Cutscenes play as full-screen video with their own sound and a skip button, packaged as loose files and falling back to a card if a file is missing."),
+    ("Built game", "Every level is locked to 16:9, the maps are listed for packaging in play order, and old map paths still load through redirects."),
+    ("Testing", "Console commands list the order and jump to any level by number or name, so testers can check a single transition in seconds."),
+])}
+<h3>Builds and documentation</h3>
+<p>For every test build I packaged the game, recorded a full playthrough, and wrote level streaming notes for the level owners: what changed in their level, what to check, and working rules such as checking out maps before editing and testing a level by arriving from the previous one. Each round gets its own document, covering only what is new.</p>
+{specs([
+    ("10/22 build", "First full playthrough: maps renamed and moved into one folder, the level flow, placeholder cutscenes."),
+    ("11/18 build", "Prototype assets moved out of shipping levels, the first Game Build PerfCheck, the new spiral in Level 5."),
+    ("12/9 build", "Lead engineer for the build freeze: formal Mia in every level, Wwise-first audio with Unreal fallback, timing and loudness pass, temporary cutscene videos."),
+])}
 """))
     # ---------------------------------------------------------------- MATERIALS
     S.append(("materials", "Material · Tear path", f"""
@@ -1631,14 +1854,16 @@ def headspace():
     ("1.45 – 5 s", "Collapse", "Baked sim plays; optional sink-and-hide variant"),
 ])}
 <p>The whole event runs from one Blueprint call, <code>StartShatter</code>, so design can trigger it from any gameplay moment. I built a showroom with both variants side by side so the team could compare and vote.</p>
+<h3>In the game</h3>
+<p>In Level 4 the shatter is triggered by the level&#8217;s reveal. A temporary cutscene video now plays on the LED glass first, and the screen breaks when the video ends, whatever its length. The light scattered in the fog fades to about 4% while the video plays, like a theatre dimming for a screen, and returns as the glass fractures.</p>
 """))
-    S.append(("piano", "Destruction · The impossible piano", f"""
+    S.append(("piano", "Prototype · The impossible piano", f"""
+{note("This October prototype led to the spiral piano in Level 5. The collapse, dissolve and per-step notes were carried over; the Penrose layout was replaced after a team vote.")}
 <p>At the turn from Act 2 to Act 3, Mia climbs an inescapable staircase made of piano keys. Every step plays a note. When she reaches the top, her fear peaks and the whole structure bursts apart and dissolves into white: from darkness into nothingness. The challenge here was the opposite of the screen: <strong>a collapse that follows music and emotion, not gravity</strong>.</p>
 {stats([("78", "Whole keys: 52 white, 26 black"), ("52", "Steps, no landings"), ("88", "Piano notes, one per key"), ("10 s", "Event, peak at 4.3 s")])}
 {clip("piano_engine.mp4", "In Unreal 5.8: climbing the keys note by note, then the collapse – dissolve, ash and the fade to white.", poster="piano_engine_poster.jpg")}
 {opt_gallery([("piano_ue_dark.jpg", "In engine: the bounded dark zone, moonlight on ivory and ebony"), ("piano_ue_low.jpg", "From the foot of the stair: real key proportions at 2.5× scale")], cols=2, ar="16/10")}
-{clip("piano_collapse.mp4", "Houdini flipbook from the impossible camera: melody, dread, burst, then the slow drift.", poster="piano_intact.jpg")}
-{gallery([("piano_intact.jpg", "From the one camera where the loop closes"), ("piano_burst.jpg", "The burst starts at Mia; black keys go first"), ("piano_scatter.jpg", "Drag slows the keys until they hang in the air")], cols=3, ar="960/452")}
+{clip("piano_collapse.mp4", "Houdini flipbook from the one camera where the loop closes: melody, dread, a burst that starts at Mia with the black keys first, then drag slows the keys until they hang in the air.", poster="piano_collapse_poster.jpg")}
 
 <h3>Designing an impossible space you can walk on</h3>
 {code_list([
@@ -1688,41 +1913,46 @@ def headspace():
 <p>Design can call <code>StartCollapse</code> from any story event instead of the climb, and <code>ResetPiano</code> puts everything back for testing.</p>
 """))
     S.append(("challenges", "Challenges & solutions", cs([
-        ("Liquid without a fluid sim",
-         "The tears had to flow, bead, fall and react to footsteps in real time on a student-project budget.",
-         "Shading driven by baked mesh data",
-         "Flow, depth, steepness and masks are baked into UV channels; a translucent Substrate material animates them. Footsteps are four contacts in a parameter collection."),
-        ("Other people have to use it",
-         "Manually preparing mesh data would add repetitive work for a 14-person team sharing assets through Perforce.",
-         "Master / instance contract, tools and a guide",
-         "Logic in one master, look in grouped instance parameters with one main knob each, two one-click tools, and a written guide with quick recipes."),
+        ("Many owners, one playthrough",
+         "Each level has its own game mode, player and ending, and old paths saved in Blueprints sent players to the wrong map.",
+         "A level flow outside the levels",
+         "A game-instance subsystem keeps the order and transitions in one table and redirects exits at load time, without editing anyone's maps."),
+        ("Animation before the mocap session",
+         "The shadow performances were needed for timing and review weeks before the capture was booked.",
+         "Phone video to curve data",
+         "MediaPipe pose tracking, retargeting to the mannequin and a CurveTable that the shadow Blueprint plays; the suit capture later dropped into the same format."),
+        ("A fall that lands on a staircase",
+         "A straight drop onto the first step was blocked by the turn above it, and the camera had to end exactly on the gameplay view.",
+         "Script the whole drop",
+         "A near-vertical path that eases under the roof key, three camera rigs on one clock, and a landing orbit checked against every key turn."),
+        ("Will it run on a laptop?",
+         "Most of the team are artists, and profiler output does not say what to fix.",
+         "Budgets, tiers and plain-language reports",
+         "Perf Checker judges every asset and level against device tiers, and the results are grouped into batch fixes the team can run in a few passes."),
+        ("One character, many player setups",
+         "The formal MetaHuman had to appear in every level without changing each owner's controls.",
+         "A visible-only master character",
+         "BP_MC_Mia follows each level's pawn through an IK retargeter, so a future character swap is one asset."),
         ("No FBX from Houdini Apprentice",
          "The licence can't export the skinned animation Unreal expects.",
          "OBJ + JSON → Python → Blender → Unreal",
          "Export what Apprentice allows, build the rig in Python, bridge through Blender, verify to 0.001 mm before import."),
-        ("An impossible space you can walk on",
-         "A Penrose staircase only works from one viewpoint, but players climb it in first person at real scale.",
-         "Design for one camera, build for the body",
-         "No landings or flat areas, a long-lens camera on the closure gap, and keys built at real size and scaled so one key is one step."),
-        ("Directed timing vs. real physics",
-         "Keyframed glass looked fake; a free simulation ignored the story beat.",
-         "Timed activation, or pure choreography",
-         "The screen uses a release wave plus a hidden impactor inside a Bullet sim; the piano skips physics: closed-form VEX motion, a vertex-colour-driven dissolve and timed post-process."),
     ])))
     return dict(
         slug="headspace", title="Headspace", cat="render", catname=CATNAME["render"],
-        question="Materials, editor tools and Houdini destruction workflows for a 14-person Unreal Engine team. In development.",
-        tags=["Unreal Engine 5.8", "Houdini", "Substrate", "Material authoring", "RBD / Bullet", "VEX", "Niagara", "Python tools"],
+        question="Technical art and tools for a 14-person Unreal Engine narrative game: Level 5 from prototype to build, editor plugins, level streaming, performance and character pipelines. In development.",
+        tags=["Unreal Engine 5.8", "C++ editor plugins", "Blueprint", "Houdini", "MetaHuman", "Marvelous Designer", "Niagara", "Python tools"],
         hero_mode="full",
-        hero="tearpath_path.jpg",
-        facts=[("Role", "Technical Artist"), ("Team", "14 people"), ("Year", "2026 · in development"), ("Engine", "Unreal 5.8, Houdini, Blender, Python"), ("Studio", "USC CTIN 594")],
+        hero="hs_hero_duet.jpg",
+        facts=[("Role", "Technical Artist & Tool Engineer"), ("Team", "14 people"), ("Year", "2026 · in development"), ("Engine", "Unreal 5.8, Houdini, Blender, Marvelous Designer"), ("Studio", "USC CTIN 594")],
         links=[],
-        ta=["Materials: master / instance contract, grouped designer parameters",
-            "Translucent Substrate tear material driven by baked mesh data",
-            "Two editor tools in a project plugin: build from spline, bake onto mesh",
-            "Destruction pipeline for Houdini Apprentice: OBJ + JSON → Python → Blender → Unreal",
-            "Bullet glass fracture with a timed release wave, verified to 0.001 mm",
-            "Walkable impossible piano staircase: VEX collapse, HLSL dissolve, per-step notes"],
+        ta=["Owned Level 5 end to end: spiral piano, scripted fall, seven shadow memories and the finale",
+            "Four editor plugins for the team: Perf Checker, QA Start Points, Level Flow and Headspace Tools",
+            "Level streaming for a nine-map playthrough; lead engineer for the build freeze",
+            "Device tiers, a one-click check of the whole build and a batch fix plan",
+            "Phone-video mocap pipeline driving CurveTable shadow performances",
+            "MetaHuman retargeting and Marvelous Designer outfits for Mia and Alex",
+            "Tear-path Substrate material and a Houdini-to-Unreal destruction workflow"],
         sections=S)
 
 

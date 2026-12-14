@@ -12,7 +12,7 @@ DISCIPLINES = [
 PRESENTATION = {
     'sdMaterialTool': ('AI Tiling Material Generator', 'ai pipeline', 'Artist tools · Tencent', 'Built a Substance Designer plugin that turns generated images into tileable PBR map sets and a reusable material library.'),
     'psAiToolkit': ('AI Creative Toolkit', 'ai pipeline', 'Artist tools · Tencent', 'Built eleven AI-assisted Photoshop tools that return editable layers, with shared model routing and centralized updates.'),
-    'headspace': ('Headspace', 'pipeline render character', 'Procedural systems · Unreal', 'Built tear-path editor tools and Houdini destruction workflows, connecting mesh data, materials, motion and sound.'),
+    'headspace': ('Headspace', 'pipeline render character', 'Tech art &amp; tools · Unreal', 'Owned Level 5 and built the team’s editor plugins, level streaming and performance checks, plus mocap, character and destruction pipelines.'),
     'littleWorld': ('Little World', 'character render pipeline', 'Characters & interaction · VR', 'Built a shared doll rig, reusable animation and gameplay-driven singing faces for a two-person horror boat ride.'),
     'noWayOut': ('No Way Out', 'ai character render pipeline', '3D art & integration · Unity', 'Created environment art, lighting, VFX and UI, with Maya prop and character work and an AI-assisted Blender workflow.'),
     'theFeeding': ('The Feeding', 'render character', 'Look development · Unreal', 'Created a solo short film through procedural environment placement, material authoring, character animation and cinematic lighting.'),

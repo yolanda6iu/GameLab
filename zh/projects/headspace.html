@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Headspace · Yolanda Liu，技术美术</title>
-<meta name="description" content="为 14 人 Unreal Engine 团队制作材质、编辑器工具与 Houdini 破碎流程。项目开发中。">
+<meta name="description" content="为 14 人团队的 Unreal Engine 叙事游戏负责技术美术与工具：第五关从原型到构建、编辑器插件、关卡流送、性能和角色管线。开发中。">
 <meta property="og:title" content="Headspace · Yolanda Liu，技术美术">
-<meta property="og:description" content="为 14 人 Unreal Engine 团队制作材质、编辑器工具与 Houdini 破碎流程。项目开发中。">
+<meta property="og:description" content="为 14 人团队的 Unreal Engine 叙事游戏负责技术美术与工具：第五关从原型到构建、编辑器插件、关卡流送、性能和角色管线。开发中。">
 <meta name="theme-color" content="#F2EEE6">
 <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;&gt;&lt;rect width=&#x27;64&#x27; height=&#x27;64&#x27; fill=&#x27;%23F2EEE6&#x27;/&gt;&lt;text x=&#x27;32&#x27; y=&#x27;44&#x27; font-family=&#x27;Georgia,serif&#x27; font-size=&#x27;34&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;%23A8412A&#x27;&gt;YL&lt;/text&gt;&lt;/svg&gt;">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,38 +44,156 @@
     <div class="crumbs"><a href="../index.html#work">作品</a> / <a href="../index.html#work-render">渲染与着色</a> / Headspace</div>
     <span class="tag render">渲染与着色</span> <em class="wip">开发中</em>
     <h1>Headspace</h1>
-    <p class="q">为 14 人 Unreal Engine 团队制作材质、编辑器工具与 Houdini 破碎流程。项目开发中。</p>
-    <div class="tags"><span class="tag">Unreal Engine 5.8</span><span class="tag">Houdini</span><span class="tag">Substrate</span><span class="tag">材质制作</span><span class="tag">RBD / Bullet</span><span class="tag">VEX</span><span class="tag">Niagara</span><span class="tag">Python 工具</span></div>
+    <p class="q">为 14 人团队的 Unreal Engine 叙事游戏负责技术美术与工具：第五关从原型到构建、编辑器插件、关卡流送、性能和角色管线。开发中。</p>
+    <div class="tags"><span class="tag">Unreal Engine 5.8</span><span class="tag">C++ 编辑器插件</span><span class="tag">Blueprint</span><span class="tag">Houdini</span><span class="tag">MetaHuman</span><span class="tag">Marvelous Designer</span><span class="tag">Niagara</span><span class="tag">Python 工具</span></div>
   </div>
-  <div class="bg"><img src="../../assets/img/headspace/tearpath_path.jpg" alt="Headspace 主视觉"></div>
+  <div class="bg"><img src="../../assets/img/headspace/hs_hero_duet.jpg" alt="Headspace 主视觉"></div>
 </header>
 <div class="wrap">
-  <div class="facts"><div><small>职责</small><span>技术美术</span></div><div><small>团队</small><span>14 人</span></div><div><small>年份</small><span>2026 年 · 开发中</span></div><div><small>引擎</small><span>Unreal 5.8、Houdini、Blender、Python</span></div><div><small>项目课程</small><span>USC CTIN 594</span></div></div>
+  <div class="facts"><div><small>职责</small><span>技术美术与工具工程师</span></div><div><small>团队</small><span>14 人</span></div><div><small>年份</small><span>2026 年 · 开发中</span></div><div><small>引擎</small><span>Unreal 5.8、Houdini、Blender、Marvelous Designer</span></div><div><small>项目课程</small><span>USC CTIN 594</span></div></div>
   <div class="p-links"></div>
   <div class="p-layout">
     <aside class="toc">
       <h4>本页目录</h4>
-      <ol><li><a href="#overview">项目概述</a></li><li><a href="#materials">材质 · 泪水路径</a></li><li><a href="#destruction">破碎系统 · 管线</a></li><li><a href="#mia-screen">破碎 · 屏幕崩解</a></li><li><a href="#piano">破碎 · 不可能的钢琴阶梯</a></li><li><a href="#challenges">挑战与解决方案</a></li></ol>
+      <ol><li><a href="#overview">项目概述</a></li><li><a href="#level5">第五关 · 从吉他到钢琴</a></li><li><a href="#mocap">动画 · 手机视频动捕</a></li><li><a href="#characters">角色 · MetaHuman 与服装</a></li><li><a href="#tools">工具 · 性能与 QA</a></li><li><a href="#streaming">管线 · 关卡流送与构建</a></li><li><a href="#materials">材质 · 泪水路径</a></li><li><a href="#destruction">破碎系统 · 管线</a></li><li><a href="#mia-screen">破碎 · 屏幕崩解</a></li><li><a href="#piano">原型 · 不可能的钢琴</a></li><li><a href="#challenges">挑战与解决方案</a></li></ol>
       <div class="next-proj"><a href="noWayOut.html"><small>下一个项目</small>No Way Out →</a></div>
     </aside>
     <main class="p-content">
-      <div class="ta-box reveal"><h3><i class="fa-solid fa-bolt"></i> 项目亮点</h3><ul><li>材质：明确主材质与实例的使用规范，按设计任务分组参数</li><li>以烘焙网格数据驱动的半透明 Substrate 泪水材质</li><li>项目插件中的两款编辑器工具：根据样条生成、向网格烘焙</li><li>适用于 Houdini Apprentice 的破碎管线：OBJ + JSON → Python → Blender → Unreal</li><li>带定时释放波的 Bullet 玻璃破碎，验证误差不超过 0.001 mm</li><li>可行走的不可能钢琴阶梯：VEX 崩解、HLSL 溶解与逐级音符</li></ul></div>
+      <div class="ta-box reveal"><h3><i class="fa-solid fa-bolt"></i> 项目亮点</h3><ul><li>全程负责第五关：螺旋钢琴、脚本化坠落、七个影子记忆和终章</li><li>为团队开发四个编辑器插件：Perf Checker、QA Start Points、Level Flow 和 Headspace Tools</li><li>为九张地图的完整流程搭建关卡流送；担任版本冻结的主要工程负责人</li><li>设备档位、整个构建的一键检查和批量修复方案</li><li>手机视频动捕管线，驱动基于 CurveTable 的影子表演</li><li>MetaHuman 重定向，并用 Marvelous Designer 为 Mia 和 Alex 制作服装</li><li>泪水路径 Substrate 材质，以及 Houdini 到 Unreal 的破碎工作流</li></ul></div>
       
 <section class="p-sec" id="overview"><h2><span class="n">01</span>项目概述</h2>
 
-<p class="lead"><em>Headspace</em> 是使用 Unreal Engine 5.8 制作的叙事游戏，由 14 人团队在 USC CTIN 594 课程中开发。玩家跟随 Mia 进入她的内心世界：开场从眼睛沿泪水路径向外行走，每一幕都以一段记忆的崩解收尾。</p>
-<p>我担任团队的 <strong>技术美术</strong>，负责可调节的材质、编辑器工具，以及将 Houdini 动画导入 Unreal 的 <strong>破碎工作流</strong> 。目前的实例包括泪水路径、破碎屏幕和崩解的钢琴阶梯。</p>
-<div class="stat-row"><div><b>14</b><span>团队人数</span></div><div><b>2</b><span>负责系统：材质与破碎</span></div><div><b>2</b><span>已交付团队的编辑器工具</span></div><div><b>0.001 mm</b><span>Houdini → Unreal 最大误差</span></div></div>
-<figure class="fig reveal"><img src="../../assets/img/headspace/tearpath_eye.jpg" alt="&lt;b&gt;入口。&lt;/b&gt; 玩家从眼睛下方出发，沿泪水路径进入内心世界。" width="1600" height="900" loading="lazy"><figcaption><b>入口。</b> 玩家从眼睛下方出发，沿泪水路径进入内心世界。</figcaption></figure>
-<p class="note">项目持续开发中：更多材质和第三幕的破碎效果仍在制作。角色与眼睛目前使用团队美术流程中的占位资产。</p>
+<p class="lead"><em>Headspace</em> 是使用 Unreal Engine 5.8 制作的叙事游戏，由 14 人团队在 USC CTIN 594 课程中开发。玩家跟随 Mia 进入她的内心世界：从她眼中流出的泪水路径出发，一直走到一座在她脚下崩解的琴键阶梯。</p>
+<p>我担任团队的 <strong>技术美术与工具工程师</strong>。我负责第五关从原型到构建的全部工作，把所有关卡串联成一次完整流程，编写团队日常使用的编辑器插件，并让游戏保持在性能预算之内。在 12 月的版本冻结中，我担任主要工程负责人。</p>
+<div class="stat-row"><div><b>9</b><span>地图串联为一次连续流程</span></div><div><b>4</b><span>为团队开发的编辑器插件</span></div><div><b>7</b><span>动捕驱动的影子表演</span></div><div><b>3</b><span>完整测试构建，均已打包并附文档</span></div></div>
+<figure class="fig reveal"><video src="../../assets/img/headspace/l05_overview.mp4" poster="../../assets/img/headspace/l05_overview_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>引擎中的第五关。</b> Mia 在螺旋钢琴上遇到一个影子记忆。每个琴键都是一级台阶，每一步都是一个音符。</figcaption></figure>
+<h3>我的职责</h3>
+<div class="contrib"><div class="c reveal"><h4><i class="fa-solid fa-music"></i>第五关 · 从吉他到钢琴</h4><p>玩法整合、螺旋钢琴、脚本化坠落、七个影子记忆、终章，以及其中所有的相机、灯光和音频提示。</p></div><div class="c reveal"><h4><i class="fa-solid fa-screwdriver-wrench"></i>编辑器工具</h4><p>Perf Checker、QA Start Points、Level Flow（C++）和 Headspace Tools（Python），每个都为团队编写了使用文档。</p></div><div class="c reveal"><h4><i class="fa-solid fa-route"></i>关卡流送与构建</h4><p>每张地图的关卡顺序、过渡和终点，打包构建设置，以及每个版本的发布说明。</p></div><div class="c reveal"><h4><i class="fa-solid fa-gauge-high"></i>性能</h4><p>制定设备档位和预算，一键检查整个构建，并用批量方案在几轮处理中清除大部分标记。</p></div><div class="c reveal"><h4><i class="fa-solid fa-person-walking"></i>角色与动画</h4><p>MetaHuman 重定向、统一的玩家主角色、手机视频动捕管线和 Marvelous Designer 服装。</p></div><div class="c reveal"><h4><i class="fa-solid fa-droplet"></i>材质与破碎</h4><p>泪水路径材质及其工具，以及用于屏幕和钢琴的 Houdini 到 Unreal 破碎工作流。</p></div></div>
+<h3>工作进展</h3>
+<div class="flow reveal"><div><small>9 月</small><b>方向与调研</b><span>各关卡的美术方向笔记、参考图板和第一版泪水路径材质</span></div><div><small>9 月 – 10 月</small><b>破碎</b><span>可行性研究、破碎的 Mia 屏幕、不可能钢琴原型</span></div><div><small>10 月</small><b>团队工具</b><span>Perf Checker、QA Start Points，以及为第一个完整构建搭建关卡流送</span></div><div><small>11 月</small><b>第 5 关</b><span>螺旋钢琴、动捕驱动的影子，吉他与钢琴整合为同一关卡</span></div><div><small>12 月</small><b>版本冻结</b><span>所有关卡换上正式 MetaHuman，接入 Wwise，制作服装，运行 PerfCheck，交付 12/9 版本</span></div></div>
+<p class="note">项目仍在开发中。台词配音是正式录音前的临时占位，角色、眼球和部分场景由队友制作。</p>
 
 </section>
-<section class="p-sec" id="materials"><h2><span class="n">02</span>材质 · 泪水路径</h2>
+<section class="p-sec" id="level5"><h2><span class="n">02</span>第五关 · 从吉他到钢琴</h2>
+
+<p>第五关是第二幕到第三幕的转折。Mia 走过巨大的吉他弦，电视屏幕上播放着她与朋友 Alex 的回忆。巨大的 Alex 出现，她的话语让琴弦断裂，Mia 坠入一座由琴键组成的螺旋阶梯。在向下的途中，她遇到七个影子记忆并一一触碰，最终钢琴碎裂，化为一片白色。</p>
+<p>这一关由我负责：螺旋钢琴及其玩法、整合玩法工程师制作的吉他桥，以及衔接前后两部分的所有相机、灯光、特效和音频提示。</p>
+<div class="flow reveal"><div><small>1</small><b>吉他桥</b><span>走过琴弦；电视播放回忆后坠落</span></div><div><small>2</small><b>Alex 事件</b><span>一个连续的镜头运动；琴弦绷紧并断裂</span></div><div><small>3</small><b>坠落</b><span>沿螺旋中心的脚本化下落</span></div><div><small>4</small><b>七个影子</b><span>由动捕驱动的表演，每个都化为沙粒消散</span></div><div><small>5</small><b>终章</b><span>最后的伸手，钢琴碎裂，淡入白色</span></div></div>
+<figure class="fig reveal"><video src="../../assets/img/headspace/l05_strings.mp4" poster="../../assets/img/headspace/l05_strings_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>吉他桥。</b> Mia 走在琴弦上，电视播放着一段回忆，随后碎成雪花噪点。踩在琴弦上会发出对应的音高。</figcaption></figure>
+
+<h3>从不可能阶梯到螺旋</h3>
+<p>第一版是由琴键组成的彭罗斯阶梯（见下方原型）。它只在一个机位下成立，因此经团队投票后，关卡改为螺旋结构：真实比例的琴键呈扇形排列成螺旋，黑键位于外侧并高于白键。可玩的有三圈，上下各再延伸三圈，因此阶梯的两端始终不可见。</p>
+<p>落地点下方的白键向内延伸，直到在中轴汇合。因此下落时俯视螺旋井，看到的是一圈闭合的放射状琴键，而不是无底洞。只有可玩范围以下的琴键会变化，碰撞、琴键音符和攀爬都不受影响。</p>
+<p>跳跃被移除，并用隐形墙让玩家始终走在琴键上。每一步都会奏响一个钢琴音，玩家每完成一个影子，音高就升高一个八度。</p>
+
+<h3>Alex 事件：一个镜头，没有剪切</h3>
+<p>原本的 Level Sequence 在多个相机之间剪切，而它的相机轨道总会把视角跳回开场镜头。我用一个由事件 Blueprint 每帧驱动的相机取代了剪切：它从玩家相机的位置出发，拉到 Alex 身后，绕到她的面前，并在她说话时缓慢推近。由于运动结束的位置正是坠落相机的起点，琴弦断裂的衔接也同样无缝。</p>
+<figure class="fig reveal"><video src="../../assets/img/headspace/l05_alex.mp4" poster="../../assets/img/headspace/l05_alex_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>Alex 事件。</b> 一个连续运动的镜头从行走的 Mia 移到 Alex 的脸上。她说话时琴弦静止，随后颤动并断裂。</figcaption></figure>
+<div class="code-list"><div><b>注视混合</b><p>旋转从行走者的注视点混合到 Alex 的头部，因此没有侧倾，也没有跳变。</p></div><div><b>让巨型 Alex 避开琴弦</b><p>没有重新制作关键帧表演，而是在她前倾时把整个 Actor 向后推开，时间基于 Sequence 自身的时钟，因此在任何帧率下都保持同步。</p></div><div><b>绷紧的琴弦</b><p>Alex 说话时琴弦保持静止，断裂前的三秒内以三次曲线逐渐绷紧。Mia 的身体会随脚下的琴弦一起晃动。</p></div><div><b>吉他比钢琴更亮</b><p>用一个无边界后期处理体积提亮吉他部分，并在下落过程中逐渐淡出，使下方的钢琴显得更暗。</p></div></div>
+
+<h3>坠落</h3>
+<p>从琴弦断裂到落地，整个坠落由一个导演 Blueprint 脚本控制。直接落到第一级台阶并不可行，因为落地点上方的一圈琴键挡在上面，而这些都是可玩的琴键。因此，下落路径非常缓慢地偏向落地角度，在长距离下落中与垂直方向的偏差保持在五度以内，并在最后十五米内从上方琴键下缓缓穿过。</p>
+<figure class="fig reveal"><video src="../../assets/img/headspace/l05_fall.mp4" poster="../../assets/img/headspace/l05_fall_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>坠落。</b> Mia 沿螺旋中心坠落，落地台阶下方的琴键合拢成一片地面。先是俯视机位，再以落地环绕镜头衔接到游戏相机。</figcaption></figure>
+<div class="code-wrap full reveal"><div class="code-bar"><b>坠落导演</b><span>Blueprint 函数 · 身体、相机、灯光和声音共用一个时钟</span></div><pre class="code">// BP_GuitarPiano_FallDirector · FallPerform (summary of the scripted drop)
+// One director drives body, camera, lighting and audio from the same clock.
+
+FpTick       : fall speed -170 -&gt; -900 uu/s, three downward yanks, slow-mo 0.3
+FpPoseTick   : reach for the strings, grasp and miss, give up, brace for landing
+FpCamTick    : rig A (low, looking up at the strings) -&gt; rig B (top-down, FOV 38)
+               -&gt; landing orbit: inside the well -&gt; Mia&#x27;s gameplay camera
+UpdateGuitarLight : post-process weight = smoothstep(player Z over the drop)
+FpAudio      : Shepard-tone fall bed; volume and pitch follow |speed|
+               touchdown -&gt; landing thump, bed fades over 1.8 s, hand over control
+</pre></div>
+<div class="code-list"><div><b>身体</b><p>对玩家网格的隐藏副本进行程序化摆姿：伸手抓取、无力的第二次尝试、放弃，再在落地前做出准备姿势，落地时有短暂的缓冲下蹲。</p></div><div><b>相机</b><p>先用低机位仰视琴弦，再用俯视机位拍摄长距离下落，最后从井内环绕到 Mia 的游戏相机，并逐圈检查琴键以避免穿插。</p></div><div><b>灯光</b><p>隐藏后的吉他部件仍然投射阴影，因此吉他消失时螺旋不会突然变亮。</p></div><div><b>音频</b><p>使用永远不会落到底的循环谢泼德音阶，音高和音量随下落速度变化。Wwise 可用时播放正式音效，否则使用 Unreal 音频。</p></div></div>
+
+<h3>七个影子记忆</h3>
+<p>每个影子都是关于 Alex 的一段记忆，由动作捕捉数据驱动（见下一节），在 Poseable Mesh 上回放。玩家触碰它时，它会在台词说完的同时化为沙粒消散。</p>
+<div class="gallery g2 reveal"><figure><video src="../../assets/img/headspace/l05_shadow.mp4" poster="../../assets/img/headspace/l05_shadow_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption>影子在阶梯上表演，脚部 IK 让双脚始终踩在琴键上。</figcaption></figure><figure><video src="../../assets/img/headspace/l05_shadow_stay.mp4" poster="../../assets/img/headspace/l05_shadow_stay_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption>“Stay”：被触碰后，影子从脚部开始化为沙粒消散。</figcaption></figure></div>
+<div class="code-list"><div><b>回放</b><p>影子 Blueprint 每帧从 CurveTable 读取 15 根骨骼的旋转和骨盆位置，并应用到 Poseable Mesh 上。整个过程不使用动画蓝图，因此更换新的拍摄素材只需导入数据。</p></div><div><b>贴合阶梯</b><p>身体会被抬高或降低，让最低的脚或膝盖落在下方的琴键上；脚部 IK 在脚高 2.5 到 4 厘米之间逐渐减弱，而不是突然松开。</p></div><div><b>沙化消散</b><p>M_L05_SandDissolve：将 3D 噪声拉伸成水平丝缕，消散前沿从脚部和下风侧扫过，并通过世界位置偏移沿相机的水平轴拖出残影。</p></div><div><b>数据清理</b><p>抬腿时的一帧跳变来自舞蹈数据而非 IK。我扫描了全部 651 行曲线，寻找同类跳变，并平滑了唯一发现的一处。</p></div></div>
+
+<h3>终章</h3>
+<p>最后一个影子消散时，Mia 保持伸手的姿势，随后在镜头拉远时放下手。震动持续加强约八秒，钢琴在 8.6 秒时碎裂，关卡淡入白色。关卡的结束标记通知关卡流程打开下一张地图，下一关也从白色开始。</p>
+<div class="gallery g2 reveal"><figure><video src="../../assets/img/headspace/l05_reach.mp4" poster="../../assets/img/headspace/l05_reach_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption>最后的触碰。前臂扭转骨在肘部和手部之间混合，使伸出的手腕不会显得反转。</figcaption></figure><figure><video src="../../assets/img/headspace/l05_finale.mp4" poster="../../assets/img/headspace/l05_finale_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption>螺旋碎裂，关卡淡入白色。</figcaption></figure></div>
+<h3>音频：Wwise 优先，Unreal 兜底</h3>
+<p>Wwise 工程由音频工程师负责。在 Unreal 端，我把音频总表上第五关的每个时刻接入对应的 Wwise 事件，并保留原有的 Unreal 音效作为兜底，只有 Wwise 未能启动事件时才播放。在琴弦上行走时，脚步会设置琴弦开关，并根据在弦上的位置设置音高参数；每完成一个影子，琴键的音高就升高一个八度。</p>
+<p class="note">片段中的台词配音是为调整时间而生成的临时占位，屏幕上已标注，正在替换为正式录制的对白。</p>
+
+</section>
+<section class="p-sec" id="mocap"><h2><span class="n">03</span>动画 · 手机视频动捕</h2>
+
+<p>影子的表演需要在动捕拍摄排期之前就到位。我搭建了一条管线，把用 iPhone 拍摄的排练视频转换成 Unreal 人体模型骨架上的动画，让关卡提前数周就能进行时间调整、试玩和评审。这些结果也成为正式动捕的参考。</p>
+<figure class="fig reveal"><img src="../../assets/img/headspace/mocap_landmarks.jpg" alt="第 1 步：使用 Google MediaPipe Pose Landmarker（heavy 模型）在本地处理排练视频，每帧得到 33 个身体关键点。" width="1000" height="1000" loading="lazy"><figcaption><b>第 1 步。</b> 使用 Google MediaPipe Pose Landmarker（heavy 模型）在本地处理排练视频，每帧得到 33 个身体关键点。</figcaption></figure>
+<ol class="steps"><li><b>追踪。</b> 把视频裁剪到表演区域，以视频模式逐帧输入姿态模型，使每一帧都基于前一帧进行追踪。丢失演员的帧会被标记，之后再补全。</li><li><b>重建骨架。</b> 对缺失帧插值，用 0.1 秒的高斯滤波去除抖动，把坐标轴和单位转换为 Unreal 的标准，再把整段表演转向面对玩家，并按人体模型的腿长缩放。</li><li><b>重定向。</b> 将人体模型的 15 根骨骼从静止方向旋转到视频中对应肢体的方向，再把身体贴地，使最低的脚或膝盖接触地面。</li><li><b>精修。</b> 在游戏中表现不清楚的动作，会在同一骨架上重建为易读的关键帧姿势，并经过同一个求解器处理，因此追踪得到和手工制作的镜头共用一种格式。</li><li><b>导出。</b> 导出一个 CSV：每根骨骼六行方向数据，外加骨盆位置，七个影子共 651 条曲线，导入为影子 Blueprint 每帧播放的 CurveTable。</li></ol>
+<div class="gallery g2  reveal" style="--ar:1320/715"><figure><img src="../../assets/img/headspace/mocap_raw_vs_refined.jpg" alt="原始捕捉（在凳子上半跪）与修正后的姿势（真正跪在琴键上）对比" width="1320" height="715" loading="lazy"><figcaption>原始捕捉（在凳子上半跪）与修正后的姿势（真正跪在琴键上）对比</figcaption></figure><figure><img src="../../assets/img/headspace/mocap_retarget.jpg" alt="重定向到人体模型：15 根骨骼，贴地并面向玩家" width="1320" height="715" loading="lazy"><figcaption>重定向到人体模型：15 根骨骼，贴地并面向玩家</figcaption></figure></div>
+<div class="gallery g2  reveal" style="--ar:2/1"><figure><img src="../../assets/img/headspace/mocap_curves.jpg" alt="一个镜头中 651 行曲线数据的一部分" width="1320" height="605" loading="lazy"><figcaption>一个镜头中 651 行曲线数据的一部分</figcaption></figure><figure><img src="../../assets/img/headspace/mocap_shadows_ingame.jpg" alt="引擎中的效果：影子在钢琴上表演" width="1600" height="762" loading="lazy"><figcaption>引擎中的效果：影子在钢琴上表演</figcaption></figure></div>
+<h3>过渡到正式动捕</h3>
+<p>为动捕服拍摄，我编写了动捕需求表，为每个动作配上文字说明和草图。选定的拍摄素材在同一骨架上替换了手机视频数据，影子 Blueprint 无需修改即可播放。之后我让影子轮廓与 Mia 的 MetaHuman 对齐，平滑了捕捉到的动作，并按表演重新调整占位配音的时间。</p>
+
+</section>
+<section class="p-sec" id="characters"><h2><span class="n">04</span>角色 · MetaHuman 与服装</h2>
+
+<p>正式的 Mia MetaHuman 到位时，所有关卡仍在使用替身。每个关卡还有各自负责人设置的 Pawn、操控和行走速度。我需要在不修改任何人玩家设置的前提下，让 Mia 出现在每个关卡中。</p>
+<h3>所有关卡共用一个主角色</h3>
+<div class="code-list"><div><b>主资产</b><p>BP_MC_Mia 只负责显示角色，自身没有操控、相机或移动设置。今后更换角色只需修改这一个资产，或关卡流程中的一个类路径。</p></div><div><b>重定向</b><p>在使用自有 Pawn 的关卡中，关卡流程会在 Pawn 上生成 Mia 并隐藏原有的人体模型。IK 重定向器（人体模型到 Mia）复制动画，让她以自己的骨架和身材比例运动。</p></div><div><b>场景中放置的角色</b><p>在标题和最终场景中，Mia 被放在替身原来的位置，沿用相同的面部捕捉设置，并带有工程师代码所需的组件。</p></div><div><b>远距离下的服装</b><p>身体切换到较低 LOD 时服装会出错（露出腿部、袖子出现尖刺），因此身体和服装始终保持最高细节，脸部和头发仍会随距离降低细节。</p></div></div>
+<figure class="fig reveal"><img src="../../assets/img/headspace/mia_ingame_title.jpg" alt="&lt;b&gt;构建中的 Mia。&lt;/b&gt;正式 MetaHuman 穿着完成的服装出现在标题画面：与每一关中使用的是同一个主角色。" width="1280" height="720" loading="lazy"><figcaption><b>构建中的 Mia。</b> 正式 MetaHuman 穿着完成的服装出现在标题画面：与每一关中使用的是同一个主角色。</figcaption></figure>
+<h3>用 Marvelous Designer 制作服装</h3>
+<p>两套服装都在 Marvelous Designer 中用规范的版片和缝合制作，领子、袖口和下摆都是服装本身的一部分，而非单独的网格。Blender 用于重拓扑、配饰和清理，每套服装都在引擎中按剧情需要的姿势进行检查。</p>
+<div class="gallery g2 reveal"><figure><video src="../../assets/img/headspace/mia_outfit_turntable.mp4" poster="../../assets/img/headspace/mia_outfit_turntable_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption><b>Mia，吉他手。</b> 罗纹亨利衫外搭牛仔背带裤，配靴子。</figcaption></figure><figure><video src="../../assets/img/headspace/alex_outfit_turntable.mp4" poster="../../assets/img/headspace/alex_outfit_turntable_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption><b>Alex，钢琴手。</b> 卷起袖子的系扣衬衫、针织 V 领背心、带翻边的褶裥长裤、腰带、手表和德比鞋。</figcaption></figure></div>
+<figure class="fig reveal"><img src="../../assets/img/headspace/alex_outfit_poses.jpg" alt="姿势测试：弹钢琴是 Alex 的关键动画，因此服装在坐姿和伸手动作中接受检查，这些姿势最容易暴露腰带和腰部的穿插问题。" width="1600" height="1500" loading="lazy"><figcaption><b>姿势测试。</b> 弹钢琴是 Alex 的关键动画，因此服装在坐姿和伸手动作中接受检查，这些姿势最容易暴露腰带和腰部的穿插问题。</figcaption></figure>
+<div class="code-list"><div><b>服装碰撞</b><p>服装之间的穿插通过 Marvelous Designer 中的版片、层级和碰撞设置解决，而不是用身体遮罩掩盖。</p></div><div><b>身体遮罩</b><p>在引擎中用可复用的遮罩隐藏衣服下的身体，同一套设置可用于两个角色。</p></div><div><b>引擎内检查</b><p>把动画重定向到最终的 MetaHuman 上，修正在吉他弦上的落脚位置，并检查坐姿下的网格穿插。</p></div></div>
+
+</section>
+<section class="p-sec" id="tools"><h2><span class="n">05</span>工具 · 性能与 QA</h2>
+
+<p>我们的目标平台是普通的 Windows 笔记本，而团队大多数成员是美术和设计师，而非程序员。我编写的编辑器插件无需阅读性能分析器输出，就能回答两个日常问题：这能在我们的笔记本上流畅运行吗？我刚改的这部分关卡该怎么测试？</p>
+<div class="toolbox reveal">
+<span class="toolbox-tag">C++ 编辑器插件</span>
+<h3>Perf Checker</h3>
+<p>提供三种性能检查方式，都以同一套设备档位为标准。插件只在编辑器中使用，不会打包进游戏。预算保存在项目设置中，团队无需重新编译即可修改。</p>
+<div class="code-list"><div><b>资产审查</b><p>扫描文件夹，为每个贴图、网格、材质和 Niagara 系统给出状态、原因以及需要修改的具体设置。也可从文件夹右键菜单启动。</p></div><div><b>边玩边分析</b><p>以真实游戏的方式运行关卡，旁边是实时面板：帧时间、限制帧率的环节、显存、Draw Call 和三角面数。每次会话都会保存一份通俗易懂的总结。</p></div><div><b>Game Build PerfCheck</b><p>依次打开构建中的每个关卡，审查其使用的全部资产，测量起始视角，并生成带标记截图的报告。</p></div></div>
+<figure class="fig reveal"><img src="../../assets/img/headspace/perf_asset_audit.jpg" alt="资产审查：每个被标记的资产都列出关键数据、标记原因和修复方法。" width="1577" height="820" loading="lazy"><figcaption><b>资产审查。</b> 每个被标记的资产都列出关键数据、标记原因和修复方法。</figcaption></figure>
+<div class="split"><div><p><b>边玩边分析</b> 以真实游戏的方式运行关卡，并在游戏窗口旁停靠一个实时面板。它在试玩时实时读取数据，任何人都能看出这一帧是否在预算之内，以及是什么在拖慢它。</p>
+<p>按 F8 可标记卡顿时刻，关闭游戏窗口时会保存一份通俗易懂的会话总结。</p></div><figure class="fig reveal"><img src="../../assets/img/headspace/perf_play_profile.jpg" alt="试玩过程中的实时面板。" width="644" height="698" loading="lazy"><figcaption>试玩过程中的实时面板。</figcaption></figure></div>
+<h3>设备档位</h3>
+<p>档位依据当前的硬件数据制定：笔记本 RTX 4060 是 Steam 上使用最多的单款 GPU，8 GB 是笔记本常见的显存上限，而低档必须能在集成显卡上运行。</p>
+<div class="ptable-wrap reveal"><table class="ptable"><thead><tr><th>档位</th><th>笔记本 GPU 示例</th><th style="text-align:right">显存预算</th><th style="text-align:right">目标</th></tr></thead><tbody>
+<tr><td class="p">低</td><td class="d">集成显卡 Radeon 780M / Arc 140V，RTX 3050 笔记本</td><td class="v">3 GB</td><td class="v">30 fps</td></tr>
+<tr><td class="p">中</td><td class="d">RTX 4050 / 4060 / 5060 笔记本</td><td class="v">5 GB</td><td class="v">60 fps</td></tr>
+<tr><td class="p">高</td><td class="d">RTX 5070 Ti / 5080 笔记本</td><td class="v">9 GB</td><td class="v">60 fps</td></tr>
+</tbody></table></div>
+<h3>Game Build PerfCheck</h3>
+<p>每次测试构建前，我会对构建中的所有地图运行一次检查：比对地图与打包列表，审查每个关卡的完整依赖树，在对应档位的画质设置下测量起始视角的 90 帧，并在截图上圈出风险最高的资产。</p>
+<figure class="fig reveal"><img src="../../assets/img/headspace/perf_l05_marked.jpg" alt="带标记的起始视角：编号圆圈标出风险最高的已放置资产，编号与该关卡排序后的 CSV 对应。" width="1273" height="700" loading="lazy"><figcaption><b>带标记的起始视角。</b> 编号圆圈标出风险最高的已放置资产，编号与该关卡排序后的 CSV 对应。</figcaption></figure>
+<p>基于 12/9 的报告，我准备了一次工程会议。会议没有逐关列出问题，而是把它们归为六项批量修复，每项都能一次性清除多个关卡中的同类标记，只留下三项交给关卡负责人处理。</p>
+<figure class="fig reveal"><img src="../../assets/img/headspace/perf_meeting_batches.jpg" alt="批量修复方案：六轮处理（贴图、网格、Niagara Effect Type、共享屏幕材质、统一玩家设置和原型清理）即可清除七个关卡中的大部分标记。" width="1600" height="900" loading="lazy"><figcaption><b>批量修复方案。</b> 六轮处理（贴图、网格、Niagara Effect Type、共享屏幕材质、统一玩家设置和原型清理）即可清除七个关卡中的大部分标记。</figcaption></figure>
+</div>
+
+<div class="toolbox reveal">
+<span class="toolbox-tag">C++ 编辑器插件</span>
+<h3>QA Start Points</h3>
+<p>让任何人都能从关卡的任意步骤开始运行，而不必从头开始，之前的步骤都视为已完成。它只在编辑器内运行（PIE）且开启 QA 模式时生效，因此不会改变队友的运行按钮。</p>
+<div class="code-list"><div><b>三种添加检查点的方式</b><p>可在相机位置或选中的 Actor 处添加，可自动扫描关卡中的玩家出生点和触发器，也可在运行时按 Ctrl+Shift+C 记录玩家所在位置。</p></div><div><b>跳过之前的步骤</b><p>关卡 Blueprint 可以通过接口监听 QA 启动，或用 Is QA Start At Or After 节点按检查点标签分支。</p></div><div><b>团队推广</b><p>提供使用文档和带注释的教程视频，并以第五关作为参考示例。</p></div></div>
+</div>
+<p>所有 C++ 插件都通过同一个启动脚本 OpenHeadspace.bat 打开：它会在启动编辑器前只重新编译有改动的插件代码，美术成员无需打开 IDE。</p>
+
+</section>
+<section class="p-sec" id="streaming"><h2><span class="n">06</span>管线 · 关卡流送与构建</h2>
+
+<p>七个关卡由不同成员负责，各自有独立的 GameMode、玩家和灯光，却需要作为一个完整的游戏运行。我编写了 Level Flow，这是一个 C++ GameInstance 子系统，把关卡顺序和所有过渡集中在一处管理，既不在地图中放置任何东西，也不修改任何人的 Blueprint。</p>
+<div class="flow reveal"><div><small>L01</small><b>微笑之门</b><span>标题场景；镜头推进到 Mia 的眼睛后转黑</span></div><div><small>L02</small><b>泪水路径</b><span>走进眼睛，眼睛眨眼闭合</span></div><div><small>L03</small><b>视神经</b><span>在隧道中睁开眼睑</span></div><div><small>L04</small><b>仇恨之墙</b><span>Mia 屏幕碎裂</span></div><div><small>CS1</small><b>过场动画</b><span>全屏视频</span></div><div><small>L05</small><b>吉他与钢琴</b><span>以白色结束</span></div><div><small>L06 – L07</small><b>第三幕</b><span>从白色淡入，进入最终场景</span></div></div>
+<div class="code-list"><div><b>一张关卡表</b><p>每个关卡的顺序、淡入淡出和终点都在一处定义；修改一个过渡只需改一行。</p></div><div><b>加载时重定向出口</b><p>对于自行打开下一张地图的关卡，在加载时通过反射将其指向正确的地图，因此 Blueprint 或配置中保存的旧路径不会导致跳关。</p></div><div><b>关卡终点</b><p>没有结尾的关卡由流程提供终点：监听的标记、事件、计时器或占位按钮。</p></div><div><b>过场动画</b><p>过场动画以全屏视频播放，带有自身音轨和跳过按钮，以松散文件形式打包；文件缺失时会退回到提示卡片。</p></div><div><b>打包后的游戏</b><p>所有关卡锁定为 16:9，地图按游玩顺序列入打包列表，旧的地图路径仍可通过重定向加载。</p></div><div><b>测试</b><p>控制台命令可以列出关卡顺序，并按编号或名称跳转到任意关卡，测试人员几秒内就能检查单个过渡。</p></div></div>
+<h3>构建与文档</h3>
+<p>每次测试构建，我都会打包游戏、录制完整的通关视频，并为各关卡负责人编写关卡流送说明：他们的关卡改了什么、需要检查什么，以及编辑前先签出地图、从上一关进入来测试关卡等工作规范。每一轮都单独成文，只写新增内容。</p>
+<div class="code-list"><div><b>10/22 版本</b><p>第一次完整通关流程：地图重命名并移入同一文件夹，加入关卡流程和占位过场。</p></div><div><b>11/18 版本</b><p>把原型资产移出正式关卡，运行第一次 Game Build PerfCheck，第五关换上新的螺旋钢琴。</p></div><div><b>12/9 版本</b><p>担任版本冻结的主要工程负责人：所有关卡换上正式的 Mia，音频以 Wwise 为主、Unreal 兜底，统一调整时间与响度，加入临时过场视频。</p></div></div>
+
+</section>
+<section class="p-sec" id="materials"><h2><span class="n">07</span>材质 · 泪水路径</h2>
 
 <p>我将着色逻辑集中在 <strong>主材质</strong> 中，通过材质实例开放视觉控制。泪水路径还使用编辑器工具准备的网格数据，让关卡设计师调整形状时无需重建材质设置。</p>
 <p>泪水需要在不同距离下保持可辨识，沿坡面流动，在陡峭脸颊上形成水珠，从边缘落成瀑布，并对玩家脚步产生涟漪；这些都不依赖流体模拟。</p>
 <figure class="fig reveal"><video src="../../assets/img/headspace/tearpath_walk.mp4" poster="../../assets/img/headspace/tearpath_walk_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>实机展示：沿泪水路径行走。脚步留下环形涟漪，水流向下，高光沿水面移动。</figcaption></figure>
-<div class="gallery g3  reveal" style="--ar:16/9"><figure><img src="../../assets/img/headspace/tearpath_cheek.jpg" alt="陡峭脸颊：拉长的流动波纹与滑落水珠" width="1600" height="900" loading="lazy"><figcaption>陡峭脸颊：拉长的流动波纹与滑落水珠</figcaption></figure><figure><img src="../../assets/img/headspace/tearpath_waterfall.jpg" alt="路径边缘形成的瀑布" width="1600" height="900" loading="lazy"><figcaption>路径边缘形成的瀑布</figcaption></figure><figure><img src="../../assets/img/headspace/tearpath_preview.jpg" alt="水面与岸边交界的轮廓线" width="1600" height="900" loading="lazy"><figcaption>水面与岸边交界的轮廓线</figcaption></figure></div>
+<div class="gallery g3  reveal" style="--ar:16/9"><figure><img src="../../assets/img/headspace/tearpath_cheek.jpg" alt="陡峭脸颊：拉长的流动波纹与滑落水珠" width="1600" height="900" loading="lazy"><figcaption>陡峭脸颊：拉长的流动波纹与滑落水珠</figcaption></figure><figure><img src="../../assets/img/headspace/tearpath_waterfall.jpg" alt="路径边缘形成的瀑布" width="1672" height="941" loading="lazy"><figcaption>路径边缘形成的瀑布</figcaption></figure><figure><img src="../../assets/img/headspace/tearpath_preview.jpg" alt="水面与岸边交界的轮廓线" width="1600" height="900" loading="lazy"><figcaption>水面与岸边交界的轮廓线</figcaption></figure></div>
 <h3>主材质</h3>
 <p><code>M_TearPath_Tear</code> 使用半透明 <strong>Substrate</strong> Slab，并以有色透射表现水体：光线穿过深水时染上红色，浅水保持清透。材质图由九个小型 HLSL 自定义节点组成，每个节点负责一项物理属性，便于独立阅读、测试和复用。从左到右依次为：</p>
 <div class="mgraph reveal"><div class="col"><small>输入</small><div class="mnode "><b>TexCoord 0 · 1</b><span>流向 × 速度 · 深度、坡度</span></div><div class="mnode fn"><b>TearFilm_<wbr>Masks</b><span>UV2/UV3 → 水滴、岸边、瀑布、进度</span></div><div class="mnode "><b>MPC Contact0–3</b><span>脚步 XYZ + 时间、ContactClock</span></div><div class="mnode "><b>WorldPosition · Time</b><span>图案坐标空间与动画</span></div><div class="mnode "><b>SceneDepth · PixelDepth</b><span>水面与岸边接触</span></div></div><div class="col"><small>表面</small><div class="mnode fn"><b>TearFilm_<wbr>Waves</b><span>水流、水珠、涟漪、水滴 → 梯度、环形能量、水珠遮罩</span></div><div class="mnode fn"><b>TearFilm_<wbr>NormalWS</b><span>梯度 → 世界空间法线；瀑布段转为竖直方向</span></div><div class="mnode fn"><b>TearFilm_<wbr>Roughness</b><span>深水与边缘粗糙度；水珠更光滑</span></div><div class="mnode fn"><b>TearFilm_<wbr>Transmittance</b><span>颜色随深度增强</span></div></div><div class="col"><small>覆盖与边缘</small><div class="mnode fn"><b>TearFilm_<wbr>Coverage</b><span>深度渐隐 × Opacity，叠加涟漪与水珠</span></div><div class="mnode fn"><b>TearFilm_<wbr>SilhouetteBand</b><span>岸边色带 + 基于深度的接触边缘</span></div><div class="mnode sw"><b>ShowSilhouette</b><span>静态开关；唯一会触发重新编译的控制项</span></div><div class="mnode fn"><b>TearFilm_<wbr>CoverageWithSilhouette</b><span>最终权重；交界处柔化</span></div><div class="mnode fn"><b>TearFilm_<wbr>RefractionByCoverage</b><span>薄水层处的 IOR 渐变至 1</span></div></div><div class="col"><small>Substrate 输出</small><div class="mnode out"><b>TransmittanceToMFP</b><span>颜色 → 平均自由程</span></div><div class="mnode out"><b>Slab BSDF</b><span>法线、粗糙度、MFP、乳浊散射</span></div><div class="mnode out"><b>Substrate Weight</b><span>Slab × 覆盖率</span></div><div class="mnode out"><b>Front Material · Refraction</b><span>半透明有色透射</span></div></div></div>
@@ -224,7 +342,7 @@ wf.append(clamp((0.45 - abs(nz)) / 0.2, 0.0, 1.0)) # &gt; ~70° = waterfall
 </div>
 
 </section>
-<section class="p-sec" id="destruction"><h2><span class="n">03</span>破碎系统 · 管线</h2>
+<section class="p-sec" id="destruction"><h2><span class="n">08</span>破碎系统 · 管线</h2>
 
 <p>每一幕都以一段记忆的崩解结束。我选择 <strong>在 Houdini 中制作运动，再以烘焙动画在 Unreal 中播放</strong>，既能精确控制节奏，也无需在游戏运行时进行破碎模拟。</p>
 <h3>Houdini Apprentice → Blender → Unreal</h3>
@@ -234,7 +352,7 @@ wf.append(clamp((0.45 - abs(nz)) / 0.2, 0.0, 1.0)) # &gt; ~70° = waterfall
 <div class="code-list"><div><code>第一幕 · Mia 屏幕</code><p>玻璃破碎与指定时序 → 烘焙骨骼动画。 <b>已完成。</b></p></div><div><code>第二幕 · 钢琴阶梯</code><p>完整琴键、编排式崩解 → 烘焙骨骼动画，配合溶解、局部灯光与逐级音符。 <b>已完成。</b></p></div><div><code>第三幕 · 多组屏幕</code><p>复用第一幕破碎，以错开时序组织 → 性能测试后使用刚体 VAT。 <b>制作中。</b></p></div></div>
 
 </section>
-<section class="p-sec" id="mia-screen"><h2><span class="n">04</span>破碎 · 屏幕崩解</h2>
+<section class="p-sec" id="mia-screen"><h2><span class="n">09</span>破碎 · 屏幕崩解</h2>
 
 <p>LED 墙显示“MIA”。Mia 认出自己，冲击击中 <strong>I</strong>，裂纹向外扩散，屏幕坍落到地面，显露下一段记忆。共 64 块碎片、120 帧、24 fps。核心挑战是 <strong>让可信的玻璃破碎准确服务于叙事节拍</strong>。</p>
 <figure class="fig reveal"><video src="../../assets/img/headspace/mia_shatter.mp4" poster="../../assets/img/headspace/mia_shatter_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>Unreal 5.8 中同时播放两个展示版本：裂纹显现与闪烁、“I”处的撞击、Niagara 火花与玻璃粉尘，最后播放烘焙坍落。左侧碎片留在地面，右侧碎片下沉消失。</figcaption></figure>
@@ -249,16 +367,18 @@ wf.append(clamp((0.45 - abs(nz)) / 0.2, 0.0, 1.0)) # &gt; ~70° = waterfall
 <div class="gallery g4  reveal" style="--ar:16/9"><figure><img src="../../assets/img/headspace/mia_mask_r.jpg" alt="R · 裂纹线" width="700" height="394" loading="lazy"><figcaption>R · 裂纹线</figcaption></figure><figure><img src="../../assets/img/headspace/mia_mask_g.jpg" alt="G · 从撞击点开始的显现顺序" width="700" height="394" loading="lazy"><figcaption>G · 从撞击点开始的显现顺序</figcaption></figure><figure><img src="../../assets/img/headspace/mia_mask_b.jpg" alt="B · 碎片编号" width="700" height="394" loading="lazy"><figcaption>B · 碎片编号</figcaption></figure><figure><img src="../../assets/img/headspace/mia_mask_a.jpg" alt="A · 损伤光晕" width="700" height="394" loading="lazy"><figcaption>A · 损伤光晕</figcaption></figure></div>
 <div class="flow reveal"><div><small>0–1.45 s</small><b>裂纹扩散</b><span>完整屏幕上 CrackProgress 从 0 → 1.25，FlickerAmount 从 0 → 0.8</span></div><div><small>1.45 s</small><b>实际作用</b><span>Niagara：40 个电火花、220 块翻滚玻璃碎屑，以及持续 2.5 s 的闪光粉尘</span></div><div><small>1.45–2.95 s</small><b>屏幕熄灭</b><span>碎片上的 ScreenPower 从 1 渐变至 0.15</span></div><div><small>1.45–5 s</small><b>坍落</b><span>播放烘焙模拟；可选下沉并隐藏的版本</span></div></div>
 <p>整个事件由一次蓝图调用 <code>StartShatter</code>驱动，关卡设计可在任意玩法节点触发。我制作了并排展示两个版本的展示关卡，供团队比较与投票。</p>
+<h3>游戏中</h3>
+<p>在第四关中，破碎由关卡的揭示事件触发。现在会先在 LED 玻璃上播放一段临时过场视频，视频结束时屏幕破碎，无论视频多长。播放期间，雾中散射的灯光会降到约 4%，就像剧场为放映调暗灯光，并在玻璃碎裂时恢复。</p>
 
 </section>
-<section class="p-sec" id="piano"><h2><span class="n">05</span>破碎 · 不可能的钢琴阶梯</h2>
+<section class="p-sec" id="piano"><h2><span class="n">10</span>原型 · 不可能的钢琴</h2>
 
+<p class="note">这个 10 月的原型发展成了第五关的螺旋钢琴。崩解、消融和逐级音符都被保留下来；彭罗斯布局在团队投票后被替换。</p>
 <p>第二幕转入第三幕时，Mia 攀爬一座由琴键构成、无法逃离的阶梯，每一步都会奏响音符。到达顶端时，她的恐惧达到峰值，整个结构爆散并消融为白色，从黑暗走向虚无。这里的挑战与屏幕相反： <strong>让崩解服从音乐与情绪的节奏</strong>。</p>
 <div class="stat-row"><div><b>78</b><span>完整琴键：52 白键、26 黑键</span></div><div><b>52</b><span>级台阶，无平台</span></div><div><b>88</b><span>钢琴音符，每键对应一个</span></div><div><b>10 s</b><span>事件时长，4.3 s 达到高潮</span></div></div>
 
 
-<figure class="fig reveal"><video src="../../assets/img/headspace/piano_collapse.mp4" poster="../../assets/img/headspace/piano_intact.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>从“不可能视角”录制的 Houdini Flipbook：旋律、恐惧、爆散，随后缓慢漂浮。</figcaption></figure>
-<div class="gallery g3  reveal" style="--ar:960/452"><figure><img src="../../assets/img/headspace/piano_intact.jpg" alt="唯一能使阶梯形成闭环的视角" width="960" height="452" loading="lazy"><figcaption>唯一能使阶梯形成闭环的视角</figcaption></figure><figure><img src="../../assets/img/headspace/piano_burst.jpg" alt="爆散从 Mia 所在位置开始，黑键先行" width="960" height="452" loading="lazy"><figcaption>爆散从 Mia 所在位置开始，黑键先行</figcaption></figure><figure><img src="../../assets/img/headspace/piano_scatter.jpg" alt="阻力逐渐减慢琴键，使其悬停空中" width="960" height="452" loading="lazy"><figcaption>阻力逐渐减慢琴键，使其悬停空中</figcaption></figure></div>
+<figure class="fig reveal"><video src="../../assets/img/headspace/piano_collapse.mp4" poster="../../assets/img/headspace/piano_collapse_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>从唯一能让循环闭合的机位拍摄的 Houdini 预览：旋律、恐惧、从 Mia 处开始的爆散（黑键先飞出），之后阻力让琴键减速，最终悬停在空中。</figcaption></figure>
 
 <h3>设计可行走的不可能空间</h3>
 <div class="code-list"><div><code>不可能的闭环</code><p>四段阶梯分别由 15 / 5 / 5 / 15 个琴键组成，以三键扇形转角连接：共 52 级，没有平台或平坦区域。每一步都向上，却形成闭环；这一错觉只在展示相机中成立，使用 FOV 7.5 的长焦视角对齐闭合缺口。</p></div><div><code>真实琴键</code><p>采用真实钢琴比例与材质：木质键身覆象牙色键面，乌木黑键按真实的 C 音阶排列置于其上，使阶梯本身成为键盘。氛围由灯光塑造，而非改变网格颜色。</p></div><div><code>使用完整琴键</code><p>琴键不再细分破碎，黑白键均作为完整块体脱离，视觉更清晰，也降低了成本。</p></div><div><code>按实际尺度制作</code><p>在 Houdini 中按放大的琴键建模（阶高 7 cm、踏面 30 cm、长度 1.5 m），在 Unreal 中放大 2.5 倍，让每个琴键恰好成为 165 cm 角色的一步台阶。</p></div></div>
@@ -317,8 +437,8 @@ return float4(mask, edge, k, 0);
 <p>设计师也可在任意剧情事件中调用 <code>StartCollapse</code> ，无需依赖攀爬；而 <code>ResetPiano</code> 可恢复全部状态，便于测试。</p>
 
 </section>
-<section class="p-sec" id="challenges"><h2><span class="n">06</span>挑战与解决方案</h2>
-<div class="cs"><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>无需流体模拟的液体效果</h4><p>在学生项目资源条件下，泪水仍需实时流动、成珠、下落并响应脚步。</p></div><div class="so"><small>解决方案</small><h4>以烘焙网格数据驱动着色</h4><p>将流向、深度、坡度与遮罩烘焙到 UV 通道，以半透明 Substrate 材质制作动态效果；脚步通过参数集合中的四个接触点传入。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>让团队成员也能顺利使用</h4><p>14 人团队通过 Perforce 共享资产，手工准备网格数据会带来大量重复劳动。</p></div><div class="so"><small>解决方案</small><h4>主材质与实例规范、工具和指南</h4><p>逻辑集中在主材质，外观通过分组实例参数控制，每组有明确的主要调节项；配合两款一键工具与包含常用方案的书面指南。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>Houdini Apprentice 无法导出 FBX</h4><p>许可证不支持导出 Unreal 所需的蒙皮动画。</p></div><div class="so"><small>解决方案</small><h4>OBJ + JSON → Python → Blender → Unreal</h4><p>导出 Apprentice 允许的数据，用 Python 生成骨架，经 Blender 桥接格式，并在导入前验证误差在 0.001 mm 内。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>可行走的不可能空间</h4><p>彭罗斯阶梯只在一个视角成立，玩家却需要以第一人称、真实尺度攀爬。</p></div><div class="so"><small>解决方案</small><h4>为镜头设计错觉，为身体设计尺度</h4><p>移除平台和平坦区域，用长焦相机对齐闭合缺口；琴键按真实比例制作，再缩放到一键一级台阶。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>叙事时序与真实物理</h4><p>关键帧玻璃运动不够可信，自由模拟又无法配合剧情节拍。</p></div><div class="so"><small>解决方案</small><h4>定时激活与运动编排</h4><p>屏幕使用 Bullet 模拟中的释放波和隐藏撞击体；钢琴采用解析式 VEX 运动、顶点色驱动的溶解，以及定时后处理。</p></div></div></div>
+<section class="p-sec" id="challenges"><h2><span class="n">11</span>挑战与解决方案</h2>
+<div class="cs"><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>多位负责人，一次完整流程</h4><p>每个关卡都有自己的 GameMode、玩家和结尾，而 Blueprint 中保存的旧路径会把玩家送到错误的地图。</p></div><div class="so"><small>解决方案</small><h4>独立于关卡之外的关卡流程</h4><p>用一个 GameInstance 子系统把关卡顺序和过渡集中在一张表中，并在加载时重定向出口，无需修改任何人的地图。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>动捕拍摄前就需要动画</h4><p>在动捕排期之前数周，影子表演就已经需要用于时间调整和评审。</p></div><div class="so"><small>解决方案</small><h4>从手机视频到曲线数据</h4><p>用 MediaPipe 追踪姿态，重定向到人体模型，再生成由影子 Blueprint 播放的 CurveTable；之后的动捕服数据也直接沿用同一格式。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>落在阶梯上的坠落</h4><p>上方一圈琴键挡住了直接落到第一级台阶的路线，而镜头还必须精确地停在游戏视角上。</p></div><div class="so"><small>解决方案</small><h4>把整个下落过程脚本化</h4><p>设计一条接近垂直、从上方琴键下缓缓穿过的路径，三套相机由同一时钟驱动，落地环绕镜头逐圈检查琴键。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>能在笔记本上流畅运行吗？</h4><p>团队大多数成员是美术，而性能分析器的输出并不会告诉他们该修什么。</p></div><div class="so"><small>解决方案</small><h4>预算、设备档位和通俗易懂的报告</h4><p>Perf Checker 按设备档位评估每个资产和关卡，并把结果整理成团队几轮即可完成的批量修复。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>一个角色，多种玩家设置</h4><p>正式的 MetaHuman 需要出现在每个关卡中，同时不能改动各负责人的操控设置。</p></div><div class="so"><small>解决方案</small><h4>只负责显示的主角色</h4><p>BP_MC_Mia 通过 IK 重定向器跟随各关卡的 Pawn，今后更换角色只需修改一个资产。</p></div></div><div class="cs-item reveal"><div class="ch"><small>挑战</small><h4>Houdini Apprentice 无法导出 FBX</h4><p>许可证不支持导出 Unreal 所需的蒙皮动画。</p></div><div class="so"><small>解决方案</small><h4>OBJ + JSON → Python → Blender → Unreal</h4><p>导出 Apprentice 允许的数据，用 Python 生成骨架，经 Blender 桥接格式，并在导入前验证误差在 0.001 mm 内。</p></div></div></div>
 </section>
       
     <div class="p-next">

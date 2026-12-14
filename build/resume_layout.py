@@ -4,8 +4,8 @@ from common import head, nav, footer, EMAIL, LINKEDIN
 CURRENT_PROJECTS = [
     ('2025', 'TravelTrove', 'Solo: AI art workflow · Research · UX', 'Design & research prototype', 'travelTrove',
      'Trained and evaluated a style LoRA on held-out subjects, combined it with IP-Adapter and ControlNet in ComfyUI, and automated batch generation and image cleanup for a Figma souvenir collection.'),
-    ('2026', 'Headspace', 'Technical Artist', 'In development', 'headspace',
-     'Developed tear-path materials, editor authoring tools and a Houdini-to-Unreal destruction workflow, connecting baked mesh data, material controls, animation and audio for screen and piano systems.'),
+    ('2026', 'Headspace', 'Technical Artist & Tool Engineer', 'In development', 'headspace',
+     'Owned Level 5 from prototype to build, wrote C++ editor plugins for performance checks, QA start points and level streaming, and was lead engineer for the build freeze; also built mocap, MetaHuman and destruction pipelines.'),
     ('2026', 'Little World', '3D Art · Technical Art · Lighting · VFX', 'Unreal Engine', 'littleWorld',
      'Built a shared rig and reusable animation for 23 dolls, gameplay-driven singing faces and first-person interaction art, with documented asset handoff and GPU frame-time comparisons from headset playtesting.'),
     ('2026', 'No Way Out', '3D Art · Lighting · VFX · UI · Rigging', 'Unity URP', 'noWayOut',
