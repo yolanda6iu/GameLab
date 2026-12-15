@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last Call · Yolanda Liu, Technical Artist</title>
+<meta name="description" content="A four-player cooperative tabletop card game about running a bar for one night: 2D art system, Python balance model and a serverless web companion.">
+<meta name="theme-color" content="#F2EEE6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23F2EEE6'/><text x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23A8412A'>YL</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/languages.css">
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:9999;background:#f4f6fa;border-bottom:1px solid rgba(21,24,34,0.12);padding:10px 24px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#4e5e91;">
+  <span>/viewdoc · NOINDEX TECHNICAL ARCHIVE</span>
+  <a href="../projects/lastCall.html" style="color:#151822;text-decoration:none;border-bottom:1px solid rgba(21,24,34,0.3);padding-bottom:2px;">← Return to exhibition</a>
+</div>
+<div class="wrap">
+  <div class="facts"><div><small>Role</small><span>2D Artist, Python Balance Modeler &amp; Web Engineer</span></div><div><small>Format</small><span>Cooperative card game · 4 players · 8 rounds · 25–30 min</span></div><div><small>Year</small><span>2026</span></div><div><small>Tools</small><span>Figma, Python, JavaScript, MQTT</span></div><div><small>Deliverables</small><span>Printed board, 6 decks, rulebook, web companion</span></div></div>
+  <div class="p-links"></div>
+  <div class="p-layout">
+    <aside class="toc">
+      <h4>On this page</h4>
+      <ol><li><a href="#overview">Overview</a></li><li><a href="#art">2D Art Assets · Board, Cards &amp; Characters</a></li><li><a href="#systems">Rebuilding the 8-Round Economy From Playtest Math</a></li><li><a href="#web">Playable Online Lobby &amp; Zero-Setup Tabletop Timer</a></li><li><a href="#architecture">How the online table works</a></li></ol>
+    </aside>
+    <main class="p-content">
+      <h1 style="font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1.08;margin:0 0 22px;">Last Call</h1>
+      <div class="ta-box"><h3><i class="fa-solid fa-bolt"></i> Project highlights</h3><ul><li>Full 2D illustration system in Figma: board, four role decks, customers, Night Events and card backs</li><li>Python balance model that rebuilt the 8-round economy around one Pressure track</li><li>Online four-player table that runs with no game server</li><li>Mobile round timer for the physical copy</li></ul></div>
+<section class="p-sec" id="overview"><h2><span class="n">01</span>Overview</h2>
+<p class="lead">Last Call is a 4-player cooperative action-queue tabletop game (25–30 min, 8 rounds) about running a busy bar for one night: earn $26+ Revenue ($28+ to become famous) while keeping room Pressure below 8 and ensuring no customer ends the night at Intoxication 4. Beyond designing the full 2D illustration system, cards, board, and double-sided backs in Figma, I stepped in with Python mathematical modeling to rebalance the entire numerical economy – and built a serverless web companion (online four-player tables and a mobile round timer) so live tables run timed and silent planning phases seamlessly.</p>
+</section>
+<section class="p-sec" id="art"><h2><span class="n">02</span>2D Art Assets · Board, Cards &amp; Characters</h2>
+<p>6 Original Art Suites (v1022 Final Print + Carried-Forward Role Portraits) · Click Image to Enlarge</p><h3>Final Laminated Bar Floor Board (v1022 Art Asset)</h3><p>Standalone laminated tabletop board consolidating the 6-seat Bar Floor, unified Pressure track (0–8 with Silent Planning warning at 5+), $0–$30 Revenue track ($26 Goal / $28 Famous), and dedicated Night Events &amp; Customers card zones.</p><p class="note">Laminated Board Art Asset · Unified Pressure 0–8 Track · $0–$30 Revenue Scale · 6-Seat Bar Floor</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start;margin:22px 0;"><figure class="fig"><img src="../assets/img/lastCall/final_board.jpg" alt="Final Board" loading="lazy"><figcaption>Final Board</figcaption></figure></div>
+<h3>Four Color-Coded Role Decks (40 Action Cards)</h3><p>Terracotta (Bartender), teal (Server), ochre (Bouncer), and indigo (Manager) let players read who queued what across the table in half a second – paired with custom vector iconography for Beer, Wine, Cocktail, Drink + Food, Cover Charge, Break It Up, Happy Hour, and Comp a Round.</p><p class="note">56 × 78 mm Print Cards · 4 Role Palettes · Custom Vector Illustrations · v1022 Final Deck</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start;margin:22px 0;"><figure class="fig"><img src="../assets/img/lastCall/cards_actions.jpg" alt="Action Cards" loading="lazy"><figcaption>Action Cards</figcaption></figure></div>
+<h3>Ten Illustrated Customers with Write-and-Wipe Intoxication Tracks</h3><p>Expanded from 6 to 10 distinct patrons in v1022 – including The Regular, Karaoke Star, First Date, Off-Duty Chef, Sports Fan, Tourist, The Lightweight, The Night Owl, The Big Spender, and The Designated Driver – each featuring a 0→4 color-ramped Intoxication tracker designed for laminated dry-erase play.</p><p class="note">47 × 66 mm Customer Deck · 10 Original Characters · 0–4 Dry-Erase Intoxication Track</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start;margin:22px 0;"><figure class="fig"><img src="../assets/img/lastCall/cards_customers.jpg" alt="10 Customers" loading="lazy"><figcaption>10 Customers</figcaption></figure></div>
+<h3>Midnight-Navy Night Event Deck</h3><p>Shifting to a deep midnight palette separates external room crises from player actions at a glance – covering Big Tipper, Argument, Last Call Rush, I Can Drive, Karaoke Encore, Surprise Inspection, Celebrity Visit, and Game Night Final.</p><p class="note">14 Midnight-Navy Event Cards · Instant Visual Separation from Role Decks</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start;margin:22px 0;"><figure class="fig"><img src="../assets/img/lastCall/cards_events.jpg" alt="14 Night Events" loading="lazy"><figcaption>14 Night Events</figcaption></figure></div>
+<h3>Double-Sided Art Deco Diamond Card Backs</h3><p>Designed concentric geometric diamond-lattice backs across all six decks so face-down draw piles, locked plans, and discarded cards stay visually cohesive and unmistakable during 60-second timed planning.</p><p class="note">6 Color-Matched Double-Sided Print Backs · Long-Edge Duplex Bleed &amp; Registration</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start;margin:22px 0;"><figure class="fig"><img src="../assets/img/lastCall/cards_backs.jpg" alt="6 Card Backs" loading="lazy"><figcaption>6 Card Backs</figcaption></figure></div>
+<h3>Player Mat Character Illustrations (Carried Forward from v1015)</h3><p>Illustrated the four playable staff portraits – Bartender, Server, Bouncer, and Manager – for the individual A/B action-queue player mats; these character illustrations remained unchanged from the v1015 print through the v1022 final edition.</p><p class="note">4 Playable Role Portraits · Geometric Flat Character Style · Modular v1→v2 Asset Reuse</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start;margin:22px 0;"><figure class="fig"><img src="../assets/img/lastCall/role_portraits.jpg" alt="4 Role Portraits" loading="lazy"><figcaption>4 Role Portraits</figcaption></figure></div>
+</section>
+<section class="p-sec" id="systems"><h2><span class="n">03</span>Rebuilding the 8-Round Economy From Playtest Math</h2>
+<p class="lead">Early playtests exposed an unsolvable $48 target and redundant Chaos/Safety tracks. I wrote a Python balance model across the 32-action budget, step-by-step Pressure ceiling, and state-weighted card utility – converging everything into a single 0–8 Pressure track, a $26+ Revenue goal ($28+ Famous), and the final two-page printed rulebook covering setup, intoxication rules, and the 8-round Plan+A / Play B rhythm.</p>
+<p class="note">2-Page Rulebook Layout · 32-Action Budget (4 Players × 8 Rounds) · Single 0–8 Pressure Track · Win at $26 Revenue ($28 Famous) with No Customer at Intoxication 4</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start;margin:22px 0;"><figure class="fig"><img src="../assets/img/lastCall/board_rules.jpg" alt="Rulebook Page 1 – How to Play, Win Together ($26+ / Pressure &lt; 8 / Nobody at 4), 5-Step Setup &amp; Intoxication Rules" loading="lazy"><figcaption>Rulebook Page 1 – How to Play, Win Together ($26+ / Pressure &lt; 8 / Nobody at 4), 5-Step Setup &amp; Intoxication Rules</figcaption></figure><figure class="fig"><img src="../assets/img/lastCall/round_flow.jpg" alt="Rulebook Page 2 – 8-Round Plan/Act/Event Rhythm, 60s Timer, 30s Silent Planning (Pressure 5+) &amp; End-of-Night Outcomes" loading="lazy"><figcaption>Rulebook Page 2 – 8-Round Plan/Act/Event Rhythm, 60s Timer, 30s Silent Planning (Pressure 5+) &amp; End-of-Night Outcomes</figcaption></figure></div>
+</section>
+<section class="p-sec" id="web"><h2><span class="n">04</span>Playable Online Lobby &amp; Zero-Setup Tabletop Timer</h2>
+<p class="lead">To let remote players try the full card game, and to run the timed planning phases at a physical table without extra hardware, I built and deployed a two-part web app. The online table seats four players by a 4-letter room code, each on their own device, with the real Figma board and card art and the rules resolved automatically; the companion timer runs rounds 1–8 on a phone, including the 60-second planning window and the 30-second Silent Planning lock-in at Pressure 5+. There is no game server: the host’s device runs the rules and the other devices sync through a public message relay.</p>
+<p class="note">Static Site on GitHub Pages · Host-Authoritative Rules Engine in JavaScript · MQTT Relay Sync (HiveMQ, EMQX Fallback) · 4-Letter Room Codes · Saved Table &amp; Rejoin via localStorage · Standalone Round Timer</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start;margin:22px 0;"><figure class="fig"><img src="../assets/img/lastCall/web_online.jpg" alt="Deployed web app home – 4-player Online Game room-code lobby alongside Physical Copy companion launcher" loading="lazy"><figcaption>Deployed web app home – 4-player Online Game room-code lobby alongside Physical Copy companion launcher</figcaption></figure><figure class="fig"><img src="../assets/img/lastCall/web_timer.jpg" alt="Physical Copy Companion Timer – Round 1–8 progress bar, 60s Talk + Lock-in vs. 30s Silent (Pressure 5+) mode" loading="lazy"><figcaption>Physical Copy Companion Timer – Round 1–8 progress bar, 60s Talk + Lock-in vs. 30s Silent (Pressure 5+) mode</figcaption></figure></div>
+</section>
+<section class="p-sec" id="architecture"><h2><span class="n">05</span>How the online table works</h2>
+<p class="lead">The web companion is a static site with no accounts and no game server. One device opens a table and becomes the host; the game runs there.</p>
+<ol class="steps"><li><b>Open a table:</b> one player types a name and opens a new table. That device is the table for the night and keeps the page open.</li><li><b>Join by code:</b> the other three open the same link, type their name and the 4-letter code, and join. Everyone picks a role, then anyone starts the night.</li><li><b>Host-run rules:</b> the rules engine (goal, timers, card effects, Night Events) runs in JavaScript on the host’s device and resolves every action automatically.</li><li><b>Relay sync:</b> devices exchange messages through a free public MQTT relay (HiveMQ, with EMQX as backup) over normal HTTPS ports, so it works on phones, mobile data and school Wi-Fi.</li><li><b>Save and rejoin:</b> the game is saved on the host’s device, so a host who reloads can reopen the same table with the same code.</li><li><b>Art from Figma:</b> board and card art are exported from the Last Call Figma file as WebP, so swapping a file of the same name updates the table.</li></ol>
+<div class="stat-row"><div><b>4</b><span>players, each on their own device</span></div><div><b>0</b><span>game servers</span></div><div><b>4-letter</b><span>room codes</span></div><div><b>60 s / 30 s</b><span>planning and lock-in timers</span></div></div>
+<p class="note">Because the relay is public, player names should not contain anything private.</p>
+</section>
+    </main>
+  </div>
+</div>
+<footer style="border-top:1px solid rgba(21,24,34,0.12);background:#f4f6fa;padding:28px 24px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#4e5e91;">
+  <span style="color:#151822;">Yolanda Liu</span>
+  <span style="display:flex;flex-wrap:wrap;gap:8px 24px;">
+    <a href="mailto:yolandaliuxy@outlook.com" style="color:#151822;text-decoration:none;border-bottom:1px solid rgba(21,24,34,0.3);padding-bottom:2px;">yolandaliuxy@outlook.com</a>
+    <a href="https://www.linkedin.com/in/liu-xingyan-yolanda6/" target="_blank" rel="noopener" style="color:#151822;text-decoration:none;border-bottom:1px solid rgba(21,24,34,0.3);padding-bottom:2px;">https://www.linkedin.com/in/liu-xingyan-yolanda6/</a>
+  </span>
+</footer>
+<script src="../assets/js/gl.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

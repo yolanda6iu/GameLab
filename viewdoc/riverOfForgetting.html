@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>River of Forgetting · Yolanda Liu, Technical Artist</title>
+<meta name="description" content="A solo Unity narrative game with a brewing system, lantern-lit environments and endings based on player choices.">
+<meta property="og:title" content="River of Forgetting · Yolanda Liu, Technical Artist">
+<meta property="og:description" content="A solo Unity narrative game with a brewing system, lantern-lit environments and endings based on player choices.">
+<meta name="theme-color" content="#F2EEE6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23F2EEE6'/><text x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23A8412A'>YL</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/languages.css">
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:9999;background:#f4f6fa;border-bottom:1px solid rgba(21,24,34,0.12);padding:10px 24px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#4e5e91;">
+  <span>/viewdoc · NOINDEX TECHNICAL ARCHIVE</span>
+  ← Return to exhibition
+</div>
+
+<div class="wrap">
+  <div class="facts"><div><small>Role</small><span>Solo developer & artist</span></div><div><small>Genre</small><span>First-person narrative / crafting</span></div><div><small>Year</small><span>2025</span></div><div><small>Engine</small><span>Unity (C#)</span></div><div><small>Platform</small><span>Windows</span></div></div>
+  <div class="p-links"><a class="btn" href="https://youtu.be/PhgodEf7-8c" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Gameplay video</a></div>
+  <div class="p-layout">
+    <aside class="toc">
+      <h4>On this page</h4>
+      <ol><li><a href="#overview">Overview</a></li><li><a href="#contributions">My contributions</a></li><li><a href="#world">World & assets</a></li><li><a href="#systems">Systems & code</a></li><li><a href="#challenges">Challenges & solutions</a></li><li><a href="#inspiration">Inspiration</a></li></ol>
+    </aside>
+    <main class="p-content">
+      <div class="ta-box reveal"><h3><i class="fa-solid fa-bolt"></i> Project highlights</h3><ul><li>Raycast interaction with hover highlighting</li><li>Recipe validation & scoring systems in C#</li><li>Moonlit scene lighting with emissive gameplay cues</li><li>Modelled and textured props, boat and bridge</li></ul></div>
+      
+<section class="p-sec" id="overview"><h2><span class="n">01</span>Overview</h2>
+
+<p class="lead"><em>River of Forgetting</em> (望乡渡) is a 3D first-person narrative game set in a mythic underworld. You’re Meng Po’s apprentice: she has vanished, leaving a handbook of herbs and recipes, and wandering souls arrive with their final requests. Listen, interpret, and brew the right medicine to guide each soul toward rebirth.</p>
+<p>I built it solo in Unity: design, C# systems, and the environment and prop assets that set a moonlit, lantern-lit tone.</p>
+<div class="video reveal"><iframe src="https://www.youtube-nocookie.com/embed/PhgodEf7-8c" title="River of Forgetting · gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+
+</section>
+<section class="p-sec" id="contributions"><h2><span class="n">02</span>My contributions</h2>
+<div class="contrib"><div class="c reveal"><h4><i class="fa-solid fa-code"></i>Gameplay systems (C#)</h4><p>Raycast interaction, NPC order queue, cauldron recipe validation, submission and game-progress scoring.</p></div><div class="c reveal"><h4><i class="fa-solid fa-cube"></i>Environment & props</h4><p>Built the Naihe Bridge scene, boat, furniture, herb boxes and a red spirit tree to set the underworld mood.</p></div><div class="c reveal"><h4><i class="fa-solid fa-lightbulb"></i>Lighting & mood</h4><p>Moonlit night scene with floating lanterns and emissive herbs for readability in the dark.</p></div><div class="c reveal"><h4><i class="fa-solid fa-book"></i>Narrative & design</h4><p>Five NPC stories (burnout, academic pressure, cyberbullying, medical injustice, family conflict) and two endings.</p></div></div>
+</section>
+<section class="p-sec" id="world"><h2><span class="n">03</span>World & assets</h2>
+
+<figure class="fig reveal"><img src="../assets/img/riverOfForgetting/bridge.jpg" alt="Naihe Bridge at night: floating lanterns and a red spirit tree frame the crossing souls must make." width="1784" height="882" loading="lazy"><figcaption>Naihe Bridge at night: floating lanterns and a red spirit tree frame the crossing souls must make.</figcaption></figure>
+<div class="gallery g3  reveal" style="--ar:16/10"><figure><img src="../assets/img/riverOfForgetting/scene_night.jpg" alt="Brewing courtyard" width="800" height="472" loading="lazy"><figcaption>Brewing courtyard</figcaption></figure><figure><img src="../assets/img/riverOfForgetting/herb_boxes.jpg" alt="Herb boxes, emissive so they read in the dark" width="714" height="403" loading="lazy"><figcaption>Herb boxes, emissive so they read in the dark</figcaption></figure><figure><img src="../assets/img/riverOfForgetting/handbook.jpg" alt="Meng Po's handbook: recipes and lore" width="799" height="585" loading="lazy"><figcaption>Meng Po’s handbook: recipes and lore</figcaption></figure></div>
+<h3>Environment and props</h3>
+<div class="gallery g5 contain reveal" style="--ar:1/1"><figure><img src="../assets/img/riverOfForgetting/mdl_table.jpg" alt="Altar table set, clay" width="800" height="790" loading="lazy"><figcaption>Altar table set, clay</figcaption></figure><figure><img src="../assets/img/riverOfForgetting/mdl_table2.jpg" alt="Altar table set, textured" width="669" height="664" loading="lazy"><figcaption>Altar table set, textured</figcaption></figure><figure><img src="../assets/img/riverOfForgetting/mdl_boat_clay.jpg" alt="Ferry boat, clay" width="697" height="541" loading="lazy"><figcaption>Ferry boat, clay</figcaption></figure><figure><img src="../assets/img/riverOfForgetting/mdl_boat.jpg" alt="Ferry boat, textured" width="694" height="559" loading="lazy"><figcaption>Ferry boat, textured</figcaption></figure><figure><img src="../assets/img/riverOfForgetting/mdl_stilt.jpg" alt="Pavilion house" width="663" height="800" loading="lazy"><figcaption>Pavilion house</figcaption></figure></div>
+<div class="gallery g3 contain reveal" style="--ar:4/3"><figure><img src="../assets/img/riverOfForgetting/mat_tree.jpg" alt="Large · red spirit tree" width="709" height="711" loading="lazy"><figcaption>Large · red spirit tree</figcaption></figure><figure><img src="../assets/img/riverOfForgetting/mdl_bridge.jpg" alt="Large · Naihe bridge" width="1024" height="1536" loading="lazy"><figcaption>Large · Naihe bridge</figcaption></figure><figure><img src="../assets/img/riverOfForgetting/mdl_temple.jpg" alt="Large · temple hall" width="640" height="480" loading="lazy"><figcaption>Large · temple hall</figcaption></figure></div>
+<h3>Interactive herbs</h3>
+<div class="gallery g5 contain reveal" style="--ar:1/1"><figure><img src="../assets/img/riverOfForgetting/herb_00.jpg" alt="Project image" width="121" height="150" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_01.jpg" alt="Project image" width="145" height="149" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_02.jpg" alt="Project image" width="149" height="135" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_03.jpg" alt="Project image" width="98" height="148" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_04.jpg" alt="Project image" width="150" height="147" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_05.jpg" alt="Project image" width="148" height="81" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_06.jpg" alt="Project image" width="149" height="110" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_07.jpg" alt="Project image" width="137" height="149" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_08.jpg" alt="Project image" width="149" height="120" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_09.jpg" alt="Project image" width="150" height="118" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_10.jpg" alt="Project image" width="149" height="131" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_11.jpg" alt="Project image" width="149" height="99" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_12.jpg" alt="Project image" width="140" height="149" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_13.jpg" alt="Project image" width="149" height="138" loading="lazy"></figure><figure><img src="../assets/img/riverOfForgetting/herb_14.jpg" alt="Project image" width="146" height="149" loading="lazy"></figure></div>
+
+</section>
+<section class="p-sec" id="systems"><h2><span class="n">04</span>Systems & code</h2>
+
+<p>The core loop is <strong>listen → interpret → brew → serve</strong>. Each herb has unique effects, so players consult the handbook to match a soul’s need to the right combination.</p>
+<div class="code-list"><div><code>Interact.cs</code><p>Casts a ray from the camera to highlight items under the cursor. On click, disables physics and attaches the item to the player’s hand.</p></div><div><code>OrderManager.cs</code><p>Activates NPC orders one at a time after a delay, triggering dialogue plus visual and audio cues when a new order starts.</p></div><div><code>Cauldron.cs</code><p>Collects ingredients and checks them against recipes. A match spawns a potion with effects. A miss plays a failure sound and shows a hint.</p></div><div><code>Submit.cs</code><p>Detects a potion entering the serving zone, submits its ingredients to the current NPC for validation, then destroys it.</p></div><div><code>GameProgressManager.cs</code><p>Tracks each NPC’s result. Once all are served it computes accuracy (≥ 60%, 3 of 5) and loads the Peaceful Passage or Lingering Regrets ending.</p></div></div>
+<div class="gallery g2 contain reveal" style="--ar:16/9"><figure><img src="../assets/img/riverOfForgetting/end_2.jpg" alt="Ending 1: The Bridge of No Regrets" width="721" height="403" loading="lazy"><figcaption>Ending 1: The Bridge of No Regrets</figcaption></figure><figure><img src="../assets/img/riverOfForgetting/end_1.jpg" alt="Ending 2: Memories Left Behind" width="800" height="444" loading="lazy"><figcaption>Ending 2: Memories Left Behind</figcaption></figure></div>
+
+</section>
+<section class="p-sec" id="challenges"><h2><span class="n">05</span>Challenges & solutions</h2>
+<div class="cs"><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>Readable interaction in a dark scene</h4><p>The underworld mood needed low light, but players still had to find and grab small herbs.</p></div><div class="so"><small>Solution</small><h4>Highlight on hover + emissive herbs</h4><p>Interact.cs highlights anything under the cursor, and herb boxes glow so ingredients read against the night palette.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>Branching outcomes without complex state</h4><p>Each soul’s result needed to feed a meaningful ending with a manageable amount of state tracking.</p></div><div class="so"><small>Solution</small><h4>Central progress manager</h4><p>Each submission records correct or incorrect. One manager computes accuracy after the last NPC and picks the ending.</p></div></div></div>
+</section>
+<section class="p-sec" id="inspiration"><h2><span class="n">06</span>Inspiration</h2>
+
+<p>Structure from <em>Good Coffee, Great Coffee</em> (request → prepare → serve). Crafting from <em>Potion Craft</em> and <em>Wytchwood</em>. Emotional NPCs from <em>Spiritfarer</em>. Serving-while-listening from <em>VA-11 Hall-A</em>. Mood from <em>The Midnight Walk</em>.</p>
+<div class="gallery g4  reveal" style="--ar:16/10"><figure><img src="../assets/img/riverOfForgetting/ref_spiritfarer.jpg" alt="<em>Spiritfarer</em>" width="800" height="400" loading="lazy"><figcaption><em>Spiritfarer</em></figcaption></figure><figure><img src="../assets/img/riverOfForgetting/ref_coffee.jpg" alt="<em>Good Coffee, Great Coffee</em>" width="800" height="400" loading="lazy"><figcaption><em>Good Coffee, Great Coffee</em></figcaption></figure><figure><img src="../assets/img/riverOfForgetting/ref_va11.jpg" alt="<em>VA-11 Hall-A</em>" width="620" height="349" loading="lazy"><figcaption><em>VA-11 Hall-A</em></figcaption></figure><figure><img src="../assets/img/riverOfForgetting/ref_midnight.jpg" alt="<em>The Midnight Walk</em>" width="800" height="450" loading="lazy"><figcaption><em>The Midnight Walk</em></figcaption></figure></div>
+
+</section>
+    </main>
+  </div>
+</div>
+<footer style="border-top:1px solid rgba(21,24,34,0.12);background:#f4f6fa;padding:28px 24px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#4e5e91;">
+  <span style="color:#151822;">Yolanda Liu</span>
+  <span style="display:flex;flex-wrap:wrap;gap:8px 24px;">
+    <a href="mailto:yolandaliuxy@outlook.com" style="color:#151822;text-decoration:none;border-bottom:1px solid rgba(21,24,34,0.3);padding-bottom:2px;">yolandaliuxy@outlook.com</a>
+    <a href="https://www.linkedin.com/in/liu-xingyan-yolanda6/" target="_blank" rel="noopener" style="color:#151822;text-decoration:none;border-bottom:1px solid rgba(21,24,34,0.3);padding-bottom:2px;">https://www.linkedin.com/in/liu-xingyan-yolanda6/</a>
+  </span>
+</footer>
+<script src="../assets/js/gl.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

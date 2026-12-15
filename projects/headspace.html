@@ -3,468 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Headspace · Yolanda Liu, Technical Artist</title>
-<meta name="description" content="Technical art and tools for a 14-person Unreal Engine narrative game: Level 5 from prototype to build, editor plugins, level streaming, performance and character pipelines. In development.">
-<meta property="og:title" content="Headspace · Yolanda Liu, Technical Artist">
-<meta property="og:description" content="Technical art and tools for a 14-person Unreal Engine narrative game: Level 5 from prototype to build, editor plugins, level streaming, performance and character pipelines. In development.">
-<meta name="theme-color" content="#F2EEE6">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23F2EEE6'/><text x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23A8412A'>YL</text></svg>">
+<title>Headspace – Yolanda Liu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="../assets/css/portfolio.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="../assets/css/languages.css">
-<link rel="alternate" hreflang="en" href="headspace.html" data-language-alternate>
-<link rel="alternate" hreflang="zh-CN" href="../zh/projects/headspace.html" data-language-alternate>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&family=JetBrains+Mono:wght@300;400&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/exhibition.css">
+<link rel="icon" type="image/svg+xml" href="../assets/img/brand/yl-mark.svg">
 </head>
-<body>
-<nav class="nav">
-  <div class="wrap">
-    <a class="brand" href="../index.html">
-      <span class="brand-text">Yolanda Liu<small>TECHNICAL ARTIST</small></span>
-    </a>
-    <a class="language-switch" href="../zh/projects/headspace.html" hreflang="zh-CN" lang="zh-CN" aria-label="用中文阅读本页">中文</a>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"><i class="fa-solid fa-bars"></i></button>
-    <ul class="nav-links" id="site-navigation">
-      <li class="has-menu"><a href="../index.html#work">Projects</a><div class="menu"><div class="grp"><small>Tools & Procedural Systems</small><a href="../projects/sdMaterialTool.html">AI Tiling Material Generator<span>Designer plugin · PBR material workflow</span></a><a href="../projects/psAiToolkit.html">AI Creative Toolkit<span>Photoshop tools · editable layer output</span></a><a href="../projects/headspace.html">Headspace <em class="wip">Work in progress</em><span>Editor tools · materials · destruction</span></a><a href="../projects/travelTrove.html">TravelTrove<span>AI art workflow · UX prototype</span></a></div><div class="grp"><small>Characters & Animation</small><a href="../projects/littleWorld.html">Little World<span>Shared rigs · singing faces · VR</span></a><a href="../projects/noWayOut.html">No Way Out<span>3D art · animation · engine integration</span></a></div><div class="grp"><small>Materials, Lighting & VFX</small><a href="../projects/theFeeding.html">The Feeding<span>Cinematic lighting · materials · PCG</span></a><a href="../projects/rhythmEcho.html">Rhythm: Echo of the Disciple<span>Rhythm systems · responsive lighting</span></a><a href="../projects/bubbleFactory.html">Bubble Factory<span>Stylized materials · gameplay feedback</span></a></div><div class="grp"><small>Gameplay & Interaction</small><a href="../projects/riverOfForgetting.html">River of Forgetting<span>Brewing systems · branching endings</span></a><a href="../projects/brokenStage.html">Broken Stage<span>Bilingual puzzles · narrative systems</span></a><a href="../projects/puppetMystery.html">Puppet Mystery<span>Room loading · puzzles · WebGL</span></a></div><div class="grp"><small>Art Direction, Theatre & Audio</small><a href="../projects/gravitas.html">Gravitas<span>Original score · SFX · narrative</span></a><a href="../projects/theVillage.html">The Village<span>Costume & makeup direction</span></a><a href="../projects/theInsanity.html">The Insanity<span>Costume design · production</span></a></div></div></li>
-      <li><a href="../experience.html">Experience</a></li>
-      <li><a href="../shaders.html">Shader Lab</a></li>
-      <li><a href="../skills.html">Skills</a></li>
-      <li><a href="../about.html">About</a></li>
-      <li><a href="../resume.html">Resume</a></li>
-      <li><a class="btn-nav" href="../resume.html#contact-top">Contact</a></li>
-    </ul>
-  </div>
-</nav>
+<body data-project="headspace">
 
-<header class="p-hero h-full">
-  <div class="wrap">
-    <div class="crumbs"><a href="../index.html#work">Work</a> / <a href="../index.html#work-render">Rendering & Shading</a> / Headspace</div>
-    <span class="tag render">Rendering & Shading</span> <em class="wip">Work in progress</em>
-    <h1>Headspace</h1>
-    <p class="q">Technical art and tools for a 14-person Unreal Engine narrative game: Level 5 from prototype to build, editor plugins, level streaming, performance and character pipelines. In development.</p>
-    <div class="tags"><span class="tag">Unreal Engine 5.8</span><span class="tag">C++ editor plugins</span><span class="tag">Blueprint</span><span class="tag">Houdini</span><span class="tag">MetaHuman</span><span class="tag">Marvelous Designer</span><span class="tag">Niagara</span><span class="tag">Python tools</span></div>
-  </div>
-  <div class="bg"><img src="../assets/img/headspace/hs_hero_duet.jpg" alt="Headspace key visual"></div>
+<canvas id="gl-canvas" aria-hidden="true"></canvas>
+<div class="cursor-ring" id="cursor-ring"><span>Drag · Open</span></div>
+
+<header class="topbar">
+  <button class="brand" aria-label="Yolanda Liu – home" id="nav-home" type="button"><img class="brand-mark" src="../assets/img/brand/yl-mark.svg" alt="" width="36" height="36"></button>
+  <nav class="nav-group" aria-label="Primary">
+    <button class="nav-btn" data-route="home" data-i18n="navExhibition" type="button">Highlights</button>
+    <button class="nav-btn active" data-route="work" data-i18n="navWork" type="button">More Works</button>
+    <a class="nav-btn" href="../shaders.html" data-i18n="navShaders" style="text-decoration:none;">Shader Lab</a>
+    <button class="nav-btn" data-route="about" data-i18n="navAbout" type="button">About</button>
+    <button class="nav-btn" data-route="resume" data-i18n="navResume" type="button">Résumé</button>
+    <button class="lang-btn" id="lang-toggle" type="button">中文</button>
+  </nav>
 </header>
-<div class="wrap">
-  <div class="facts"><div><small>Role</small><span>Technical Artist & Tool Engineer</span></div><div><small>Team</small><span>14 people</span></div><div><small>Year</small><span>2026 · in development</span></div><div><small>Engine</small><span>Unreal 5.8, Houdini, Blender, Marvelous Designer</span></div><div><small>Studio</small><span>USC CTIN 594</span></div></div>
-  <div class="p-links"></div>
-  <div class="p-layout">
-    <aside class="toc">
-      <h4>On this page</h4>
-      <ol><li><a href="#overview">Overview</a></li><li><a href="#level5">Level 5 · Guitar to piano</a></li><li><a href="#mocap">Animation · Phone-video mocap</a></li><li><a href="#characters">Characters · MetaHumans & outfits</a></li><li><a href="#tools">Tools · Performance & QA</a></li><li><a href="#streaming">Pipeline · Level streaming & builds</a></li><li><a href="#materials">Material · Tear path</a></li><li><a href="#destruction">Destruction system · Pipeline</a></li><li><a href="#mia-screen">Destruction · The breaking screen</a></li><li><a href="#piano">Prototype · The impossible piano</a></li><li><a href="#challenges">Challenges & solutions</a></li></ol>
-      <div class="next-proj"><a href="noWayOut.html"><small>NEXT PROJECT</small>No Way Out →</a></div>
-    </aside>
-    <main class="p-content">
-      <div class="ta-box reveal"><h3><i class="fa-solid fa-bolt"></i> Project highlights</h3><ul><li>Owned Level 5 end to end: spiral piano, scripted fall, seven shadow memories and the finale</li><li>Four editor plugins for the team: Perf Checker, QA Start Points, Level Flow and Headspace Tools</li><li>Level streaming for a nine-map playthrough; lead engineer for the build freeze</li><li>Device tiers, a one-click check of the whole build and a batch fix plan</li><li>Phone-video mocap pipeline driving CurveTable shadow performances</li><li>MetaHuman retargeting and Marvelous Designer outfits for Mia and Alex</li><li>Tear-path Substrate material and a Houdini-to-Unreal destruction workflow</li></ul></div>
-      
-<section class="p-sec" id="overview"><h2><span class="n">01</span>Overview</h2>
 
-<p class="lead"><em>Headspace</em> is a narrative game in Unreal Engine 5.8, built by a 14-person team for USC&#8217;s CTIN 594 studio. The player follows Mia through the inside of her own mind, from the tear path out of her eye to a staircase of piano keys that breaks apart under her feet.</p>
-<p>I am the team&#8217;s <strong>technical artist and tool engineer</strong>. I own Level 5 from prototype to build, connect all levels into one playthrough, write the editor plugins the team uses every day, and keep the game inside its performance budget. For the December build freeze I was the lead engineer.</p>
-<div class="stat-row"><div><b>9</b><span>Maps in one continuous playthrough</span></div><div><b>4</b><span>Editor plugins built for the team</span></div><div><b>7</b><span>Mocap-driven shadow performances</span></div><div><b>3</b><span>Full test builds packaged and documented</span></div></div>
-<figure class="fig reveal"><video src="../assets/img/headspace/l05_overview.mp4" poster="../assets/img/headspace/l05_overview_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>Level 5 in engine.</b> Mia meets a shadow memory on the spiral piano. Every key is a step, and every step is a note.</figcaption></figure>
-<h3>What I own</h3>
-<div class="contrib"><div class="c reveal"><h4><i class="fa-solid fa-music"></i>Level 5 · Guitar to piano</h4><p>Gameplay integration, the spiral piano, the scripted fall, seven shadow memories, the finale and all of its camera, lighting and audio cues.</p></div><div class="c reveal"><h4><i class="fa-solid fa-screwdriver-wrench"></i>Editor tools</h4><p>Perf Checker, QA Start Points, Level Flow (C++) and Headspace Tools (Python), each with a written guide for the team.</p></div><div class="c reveal"><h4><i class="fa-solid fa-route"></i>Level streaming & builds</h4><p>The level order, transitions and end points for every map, the packaged build settings, and release notes for each build.</p></div><div class="c reveal"><h4><i class="fa-solid fa-gauge-high"></i>Performance</h4><p>Device tiers and budgets, a one-click check of the whole build, and a batch plan that clears most flags in a few passes.</p></div><div class="c reveal"><h4><i class="fa-solid fa-person-walking"></i>Characters & animation</h4><p>MetaHuman retargeting, one master player character, a phone-video mocap pipeline and Marvelous Designer outfits.</p></div><div class="c reveal"><h4><i class="fa-solid fa-droplet"></i>Materials & destruction</h4><p>The tear-path material and its tools, and a Houdini-to-Unreal destruction workflow for the screen and the piano.</p></div></div>
-<h3>How the work evolved</h3>
-<div class="flow reveal"><div><small>Sep</small><b>Direction & research</b><span>Art-direction notes per level, reference boards, the first tear-path material</span></div><div><small>Sep – Oct</small><b>Destruction</b><span>Feasibility study, the shattering Mia screen, the impossible piano prototype</span></div><div><small>Oct</small><b>Team tools</b><span>Perf Checker, QA Start Points, level streaming for the first full build</span></div><div><small>Nov</small><b>Level 5</b><span>Spiral piano, mocap-driven shadows, guitar and piano integrated into one level</span></div><div><small>Dec</small><b>Build freeze</b><span>Formal MetaHumans in every level, Wwise wiring, outfits, PerfCheck and the 12/9 build</span></div></div>
-<p class="note">In active development. Voice lines are temporary placeholders until the final recordings, and characters, the eye and several environments are made by teammates.</p>
+<main>
+  <section id="view-project" class="view active">
+    <div class="project-view" id="project-container"></div>
+  </section>
+</main>
 
-</section>
-<section class="p-sec" id="level5"><h2><span class="n">02</span>Level 5 · Guitar to piano</h2>
-
-<p>Level 5 is the turn from Act 2 to Act 3. Mia walks across giant guitar strings while memories of her friend Alex play on TV screens. Alex appears as a giant and her words snap the strings, and Mia falls into a spiral staircase of piano keys. On the way down she meets seven shadow memories, touches each one, and the piano finally breaks into white.</p>
-<p>I own the level: the spiral piano and its gameplay, the integration of the guitar bridge built by our gameplay engineer, and every camera, lighting, VFX and audio cue that connects the two halves.</p>
-<div class="flow reveal"><div><small>1</small><b>Guitar bridge</b><span>Walk the strings; TVs play memories and fall away</span></div><div><small>2</small><b>Alex event</b><span>One continuous camera move; the strings strain and snap</span></div><div><small>3</small><b>The fall</b><span>A scripted drop down the centre of the spiral</span></div><div><small>4</small><b>Seven shadows</b><span>Mocap-driven performances, each erased into sand</span></div><div><small>5</small><b>Finale</b><span>The last reach, the piano breaks, fade to white</span></div></div>
-<figure class="fig reveal"><video src="../assets/img/headspace/l05_strings.mp4" poster="../assets/img/headspace/l05_strings_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>Guitar bridge.</b> Mia walks the strings while a TV plays a memory, then breaks up into static. Steps on a string trigger its pitch.</figcaption></figure>
-
-<h3>From impossible stairs to a spiral</h3>
-<p>The first version was a Penrose staircase of piano keys (see the prototype further down). It only worked from one camera, so after a team vote the level moved to a spiral: real piano keys fanned into a helix, black keys on the outer edge and raised above the whites. Three turns are playable, and three more continue above and below, so neither end of the staircase is ever visible.</p>
-<p>Below the landing the white keys stretch inward until they meet at the axis, so looking down the well during the fall shows a closed sunburst of keys instead of a bottomless hole. Only keys below the playable range change, so collision, key notes and the climb are untouched.</p>
-<p>Jumping was removed and invisible walls keep the player on the keys. Each step plays a piano note, and the octave rises with every shadow the player has finished.</p>
-
-<h3>The Alex event: one camera, no cuts</h3>
-<p>The level sequence originally cut between cameras, and its camera track kept snapping the view back to the intro shot. I replaced the cuts with one camera that the event Blueprint moves every frame: it starts exactly at the player camera, pulls back behind Alex, cranes around to her face and slowly pushes in while she talks. Because the move ends where the fall camera begins, the snap is seamless too.</p>
-<figure class="fig reveal"><video src="../assets/img/headspace/l05_alex.mp4" poster="../assets/img/headspace/l05_alex_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>Alex event.</b> A single moving camera from the walker to Alex’s face. The strings stay still while she talks, then tremble and snap.</figcaption></figure>
-<div class="code-list"><div><b>Look-at blend</b><p>Rotation blends from the walker’s look point to Alex’s head, so there is no roll and no snap.</p></div><div><b>Giant Alex kept clear</b><p>Instead of re-keying the performance, the whole actor is pushed back during her lunge, timed on the sequence’s own clock so it stays in sync at any frame rate.</p></div><div><b>Strings under tension</b><p>The strings are muted while Alex talks, then strain with a cubic build-up for three seconds before they snap. Mia’s body sways with the string she stands on.</p></div><div><b>Guitar brighter than piano</b><p>An unbound post-process volume brightens the guitar and fades out over the drop, so the piano below reads darker.</p></div></div>
-
-<h3>The fall</h3>
-<p>The fall is scripted from the snap to the landing by one director Blueprint. A straight drop onto the first step was not possible, because the turn above the landing roofs it and those keys are gameplay keys. The path therefore drifts very slowly toward the landing angle, stays under five degrees from vertical over the long drop, and eases under the roof key in the last fifteen metres.</p>
-<figure class="fig reveal"><video src="../assets/img/headspace/l05_fall.mp4" poster="../assets/img/headspace/l05_fall_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>The fall.</b> Mia drops down the centre of the spiral, where the keys close into a floor below the landing. Top-down rig, then a landing orbit that ends on the gameplay camera.</figcaption></figure>
-<div class="code-wrap full reveal"><div class="code-bar"><b>Fall director</b><span>Blueprint functions · one clock for body, camera, light and sound</span></div><pre class="code">// BP_GuitarPiano_FallDirector · FallPerform (summary of the scripted drop)
-// One director drives body, camera, lighting and audio from the same clock.
-
-FpTick       : fall speed -170 -&gt; -900 uu/s, three downward yanks, slow-mo 0.3
-FpPoseTick   : reach for the strings, grasp and miss, give up, brace for landing
-FpCamTick    : rig A (low, looking up at the strings) -&gt; rig B (top-down, FOV 38)
-               -&gt; landing orbit: inside the well -&gt; Mia&#x27;s gameplay camera
-UpdateGuitarLight : post-process weight = smoothstep(player Z over the drop)
-FpAudio      : Shepard-tone fall bed; volume and pitch follow |speed|
-               touchdown -&gt; landing thump, bed fades over 1.8 s, hand over control
-</pre></div>
-<div class="code-list"><div><b>Body</b><p>A hidden copy of the player mesh is posed procedurally: a reach and grasp, a weaker second try, surrender, then a brace before the touchdown, with a short cushioning crouch on landing.</p></div><div><b>Camera</b><p>A low rig looking up at the strings, a top-down rig for the long drop, then an orbit from inside the well to Mia’s gameplay camera, checked against every key turn for clipping.</p></div><div><b>Lighting</b><p>The hidden guitar parts keep casting their shadow, so the spiral does not suddenly brighten when the guitar disappears.</p></div><div><b>Audio</b><p>A looping Shepard-tone scale that never bottoms out; its pitch and volume follow the fall speed. Wwise plays the final cue when it is available, Unreal audio otherwise.</p></div></div>
-
-<h3>Seven shadow memories</h3>
-<p>Each shadow is a memory of Alex, performed from motion capture (see the next section) and played back on a poseable mesh. When the player touches it, it erodes into sand while the line of dialogue finishes.</p>
-<div class="gallery g2 reveal"><figure><video src="../assets/img/headspace/l05_shadow.mp4" poster="../assets/img/headspace/l05_shadow_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption>A shadow performs on the stairs; foot IK keeps its feet on the keys.</figcaption></figure><figure><video src="../assets/img/headspace/l05_shadow_stay.mp4" poster="../assets/img/headspace/l05_shadow_stay_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption>"Stay": touched, the shadow erodes into sand from the feet up.</figcaption></figure></div>
-<div class="code-list"><div><b>Playback</b><p>Every frame, the shadow Blueprint reads 15 bone rotations and the pelvis position from a CurveTable and sets them on a poseable mesh. No animation Blueprint is involved, so new takes are a data import.</p></div><div><b>Fitting to the stairs</b><p>The body is raised or lowered so the lowest foot or knee rests on the key below it, and foot IK eases off between 2.5 and 4 cm of foot height instead of letting go at once.</p></div><div><b>Sand dissolve</b><p>M_L05_SandDissolve: 3D noise stretched into horizontal strands, a front that sweeps from the feet and the downwind side, and a world-position smear along the camera’s horizontal axis.</p></div><div><b>Data cleanup</b><p>A one-key pop in a leg raise came from the dance data, not the IK. I scanned all 651 curve rows for the same kind of jump and smoothed the only one I found.</p></div></div>
-
-<h3>Finale</h3>
-<p>After the last shadow, Mia holds her reach while the shadow erodes, then lowers her hand as the camera pulls back. The shake builds for about eight seconds, the piano breaks at 8.6 s, and the level fades to white. Its end flag tells the level flow to open the next map, which starts from white.</p>
-<div class="gallery g2 reveal"><figure><video src="../assets/img/headspace/l05_reach.mp4" poster="../assets/img/headspace/l05_reach_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption>The final touch. The forearm twist bones blend between elbow and hand, so the reaching wrist never looks reversed.</figcaption></figure><figure><video src="../assets/img/headspace/l05_finale.mp4" poster="../assets/img/headspace/l05_finale_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption>The spiral breaks apart and the level fades to white.</figcaption></figure></div>
-<h3>Audio: Wwise first, Unreal as fallback</h3>
-<p>The audio engineer owns the Wwise project. On the Unreal side I wired every Level 5 moment on the audio master list to its Wwise event, and kept the previous Unreal sound as a fallback that plays only when Wwise does not start the event. Footsteps on a string set the string switch and a pitch parameter from the position along it; piano keys raise their octave with each finished shadow.</p>
-<p class="note">Voice lines in the clips are temporary placeholders generated for timing, labelled on screen, and are being replaced by recorded dialogue.</p>
-
-</section>
-<section class="p-sec" id="mocap"><h2><span class="n">03</span>Animation · Phone-video mocap</h2>
-
-<p>The shadow performances had to exist before the motion-capture session was booked. I built a pipeline that turns rehearsal footage filmed on an iPhone into animation on the Unreal mannequin skeleton, so the level could be timed, played and reviewed weeks earlier. The results also served as a reference for the formal capture.</p>
-<figure class="fig reveal"><img src="../assets/img/headspace/mocap_landmarks.jpg" alt="<b>Step 1.</b> 33 body landmarks per frame from Google MediaPipe Pose Landmarker (heavy model), run locally on the rehearsal video." width="1000" height="1000" loading="lazy"><figcaption><b>Step 1.</b> 33 body landmarks per frame from Google MediaPipe Pose Landmarker (heavy model), run locally on the rehearsal video.</figcaption></figure>
-<ol class="steps"><li><b>Track.</b> The video is cropped to the performance area and fed to the pose model frame by frame in video mode, so each frame is tracked from the previous one. Frames where the actor is lost are marked and filled later.</li><li><b>Rebuild the skeleton.</b> Gaps are interpolated, a 0.1 s Gaussian filter removes jitter, axes and units are converted to Unreal’s, and the take is turned to face the player and scaled to the mannequin’s leg length.</li><li><b>Retarget.</b> 15 mannequin bones are rotated from their rest direction to the direction of the matching limb in the video, then the body is grounded so the lowest foot or knee touches the floor.</li><li><b>Refine.</b> Motions that did not read well in game were rebuilt as readable keyframe poses on the same skeleton and passed through the same solver, so tracked and authored shots share one format.</li><li><b>Export.</b> One CSV with six direction rows per bone plus the pelvis position, 651 curves for seven shadows, imported as a CurveTable that the shadow Blueprint plays every frame.</li></ol>
-<div class="gallery g2  reveal" style="--ar:1320/715"><figure><img src="../assets/img/headspace/mocap_raw_vs_refined.jpg" alt="Raw capture (a half-kneel on a stool) vs. the refined pose (a true kneel on the key)" width="1320" height="715" loading="lazy"><figcaption>Raw capture (a half-kneel on a stool) vs. the refined pose (a true kneel on the key)</figcaption></figure><figure><img src="../assets/img/headspace/mocap_retarget.jpg" alt="Retargeted to the mannequin: 15 bones, grounded, facing the player" width="1320" height="715" loading="lazy"><figcaption>Retargeted to the mannequin: 15 bones, grounded, facing the player</figcaption></figure></div>
-<div class="gallery g2  reveal" style="--ar:2/1"><figure><img src="../assets/img/headspace/mocap_curves.jpg" alt="A few of the 651 curve rows for one shot" width="1320" height="605" loading="lazy"><figcaption>A few of the 651 curve rows for one shot</figcaption></figure><figure><img src="../assets/img/headspace/mocap_shadows_ingame.jpg" alt="The result in engine: shadows performing on the piano" width="1600" height="762" loading="lazy"><figcaption>The result in engine: shadows performing on the piano</figcaption></figure></div>
-<h3>Moving to the formal capture</h3>
-<p>For the suit-capture session I wrote a mocap request sheet with a description and a sketch for every motion. The selected takes replaced the phone-video data on the same skeleton, so the shadow Blueprint played them unchanged. I then aligned the shadow silhouette with Mia&#8217;s MetaHuman, smoothed the captured motion, and re-timed the placeholder voice lines to the performances.</p>
-
-</section>
-<section class="p-sec" id="characters"><h2><span class="n">04</span>Characters · MetaHumans & outfits</h2>
-
-<p>When the formal Mia MetaHuman arrived, every level still used a stand-in. Each level also has its own pawn, controls and walking speed, set by its owner. I needed to put Mia in every level without editing anyone&#8217;s player setup.</p>
-<h3>One master character for every level</h3>
-<div class="code-list"><div><b>Master asset</b><p>BP_MC_Mia is only the visible character: no controls, camera or movement of its own. Swapping the character later means changing this one asset or one class path in the level flow.</p></div><div><b>Retargeting</b><p>In levels with their own pawn, the level flow spawns Mia on the pawn and hides its mannequin. An IK retargeter (mannequin to Mia) copies the animation, so she moves on her own skeleton and proportions.</p></div><div><b>Placed characters</b><p>In the title and final scenes, Mia is placed at the stand-in’s transform with the same face-capture settings and the component our engineer’s code looks for.</p></div><div><b>Outfit at distance</b><p>The outfit broke (bare leg, spiking sleeves) when the body switched to a lower level of detail, so body and outfit stay at full detail while face and hair still reduce.</p></div></div>
-<figure class="fig reveal"><img src="../assets/img/headspace/mia_ingame_title.jpg" alt="<b>Mia in the build.</b> The formal MetaHuman in her finished outfit on the title screen: the same master character that plays every level." width="1280" height="720" loading="lazy"><figcaption><b>Mia in the build.</b> The formal MetaHuman in her finished outfit on the title screen: the same master character that plays every level.</figcaption></figure>
-<h3>Outfits in Marvelous Designer</h3>
-<p>I designed both outfits in Marvelous Designer with proper patterns and sewing, so collars, cuffs and hems are part of each garment rather than separate meshes. Blender was used for retopology, accessories and clean-up, and each outfit was checked in engine in the poses the story needs.</p>
-<div class="gallery g2 reveal"><figure><video src="../assets/img/headspace/mia_outfit_turntable.mp4" poster="../assets/img/headspace/mia_outfit_turntable_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption><b>Mia, the guitarist.</b> Denim bib overalls over a ribbed henley, with boots.</figcaption></figure><figure><video src="../assets/img/headspace/alex_outfit_turntable.mp4" poster="../assets/img/headspace/alex_outfit_turntable_poster.jpg" autoplay muted loop playsinline preload="metadata" style="width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--rule-2);background:var(--plate)"></video><figcaption><b>Alex, the pianist.</b> Button-up shirt with rolled sleeves, knit V-neck vest, pleated trousers with turn-ups, belt, watch and derby shoes.</figcaption></figure></div>
-<figure class="fig reveal"><img src="../assets/img/headspace/alex_outfit_poses.jpg" alt="<b>Pose testing.</b> Playing the piano is Alex’s key animation, so the outfit was reviewed seated and reaching, where belt and waist breaks are most visible." width="1600" height="1500" loading="lazy"><figcaption><b>Pose testing.</b> Playing the piano is Alex’s key animation, so the outfit was reviewed seated and reaching, where belt and waist breaks are most visible.</figcaption></figure>
-<div class="code-list"><div><b>Garment collisions</b><p>Clipping between garments is solved with patterns, layering and collision settings in Marvelous Designer, not hidden with body masking.</p></div><div><b>Body masking</b><p>A reusable mask hides the body under the clothes in engine, built so the same setup can be applied to both characters.</p></div><div><b>Engine checks</b><p>Animations retargeted to the final MetaHumans, with foot placement corrected on the guitar strings and seated poses checked for mesh clipping.</p></div></div>
-
-</section>
-<section class="p-sec" id="tools"><h2><span class="n">05</span>Tools · Performance & QA</h2>
-
-<p>We target ordinary Windows laptops, and most of the team are artists and designers rather than programmers. I wrote editor plugins that answer two everyday questions without reading profiler output: will this run on our laptops, and how do I test the part of the level I just changed?</p>
-<div class="toolbox reveal">
-<span class="toolbox-tag">C++ editor plugin</span>
-<h3>Perf Checker</h3>
-<p>Three ways to check performance, all judged against the same device tiers. The plugin is editor-only and never packaged into the game. Budgets live in project settings, so the team can change them without a rebuild.</p>
-<div class="code-list"><div><b>Asset Audit</b><p>Scans a folder and gives every texture, mesh, material and Niagara system a status, the reason and the exact setting to fix. Also on the folder right-click menu.</p></div><div><b>Play with Profiler</b><p>Plays the level as a real game with a live panel beside it: frame time, what limits the frame, video memory, draw calls and triangles. Every session is saved with a plain-language summary.</p></div><div><b>Game Build PerfCheck</b><p>Opens every level of the build in turn, audits everything it uses, measures its start view and writes a report with marked screenshots.</p></div></div>
-<figure class="fig reveal"><img src="../assets/img/headspace/perf_asset_audit.jpg" alt="<b>Asset Audit.</b> Each flagged asset with its key numbers, the reason it is flagged and how to fix it." width="1577" height="820" loading="lazy"><figcaption><b>Asset Audit.</b> Each flagged asset with its key numbers, the reason it is flagged and how to fix it.</figcaption></figure>
-<div class="split"><div><p><b>Play with Profiler</b> runs the level as a real game and docks a live panel beside the game window. It reads the numbers as you play, so anyone can see whether the frame is on budget and what is holding it back.</p>
-<p>F8 marks a slow moment, and closing the game window saves a plain-language summary of the session.</p></div><figure class="fig reveal"><img src="../assets/img/headspace/perf_play_profile.jpg" alt="The live panel during a play session." width="644" height="698" loading="lazy"><figcaption>The live panel during a play session.</figcaption></figure></div>
-<h3>Device tiers</h3>
-<p>The tiers come from current hardware data: a laptop RTX 4060 is the single most used GPU on Steam, 8 GB is the common laptop limit, and the low tier has to run on integrated graphics.</p>
-<div class="ptable-wrap reveal"><table class="ptable"><thead><tr><th>Tier</th><th>Example laptop GPUs</th><th style="text-align:right">VRAM budget</th><th style="text-align:right">Target</th></tr></thead><tbody>
-<tr><td class="p">Low</td><td class="d">Integrated Radeon 780M / Arc 140V, RTX 3050 Laptop</td><td class="v">3 GB</td><td class="v">30 fps</td></tr>
-<tr><td class="p">Mid</td><td class="d">RTX 4050 / 4060 / 5060 Laptop</td><td class="v">5 GB</td><td class="v">60 fps</td></tr>
-<tr><td class="p">High</td><td class="d">RTX 5070 Ti / 5080 Laptop</td><td class="v">9 GB</td><td class="v">60 fps</td></tr>
-</tbody></table></div>
-<h3>Game Build PerfCheck</h3>
-<p>Before each test build I run one check over every map in the build. It compares the maps with the packaging list, audits the full dependency tree of each level, measures 90 frames of its start view at the tier&#8217;s scalability, and circles the riskiest assets on a screenshot.</p>
-<figure class="fig reveal"><img src="../assets/img/headspace/perf_l05_marked.jpg" alt="<b>Marked start view.</b> Numbered rings show the riskiest placed assets; the numbers match the ranked CSV for the level." width="1273" height="700" loading="lazy"><figcaption><b>Marked start view.</b> Numbered rings show the riskiest placed assets; the numbers match the ranked CSV for the level.</figcaption></figure>
-<p>From the 12/9 report I prepared an engineering meeting. Instead of a list of problems per level, it groups them into six batch fixes that each clear the same flag in several levels in one pass, and leaves only three items for level owners.</p>
-<figure class="fig reveal"><img src="../assets/img/headspace/perf_meeting_batches.jpg" alt="<b>Batch plan.</b> Six passes (textures, meshes, Niagara effect types, a shared screen material, one player setup and prototype cleanup) clear most flags across seven levels." width="1600" height="900" loading="lazy"><figcaption><b>Batch plan.</b> Six passes (textures, meshes, Niagara effect types, a shared screen material, one player setup and prototype cleanup) clear most flags across seven levels.</figcaption></figure>
-</div>
-
-<div class="toolbox reveal">
-<span class="toolbox-tag">C++ editor plugin</span>
-<h3>QA Start Points</h3>
-<p>Lets anyone start Play from any step of a level instead of from the beginning, with every earlier step counted as done. It only affects Play-in-Editor, and only while QA mode is on, so it never changes a teammate&#8217;s Play button.</p>
-<div class="code-list"><div><b>Three ways to add checkpoints</b><p>Add one at the camera or at a selected actor, auto-scan the level for player starts and triggers, or press Ctrl+Shift+C during Play to record the spot where the player stands.</p></div><div><b>Skipping earlier steps</b><p>Level Blueprints listen for a QA start through an interface, or branch on Is QA Start At Or After with a checkpoint label.</p></div><div><b>Team rollout</b><p>A guide document and an annotated tutorial video, with Level 5 set up as the reference example.</p></div></div>
-</div>
-<p>All C++ plugins open through one launcher script, OpenHeadspace.bat, which rebuilds only the plugin code that changed before starting the editor, so artists never need to open an IDE.</p>
-
-</section>
-<section class="p-sec" id="streaming"><h2><span class="n">06</span>Pipeline · Level streaming & builds</h2>
-
-<p>Seven levels made by different owners, each with its own game mode, player and lighting, had to play as one game. I wrote Level Flow, a C++ game-instance subsystem that keeps the level order and every transition in one place, without placing anything in the maps or saving into anyone&#8217;s Blueprints.</p>
-<div class="flow reveal"><div><small>L01</small><b>Smile Gate</b><span>Title; its zoom ends in black on Mia’s eye</span></div><div><small>L02</small><b>Tear Pathway</b><span>Walk into the eye; it blinks shut</span></div><div><small>L03</small><b>Optic Nerve</b><span>Eyelids open in the tunnel</span></div><div><small>L04</small><b>Hatred Wall</b><span>The Mia screen shatters</span></div><div><small>CS1</small><b>Cutscene</b><span>Full-screen video</span></div><div><small>L05</small><b>Guitar Piano</b><span>Ends on white</span></div><div><small>L06 – L07</small><b>Act 3</b><span>White fade in, the final scene</span></div></div>
-<div class="code-list"><div><b>One level table</b><p>The order, fades and end point of every level are defined in one place; changing a transition is one line.</p></div><div><b>Exits redirected at load</b><p>Levels that open the next map themselves are pointed at the right map by reflection when they load, so an outdated path saved in a Blueprint or config cannot skip a level.</p></div><div><b>End points</b><p>Levels without an ending get one from the flow: a flag it watches, an event, a timer or a placeholder button.</p></div><div><b>Cutscenes</b><p>Cutscenes play as full-screen video with their own sound and a skip button, packaged as loose files and falling back to a card if a file is missing.</p></div><div><b>Built game</b><p>Every level is locked to 16:9, the maps are listed for packaging in play order, and old map paths still load through redirects.</p></div><div><b>Testing</b><p>Console commands list the order and jump to any level by number or name, so testers can check a single transition in seconds.</p></div></div>
-<h3>Builds and documentation</h3>
-<p>For every test build I packaged the game, recorded a full playthrough, and wrote level streaming notes for the level owners: what changed in their level, what to check, and working rules such as checking out maps before editing and testing a level by arriving from the previous one. Each round gets its own document, covering only what is new.</p>
-<div class="code-list"><div><b>10/22 build</b><p>First full playthrough: maps renamed and moved into one folder, the level flow, placeholder cutscenes.</p></div><div><b>11/18 build</b><p>Prototype assets moved out of shipping levels, the first Game Build PerfCheck, the new spiral in Level 5.</p></div><div><b>12/9 build</b><p>Lead engineer for the build freeze: formal Mia in every level, Wwise-first audio with Unreal fallback, timing and loudness pass, temporary cutscene videos.</p></div></div>
-
-</section>
-<section class="p-sec" id="materials"><h2><span class="n">07</span>Material · Tear path</h2>
-
-<p>I keep shader logic in a <strong>master material</strong> and expose visual controls through instances. The tear path also uses mesh data prepared by an editor tool, so designers can change its shape without rebuilding the material setup.</p>
-<p>The tears needed to remain recognisable at different viewing distances, run downhill, bead on the steep cheek, fall off the edge as a waterfall and ripple when the player steps in them, all without a fluid simulation.</p>
-<figure class="fig reveal"><video src="../assets/img/headspace/tearpath_walk.mp4" poster="../assets/img/headspace/tearpath_walk_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>In engine: walking the tear path. Each footstep leaves a ring; the flow runs downhill and highlights slide along the stream.</figcaption></figure>
-<div class="gallery g3  reveal" style="--ar:16/9"><figure><img src="../assets/img/headspace/tearpath_cheek.jpg" alt="Steep cheek: stretched flow waves and sliding beads" width="1600" height="900" loading="lazy"><figcaption>Steep cheek: stretched flow waves and sliding beads</figcaption></figure><figure><img src="../assets/img/headspace/tearpath_waterfall.jpg" alt="The waterfall where the path drops off the edge" width="1672" height="941" loading="lazy"><figcaption>The waterfall where the path drops off the edge</figcaption></figure><figure><img src="../assets/img/headspace/tearpath_preview.jpg" alt="Silhouette line where water meets the bank" width="1600" height="900" loading="lazy"><figcaption>Silhouette line where water meets the bank</figcaption></figure></div>
-<h3>The master material</h3>
-<p><code>M_TearPath_Tear</code> is a translucent <strong>Substrate</strong> slab using coloured transmittance: light passing through deep water picks up a red tint, thin water stays clear. The graph is built from nine small HLSL custom nodes, one per physical property, so each part can be read, tested and reused on its own. Read left to right:</p>
-<div class="mgraph reveal"><div class="col"><small>Inputs</small><div class="mnode "><b>TexCoord 0 · 1</b><span>flow × speed · depth, steepness</span></div><div class="mnode fn"><b>TearFilm_<wbr>Masks</b><span>UV2/UV3 → drip, shore, waterfall, progress</span></div><div class="mnode "><b>MPC Contact0–3</b><span>footstep XYZ + time, ContactClock</span></div><div class="mnode "><b>WorldPosition · Time</b><span>pattern space and animation</span></div><div class="mnode "><b>SceneDepth · PixelDepth</b><span>water-to-bank contact</span></div></div><div class="col"><small>Surface</small><div class="mnode fn"><b>TearFilm_<wbr>Waves</b><span>flow waves, beads, ripples, drips → gradient, ring energy, bead mask</span></div><div class="mnode fn"><b>TearFilm_<wbr>NormalWS</b><span>gradient → world normal; vertical on the waterfall</span></div><div class="mnode fn"><b>TearFilm_<wbr>Roughness</b><span>deep vs. edge roughness, beads glossier</span></div><div class="mnode fn"><b>TearFilm_<wbr>Transmittance</b><span>tint grows with depth</span></div></div><div class="col"><small>Coverage & edge</small><div class="mnode fn"><b>TearFilm_<wbr>Coverage</b><span>depth fade × Opacity, plus ripples and beads</span></div><div class="mnode fn"><b>TearFilm_<wbr>SilhouetteBand</b><span>shore band + depth-based contact rim</span></div><div class="mnode sw"><b>ShowSilhouette</b><span>static switch, the only compile</span></div><div class="mnode fn"><b>TearFilm_<wbr>CoverageWithSilhouette</b><span>final weight, soft at intersections</span></div><div class="mnode fn"><b>TearFilm_<wbr>RefractionByCoverage</b><span>IOR fades to 1 where thin</span></div></div><div class="col"><small>Substrate output</small><div class="mnode out"><b>TransmittanceToMFP</b><span>tint → mean free path</span></div><div class="mnode out"><b>Slab BSDF</b><span>normal, roughness, MFP, milky scatter</span></div><div class="mnode out"><b>Substrate Weight</b><span>slab × coverage</span></div><div class="mnode out"><b>Front Material · Refraction</b><span>translucent coloured transmittance</span></div></div></div>
-<div class="code-wrap full reveal"><div class="code-bar"><b>TearFilm shader</b><span>HLSL · custom nodes</span></div><pre class="code">// TearFilm_Waves (excerpt). One custom node:
-// returns float4(dh/dx, dh/dy, ring energy, bead mask)
-
-// soft expanding ring: height + radial derivative, fading with age
-float2 ring(float r, float age, float spd, float lam, float life) {
-  if (age &lt;= 0.0 || age &gt;= life) return float2(0, 0);
-  float front = spd * age;   float w = lam * (0.8 + 0.9 * age);
-  float x = r - front;       float env = exp(-(x * x) / (w * w));
-  float a = 1.0 - age / life;  a *= a;
-  a *= 1.0 / (1.0 + front * 0.035) * smoothstep(0.0, 0.025, age);
-  float k = 6.2831853 / lam; float s = sin(k * x); float c = cos(k * x);
-  return float2(env * s * a,
-                (env * k * c + s * env * (-2.0 * x / (w * w))) * a);
-}
-
-// 1) two-phase flow map: two copies of the wave field,
-//    offset by half a cycle and cross-faded, so it never smears
-float ph0 = frac(Tm / FlowCycle);  float ph1 = frac(Tm / FlowCycle + 0.5);
-float w0  = 1.0 - abs(1.0 - 2.0 * ph0);
-float2 vel = dir * spd * FlowSpeed;             // dir, spd from UV0
-
-// 3) footstep ripples from the parameter collection,
-//    only on the path, never on the waterfall
-float4 cs[4] = { C0, C1, C2, C3 };
-for (int i = 0; i &lt; 4; i++) {
-  float  age = CC - cs[i].w;
-  float2 dv  = RealP.xy - cs[i].xy;  float r = length(dv) + 0.001;
-  float  zk  = (1.0 - smoothstep(12.0, 28.0, abs(RealP.z - cs[i].z)))
-             * (1.0 - VC.b);
-  float2 rw  = ring(r, age, RippleSpeed, RippleWavelength, RippleLife);
-  g += (dv / r) * rw.y * RippleHeight * zk;
-}
-
-// TearFilm_Transmittance: shallow stays clear, deep takes the tint
-float d = UV1.x * 10.0;
-return lerp(float3(1, 1, 1), Tint, saturate(d / TintDepth));
-
-// TearFilm_RefractionByCoverage: no distortion where there is no water
-return lerp(1.0, IOR, saturate(Cov * 2.0));
-</pre></div>
-<h3>Designing the parameters</h3>
-<p>I grouped the controls by task, such as colour, flow and footstep response. Where applicable, values use centimetres and seconds. The table compares the master defaults with the red material instance used in the game:</p>
-<div class="ptable-wrap reveal"><table class="ptable"><thead><tr><th>Parameter</th><th style="text-align:right">Master</th><th style="text-align:right">MI_Red</th><th>What it does</th></tr></thead><tbody><tr class="g"><td colspan="4">1 · Flow</td></tr><tr><td class="p">FlowSpeed</td><td class="v">16</td><td class="v mi">38</td><td class="d">How fast the surface pattern travels along the path (cm/s)</td></tr><tr><td class="p">FlowCycle</td><td class="v">3</td><td class="v mi">2.2</td><td class="d">Length of one flow-map loop (s); 2–4 avoids pulsing and smearing</td></tr><tr><td class="p">FlowTiling</td><td class="v">38</td><td class="v mi same">38</td><td class="d">Size of the wave pattern (cm)</td></tr><tr><td class="p">Stretch</td><td class="v">0.42</td><td class="v mi">0.30</td><td class="d">Elongation along the flow; lower = longer streaks</td></tr><tr class="key"><td class="p">FlowHeight</td><td class="v">0.9</td><td class="v mi">1.1</td><td class="d">Strength of the flow waves: calm vs. lively</td></tr><tr><td class="p">FallBoost</td><td class="v">1.5</td><td class="v mi same">1.5</td><td class="d">Extra wave strength on steep sections</td></tr><tr><td class="p">NormalStrength</td><td class="v">12</td><td class="v mi">6</td><td class="d">Overall bumpiness; lower = glassier</td></tr><tr class="g"><td colspan="4">2 · Tear Beads</td></tr><tr><td class="p">BeadSpacing</td><td class="v">34</td><td class="v mi same">34</td><td class="d">Spacing of bead lanes (cm)</td></tr><tr><td class="p">BeadSpeed</td><td class="v">28</td><td class="v mi same">28</td><td class="d">Slide speed (cm/s), randomised per lane</td></tr><tr class="key"><td class="p">BeadDensity</td><td class="v">0.45</td><td class="v mi">0.12</td><td class="d">Fraction of slots holding a bead; 0 = none</td></tr><tr><td class="p">BeadSize</td><td class="v">2.4</td><td class="v mi same">2.4</td><td class="d">Bead radius (cm)</td></tr><tr><td class="p">BeadHeight</td><td class="v">0.10</td><td class="v mi">0.035</td><td class="d">Bead bump strength</td></tr><tr class="g"><td colspan="4">3 · Ripples</td></tr><tr><td class="p">RippleSpeed</td><td class="v">16</td><td class="v mi">22</td><td class="d">Ring expansion (cm/s)</td></tr><tr><td class="p">RippleWavelength</td><td class="v">7</td><td class="v mi">6</td><td class="d">Ring spacing (cm)</td></tr><tr><td class="p">RippleLife</td><td class="v">4</td><td class="v mi">0.8</td><td class="d">How long a ring lasts (s)</td></tr><tr class="key"><td class="p">RippleHeight</td><td class="v">0.04</td><td class="v mi">0.14</td><td class="d">Footstep visibility</td></tr><tr class="g"><td colspan="4">4 · Ambient Drops</td></tr><tr><td class="p">DripCell</td><td class="v">110</td><td class="v mi same">110</td><td class="d">Grid size for drop placement (cm)</td></tr><tr><td class="p">DripInterval</td><td class="v">6.5</td><td class="v mi same">6.5</td><td class="d">Average seconds between drops per cell</td></tr><tr class="key"><td class="p">DripDensity</td><td class="v">0.35</td><td class="v mi">0.15</td><td class="d">Fraction of cells that drip; 0 = off</td></tr><tr><td class="p">DripHeight</td><td class="v">0.03</td><td class="v mi">0.012</td><td class="d">Drop-ring strength</td></tr><tr class="g"><td colspan="4">5 · Look</td></tr><tr class="key"><td class="p">Opacity</td><td class="v">0.85</td><td class="v mi">0.5</td><td class="d">Base coverage of the film: transparency</td></tr><tr class="key"><td class="p">Tint</td><td class="v">0.93 0.86 0.84</td><td class="v mi">0.95 0.72 0.72</td><td class="d">Colour light takes on through the water: redness</td></tr><tr><td class="p">TintDepth</td><td class="v">12</td><td class="v mi same">12</td><td class="d">Depth (cm) where Tint reaches full strength</td></tr><tr><td class="p">MilkyScatter</td><td class="v">0.018 0.013 0.012</td><td class="v mi">0.30 0.07 0.07</td><td class="d">Diffuse body colour; brighter = milkier</td></tr><tr><td class="p">Clarity</td><td class="v">12</td><td class="v mi">1</td><td class="d">Scattering distance scale; lower = denser</td></tr><tr><td class="p">EdgeFade</td><td class="v">1.2</td><td class="v mi same">1.2</td><td class="d">Softness toward shallow edges (≈ cm)</td></tr><tr><td class="p">Rough / EdgeRough</td><td class="v">0.035 / 0.12</td><td class="v mi same">0.035 / 0.12</td><td class="d">Deep-water vs. edge roughness</td></tr><tr><td class="p">IOR</td><td class="v">1.33</td><td class="v mi same">1.33</td><td class="d">Refraction; scales down automatically where the film is thin</td></tr><tr class="g"><td colspan="4">6 · Silhouette</td></tr><tr><td class="p">ShowSilhouette</td><td class="v">true</td><td class="v mi same">true</td><td class="d">Static switch: the only parameter that recompiles</td></tr><tr><td class="p">SilhouetteColor</td><td class="v">0.32 0.025 0.035</td><td class="v mi same">same</td><td class="d">Outline colour</td></tr><tr><td class="p">SilhouetteWidth</td><td class="v">0.14</td><td class="v mi">0.18</td><td class="d">Band width as a fraction of the half-width</td></tr><tr><td class="p">SilhouetteOpacity</td><td class="v">0.92</td><td class="v mi same">0.92</td><td class="d">Outline strength</td></tr></tbody></table></div>
-<figure class="fig reveal"><img src="../assets/img/headspace/mat_preview.jpg" alt="<b>MI_TearPath_Tear_Red</b> in the instance editor preview. Every change updates live with no recompile; the master stays untouched." width="888" height="661" loading="lazy"><figcaption><b>MI_TearPath_Tear_Red</b> in the instance editor preview. Every change updates live with no recompile; the master stays untouched.</figcaption></figure>
-<p>Rules that keep it safe for a team: tune only in the instance, never the master; make a new instance (<code>MI_TearPath_Tear_&lt;Variant&gt;</code>) for another room; refraction scales down automatically where the film is thin; velocity output stays off because the silhouette reads scene depth. I wrote a team guide with <em>quick recipes</em> (more see-through, redder, calmer, stronger footsteps) so the art director can get a look without opening the graph.</p>
-<h3>Data lives on the mesh</h3>
-<p>The tear meshes store flow and mask data in spare UV channels. This lets the same material support the path, waterfall and other prepared water meshes:</p>
-<div class="code-list"><div><code>UV0</code><p>Flow direction × speed (world XY). Drives a two-phase flow map, so the pattern always runs downhill.</p></div><div><code>UV1.x · UV1.y</code><p>Water depth and steepness. Depth controls coverage, tint and roughness; steepness switches on beads and extra wave strength.</p></div><div><code>UV2.x · UV2.y</code><p>Shore mask and waterfall mask. Shore drives the soft edge and the silhouette; waterfall turns flow vertical and fades the lower lip.</p></div><div><code>UV3.x · UV3.y</code><p>Drip mask and waterfall progress, for ambient drops and the bottom fade.</p></div><div><code>MPC_TearPath_Interaction</code><p>Contact0–3 = XYZ + time, written by the Blueprint when a foot touches water. The material draws up to four expanding rings.</p></div></div>
-<div class="toolbox reveal">
-<span class="toolbox-tag">Tools in engine</span>
-<h3>Headspace Tools: the plugin that produces the data</h3>
-<p>I wrote <strong>Headspace Tools</strong> to prepare the mesh data in Unreal. The project plugin adds a <em>Tear Path</em> section to the Tools and actor context menus, using Unreal&#8217;s Python scripting and <strong>Geometry Script</strong>. It is distributed with the project through Perforce.</p>
-<div class="code-list"><div><code>HeadspaceTools.uplugin</code><p>Declares the dependencies (PythonScriptPlugin, GeometryScripting) so the editor enables them automatically.</p></div><div><code>Content/Python/init_unreal.py</code><p>Runs on editor start-up and registers the menus.</p></div><div><code>Content/Python/tearpath_tools.py</code><p>The two tools. Each menu click reloads the module, so fixes reach the team without restarting the editor.</p></div></div>
-<div class="code-wrap full reveal"><div class="code-bar"><b>Menu registration</b><span>Python · tearpath_tools.py</span></div><pre class="code"># init_unreal.py runs automatically from the plugin&#x27;s Content/Python
-import tearpath_tools
-tearpath_tools.register_menus()
-
-# tearpath_tools.py: each click reloads the module, so fixes land live
-_CMD = (&quot;import importlib, tearpath_tools; &quot;
-        &quot;importlib.reload(tearpath_tools); tearpath_tools.%s()&quot;)
-_ENTRIES = [
-    (&#x27;TearPathBuild&#x27;, &#x27;Build Tear Path From Spline&#x27;,
-     &#x27;Select BP_TearPath_Tears, then click...&#x27;, &#x27;build_selected&#x27;),
-    (&#x27;TearPathBake&#x27;,  &#x27;Bake Tear Data Onto Mesh&#x27;,
-     &#x27;Select a Static Mesh Actor...&#x27;,           &#x27;bake_selected&#x27;),
-]
-
-def register_menus():
-    menus = unreal.ToolMenus.get()
-    for menu_name in (&#x27;LevelEditor.MainMenu.Tools&#x27;,
-                      &#x27;LevelEditor.ActorContextMenu&#x27;):
-        menu = menus.extend_menu(menu_name)
-        menu.add_section(&#x27;TearPath&#x27;, &#x27;Tear Path&#x27;)
-        for name, label, tip, fn in _ENTRIES:
-            e = unreal.ToolMenuEntry(
-                name=name, type=unreal.MultiBlockType.MENU_ENTRY)
-            e.set_label(label); e.set_tool_tip(tip)
-            e.set_string_command(
-                unreal.ToolMenuStringCommandType.PYTHON, &#x27;&#x27;, _CMD % fn)
-            menu.add_menu_entry(&#x27;TearPath&#x27;, e)
-    menus.refresh_all_widgets()
-</pre></div>
-<h3>Tool 1 · Build Tear Path From Spline</h3>
-<p>A level designer edits a spline (point scale Y = local width) and clicks once. In about ten seconds the tool:</p>
-<ol class="steps"><li><b>Samples the spline</b> every 10 cm and ray-casts each sample straight down onto the <em>uncarved</em> base ground through a BVH, so rebuilding never digs deeper.</li><li><b>Solves the water level</b> so it can only run downhill from the first point to the last: a point placed uphill just cuts a deeper channel.</li><li><b>Carves the ground</b> with a smooth-min into the channel and a smooth-max up into soft levees, then writes the bed mesh.</li><li><b>Builds the tear-film mesh</b> and writes flow, depth, steepness, shore, drip and waterfall data into UV0–UV3, then snaps the spline onto the new ground.</li></ol>
-<div class="code-wrap full reveal"><div class="code-bar"><b>Build Tear Path From Spline</b><span>Python · Geometry Script</span></div><pre class="code"># Build Tear Path From Spline (excerpt)
-
-# sample every 10 cm; point scale Y = local width
-pts = _sample_spline(spline, HW, 10.0)
-# always read the UNCARVED base ground, so a rebuild never digs deeper
-base_dm = _dm_from_static_mesh(base)
-bvh = base_dm.build_bvh_for_mesh()        # Geometry Script BVH
-
-def base_height(x, y):                    # ray straight down
-    lp = xf.inverse_transform_location(unreal.Vector(x, y, 0))
-    hit = base_dm.find_nearest_ray_intersection_with_mesh(
-        bvh, unreal.Vector(lp.x, lp.y, 1e5), down, qopt)
-    return xf.transform_location(hit.hit_position).z if hit.hit else None
-
-# water level: ground at the centre minus the groove, never climbing
-z = [g.bilinear(T, p[&#x27;x&#x27;], p[&#x27;y&#x27;]) - groove for p in pts]
-for k in range(1, len(z)):
-    z[k] = min(z[k], z[k - 1])            # uphill point = deeper cut
-
-# carve: smooth-min into the channel, smooth-max up into soft levees
-F = smax(smin(t, V, 40.0), lev, 14.0)
-
-# film mesh: every vertex carries the data the material reads
-uv0.append((tx * sp, ty * sp))                        # flow × speed
-uv1.append((clamp(depth / 10.0, -0.3, 1.0), fall))    # depth, steep
-uv2.append((clamp(1.0 - rw, 0.0, 1.0), 0.0))          # shore, fall
-uv3.append((drip, 0.0))                               # drip, progress
-</pre></div>
-<h3>Tool 2 · Bake Tear Data Onto Mesh</h3>
-<p>For water an artist models by hand (a pool, a puddle, a second waterfall), the second tool bakes the same data onto <em>any</em> static mesh, so the material works there too without anyone painting masks:</p>
-<ol class="steps"><li><b>Shore:</b> geodesic distance from every vertex to the open boundary, with Dijkstra over the mesh edges.</li><li><b>Depth:</b> a line trace down from each vertex to whatever is underneath, ignoring the water itself.</li><li><b>Flow and falls:</b> downhill direction from the vertex normal, blended toward an optional guide spline on flat ground; faces steeper than ~70° become waterfall.</li><li><b>Non-destructive:</b> writes a <code>*_TearBaked</code> copy and assigns the red instance; the original mesh is never touched.</li></ol>
-<div class="code-wrap full reveal"><div class="code-bar"><b>Bake Tear Data Onto Mesh</b><span>Python · editor scripting</span></div><pre class="code"># Bake Tear Data Onto Mesh (excerpt): any water mesh an artist models
-
-# 1. shore: geodesic distance to the open boundary (Dijkstra on edges)
-for (u, v), cnt in edges.items():
-    if cnt == 1:                          # used by one triangle = edge
-        for x in (u, v):
-            dist[x] = 0.0; heapq.heappush(heap, (0.0, x))
-while heap:
-    dcur, u = heapq.heappop(heap)
-    for v in nbr[u]:
-        nd = dcur + length(W[u] - W[v])
-        if nd &lt; dist[v]:
-            dist[v] = nd; heapq.heappush(heap, (nd, v))
-
-# 2. depth: trace down to whatever is underneath, ignoring the water
-hit = unreal.SystemLibrary.line_trace_single(
-    world, p + up * 0.5, p - up * 400.0, ..., ign, ...)
-
-# 3. flow: downhill from the normal; flat parts follow a guide spline
-sl  = hor / max(abs(nz), 0.05)                     # slope
-wgt = clamp((sl - 0.05) / 0.3, 0.0, 1.0)           # gravity vs spline
-fall.append(clamp((sl - 0.38) / 0.35, 0.0, 1.0))   # beads, FallBoost
-wf.append(clamp((0.45 - abs(nz)) / 0.2, 0.0, 1.0)) # &gt; ~70° = waterfall
-
-# 4. write a *_TearBaked copy (original untouched), assign the red MI
-</pre></div>
-</div>
-
-</section>
-<section class="p-sec" id="destruction"><h2><span class="n">08</span>Destruction system · Pipeline</h2>
-
-<p>Each act ends with a memory breaking apart. I chose to <strong>prepare the motion in Houdini and play it back as baked animation in Unreal</strong>, giving us control over timing without running the destruction simulation during gameplay.</p>
-<h3>Houdini Apprentice → Blender → Unreal</h3>
-<p>I work on a <strong>Houdini Apprentice</strong> licence, which can’t export the FBX or skinned animation Unreal normally takes from Houdini. Instead of paying for a licence the project doesn’t have, I built the export around what Apprentice <em>can</em> write and let Python and Blender do the rest:</p>
-<div class="flow reveal"><div><small>Houdini</small><b>Fracture & simulate</b><span>Every piece keeps a stable name; export the rest pieces as OBJ and each piece’s 4 × 4 transform per frame as JSON</span></div><div><small>Python</small><b>Build the rig</b><span>One root bone + one bone per piece, 100 % rigid weights, the frames as a skeletal animation, written as a skinned glTF</span></div><div><small>Check</small><b>Verify</b><span>Replay the skin from the file and compare with Houdini’s geometry; front-view contact sheets for the team</span></div><div><small>Blender</small><b>Bridge</b><span>Opens the skinned file, converts to FBX whenever Unreal’s glTF import misbehaves</span></div><div><small>Unreal</small><b>Play</b><span>Skeletal mesh + animation, swapped in for the intact mesh on the trigger</span></div></div>
-<p>The shared output, a <strong>skeletal mesh with one rigidly weighted bone per piece</strong>, groups pieces into a skeletal mesh and needs no destruction physics at runtime and can be triggered from any gameplay event. Before building anything I wrote a feasibility study deciding, per act, how much Houdini each one needed:</p>
-<div class="code-list"><div><code>Act 1 · Mia screen</code><p>Glass fracture with directed timing → baked skeletal animation. <b>Built.</b></p></div><div><code>Act 2 · Piano stair</code><p>Whole keys, choreographed collapse → baked skeletal animation, plus dissolve, lighting zone and per-step notes. <b>Built.</b></p></div><div><code>Act 3 · Many screens</code><p>Reuse Act 1 breakups with staggered timing → rigid-body VAT after a performance test. <b>In progress.</b></p></div></div>
-
-</section>
-<section class="p-sec" id="mia-screen"><h2><span class="n">09</span>Destruction · The breaking screen</h2>
-
-<p>An LED wall reads "MIA". Mia recognises herself, a hit lands on the <strong>I</strong>, cracks race outward and the screen collapses to the floor, opening onto the next memory. 64 shards, 120 frames at 24 fps. The challenge here was <strong>believable glass that still hits a story beat</strong>.</p>
-<figure class="fig reveal"><video src="../assets/img/headspace/mia_shatter.mp4" poster="../assets/img/headspace/mia_shatter_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>In Unreal 5.8, both showroom variants breaking at once: crack reveal and flicker, the impact on the “I”, Niagara sparks and glass dust, then the baked collapse. Left: pieces stay on the floor. Right: pieces sink away.</figcaption></figure>
-<h3>Houdini simulation and release timing</h3>
-<ol class="steps"><li><b>Prep.</b> Import the 160 × 90 cm panel, convert to metres, keep per-face UVs, weld it into a watertight slab so it can be cut.</li><li><b>Fracture.</b> RBD Material Fracture in glass mode: radial cracks from the centre of “MIA”, 64 flat panes.</li><li><b>Release wave.</b> Every shard starts frozen (<code>active = 0</code>). A wrangle gives each one a release time: 1.45 s + 1.6 s per metre from the impact, plus 0.12 s jitter, so the crack front travels outward.</li><li><b>Impact.</b> A hidden sphere punches through the “I” from behind at 1.45 s. A moving collider delivers the hit physically, because frozen shards lose any initial velocity.</li><li><b>Solve.</b> RBD Bullet Solver, 20 substeps, glass density 2500 kg/m³, bounce 0.3, friction 0.6, ground 1 m below the screen centre.</li></ol>
-<div class="code-list"><div><code>Keyframed shards looked fake</code><p>First version moved pieces with VEX. Replaced with the Bullet sim, keeping direction through timing only.</p></div><div><code>Glue didn't hold the panel</code><p>Glue binds pieces to each other, not to the world, so the panel fell as one. Switched to timed activation.</p></div><div><code>Shards exploded on frame 1</code><p>Bullet’s default 2 cm padding and hull shrink are more than half the 1 cm glass. Set both to 0.5 mm.</p></div><div><code>The housing ejected the glass</code><p>As a collider it became one convex hull around the glass. Removed it, so the whole screen falls.</p></div></div>
-<h3>Screen-specific export fixes</h3>
-<figure class="fig reveal"><img src="../assets/img/headspace/mia_verify.jpg" alt="<b>Frame-accurate check.</b> Front views rendered straight from the exported file at eight frames; every shard matches Houdini to within 0.001 mm." width="1800" height="717" loading="lazy"><figcaption><b>Frame-accurate check.</b> Front views rendered straight from the exported file at eight frames; every shard matches Houdini to within 0.001 mm.</figcaption></figure>
-<p>Two problems were particular to an image on glass: Houdini’s clockwise winding made the screen look inside-out after export, and the fracture’s edge noise slid the image up to 7 % along the cracks. The converter reverses the winding and re-projects front UVs from position, so the swap from intact to broken is seamless.</p>
-<h3>Material and VFX: one mask, four jobs</h3>
-<p>The crack mask is generated from the real shard outlines, so the cracks drawn on the intact screen are exactly where it later separates. <code>M_MiaScreen_LED</code> reads it in one custom HLSL node:</p>
-<div class="gallery g4  reveal" style="--ar:16/9"><figure><img src="../assets/img/headspace/mia_mask_r.jpg" alt="R · crack lines" width="700" height="394" loading="lazy"><figcaption>R · crack lines</figcaption></figure><figure><img src="../assets/img/headspace/mia_mask_g.jpg" alt="G · reveal order from the impact" width="700" height="394" loading="lazy"><figcaption>G · reveal order from the impact</figcaption></figure><figure><img src="../assets/img/headspace/mia_mask_b.jpg" alt="B · per-shard id" width="700" height="394" loading="lazy"><figcaption>B · per-shard id</figcaption></figure><figure><img src="../assets/img/headspace/mia_mask_a.jpg" alt="A · damage halo" width="700" height="394" loading="lazy"><figcaption>A · damage halo</figcaption></figure></div>
-<div class="flow reveal"><div><small>0 – 1.45 s</small><b>Cracks spread</b><span>CrackProgress 0 → 1.25, FlickerAmount 0 → 0.8 on the intact screen</span></div><div><small>1.45 s</small><b>Impact</b><span>Niagara: 40 electrical sparks, 220 tumbling glass chips, 2.5 s of glinting dust</span></div><div><small>1.45 – 2.95 s</small><b>Screen dies</b><span>ScreenPower fades 1 → 0.15 on the shards</span></div><div><small>1.45 – 5 s</small><b>Collapse</b><span>Baked sim plays; optional sink-and-hide variant</span></div></div>
-<p>The whole event runs from one Blueprint call, <code>StartShatter</code>, so design can trigger it from any gameplay moment. I built a showroom with both variants side by side so the team could compare and vote.</p>
-<h3>In the game</h3>
-<p>In Level 4 the shatter is triggered by the level&#8217;s reveal. A temporary cutscene video now plays on the LED glass first, and the screen breaks when the video ends, whatever its length. The light scattered in the fog fades to about 4% while the video plays, like a theatre dimming for a screen, and returns as the glass fractures.</p>
-
-</section>
-<section class="p-sec" id="piano"><h2><span class="n">10</span>Prototype · The impossible piano</h2>
-
-<p class="note">This October prototype led to the spiral piano in Level 5. The collapse, dissolve and per-step notes were carried over; the Penrose layout was replaced after a team vote.</p>
-<p>At the turn from Act 2 to Act 3, Mia climbs an inescapable staircase made of piano keys. Every step plays a note. When she reaches the top, her fear peaks and the whole structure bursts apart and dissolves into white: from darkness into nothingness. The challenge here was the opposite of the screen: <strong>a collapse that follows music and emotion, not gravity</strong>.</p>
-<div class="stat-row"><div><b>78</b><span>Whole keys: 52 white, 26 black</span></div><div><b>52</b><span>Steps, no landings</span></div><div><b>88</b><span>Piano notes, one per key</span></div><div><b>10 s</b><span>Event, peak at 4.3 s</span></div></div>
-
-
-<figure class="fig reveal"><video src="../assets/img/headspace/piano_collapse.mp4" poster="../assets/img/headspace/piano_collapse_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>Houdini flipbook from the one camera where the loop closes: melody, dread, a burst that starts at Mia with the black keys first, then drag slows the keys until they hang in the air.</figcaption></figure>
-
-<h3>Designing an impossible space you can walk on</h3>
-<div class="code-list"><div><code>Impossible loop</code><p>Four flights of 15 / 5 / 5 / 15 keys joined by three-key fan corners: 52 steps, no landings, no flat areas. Every step goes up, yet the loop closes on itself – but only from the presentation camera, a long lens (FOV 7.5) lined up with the closure gap.</p></div><div><code>Real keys</code><p>Real piano proportions and materials: ivory tops on wooden bodies, ebony black keys lying on top in the real C-based pattern, so the stair is literally a keyboard. Mood comes from lighting, not from the mesh colour.</p></div><div><code>Whole keys only</code><p>Keys never fragment; white and black keys break away as complete pieces. It reads clearer and keeps the cost low.</p></div><div><code>Built to scale</code><p>Modelled as oversized piano keys in Houdini (7 cm rise, 30 cm tread, 1.5 m long) and scaled 2.5× in Unreal, so each key is exactly one stair step for a 165 cm character.</p></div></div>
-
-<h3>Houdini: procedural build, choreographed motion</h3>
-<p>Everything lives in one geometry network. A Python SOP generates the loop (white keys with ivory tops and wood bodies, black keys on top), each key becomes one packed piece tagged with its piece, step and white/black flag, and a single wrangle animates all of them:</p>
-<div class="flow reveal"><div><small>0.3 – 3.1 s</small><b>Melody</b><span>Keys press down 3.5 cm one after another along the stair, like a scale being played</span></div><div><small>2.4 – 4.3 s</small><b>Dread</b><span>Keys contract toward Mia, rattle and hop, growing stronger toward the peak</span></div><div><small>4.3 s</small><b>Peak</b><span>Every key bursts away from Mia at 5 – 13 m/s with chaotic spin; black keys go slightly earlier and 1.35× faster</span></div><div><small>4.3 s →</small><b>Nothingness</b><span>Exponential drag: keys slow down and hang in the air, drifting and turning, instead of falling</span></div></div>
-<div class="code-wrap full reveal"><div class="code-bar"><b>Piano collapse</b><span>VEX · closed-form, no simulation</span></div><pre class="code">// Point wrangle on the packed keys. One point = one key piece.
-// Four beats, all driven by time and each key&#x27;s distance from Mia.
-
-float d  = length(P0 - mia);
-float tb = chf(&quot;peak&quot;) + d * chf(&quot;peak_spread&quot;)          // release wave spreads from Mia
-         - isblack * chf(&quot;black_lead&quot;)                    // black keys break first
-         + (rand(key * 7 + 1) - 0.5) * 0.06;             // small per-key jitter
-float tc = min(T, tb);                                    // pre-release effects freeze at release
-
-// 1. Melody: keys press down in order along the stair, like a phrase being played
-float tn = chf(&quot;melody_start&quot;) + chf(&quot;melody_len&quot;) * u * (1.3 - 0.3 * u);
-press    = sin(a / 0.35 * PI) * (a &lt; 0.08 ? 1 : exp(-(a - 0.08) * 6));
-
-// 2. Dread: the structure rattles, black keys hop, everything contracts toward Mia
-off += (noise(tc * 23, key) - 0.5) * 2 * chf(&quot;rattle&quot;) * dr2;
-off += (mia - P0) * chf(&quot;contract&quot;) * dr2;
-
-// 3 + 4. Burst away from Mia, then motion drains with exponential drag,
-//        so the collapse reads as time slowing down rather than falling
-disp = dir * (spd * (1 - exp(-k * s)) / k + chf(&quot;drift&quot;) * s);
-rotate(Rb, w * (1 - exp(-kw * s)) / kw, wax);
-</pre></div>
-<p>The motion is <strong>closed-form</strong>: each key’s position is computed directly from time, so there is no simulation cache, it is fully repeatable, and it can be timed to the music with a handful of named controls (<code>peak</code>, <code>speed</code>, <code>drag</code>, <code>spin</code>, <code>drift</code>, <code>lift</code>).</p>
-<div class="code-list"><div><code>Wood fracture ran out of memory</code><p>Fracturing every key pushed the laptop past 96 % memory. Switched to whole keys and closed-form motion: no cache at all.</p></div><div><code>The stairs didn't look impossible</code><p>Early versions read as an ordinary staircase with landings. Removed every flat area and lined the camera up with the closure gap.</p></div><div><code>The burst was too uniform</code><p>A single outward push read as a plain explosion. Added the dread build-up, per-key speed and spin, the black-key lead and the drag fall-off, so the peak feels like panic and the end feels empty.</p></div></div>
-
-<h3>Export: data for the material, not just motion</h3>
-<p>The piano leaves Houdini through the shared pipeline: 78 keys become 78 rigidly weighted bones and one baked animation, checked against Houdini to within 0.005 mm. On top of that, <strong>vertex colour carries per-key data</strong> for the shader – R = release time, G = random, B = step, A = black key – the same "data lives on the mesh" idea as the tear path.</p>
-
-<h3>Unreal: dissolve, light and sound from one call</h3>
-<p><code>BP_PianoCollapse</code> works out which step the player is on from their height above the piano, and calls <code>StartCollapse</code> when they reach the top key. That one function swaps the walkable intact mesh for the animated one and drives everything else:</p>
-<div class="flow reveal"><div><small>0 s</small><b>Trigger</b><span>Hide intact, show the skeletal mesh, play the collapse animation and the 10 s sound cue</span></div><div><small>from 2.4 s</small><b>Dissolve</b><span>CollapseTime drives M_PianoKey: keys crumble into light one by one with a glowing edge</span></div><div><small>4.3 s</small><b>Peak</b><span>NS_Piano_Ash fires once: 160 embers, 450 ash flakes, slow white motes</span></div><div><small>5.4 – 8.9 s</small><b>White-out</b><span>PP_White fades in: the dark space turns empty, colourless and glowing</span></div></div>
-<div class="code-wrap full reveal"><div class="code-bar"><b>Key dissolve</b><span>HLSL · M_PianoKey custom node</span></div><pre class="code">// M_PianoKey · KeyDissolve (custom node). Each key breaks into light at its own moment.
-// VC.r = release time / 10 s, VC.g = per-key random, both baked into vertex colour on export.
-float rel   = VC.r * 10.0;
-float start = rel + Delay + VC.g * Spread;              // DissolveDelay, DissolveSpread
-float k     = saturate((T - start) / max(Len, 0.01));   // T = CollapseTime from the Blueprint
-
-// blocky world-space noise, so keys crumble in chunks instead of fading
-float3 p = floor(WP * 0.06);
-float  n = frac(sin(dot(p, float3(12.9898, 78.233, 37.719))) * 43758.5453);
-
-float mask = (n &gt;= k) ? 1.0 : 0.0;                                  // opacity mask
-float edge = saturate(1.0 - abs(n - k) * 6.0) * step(0.0001, k);   // glowing rim x EdgeGlow
-return float4(mask, edge, k, 0);
-</pre></div>
-<p><strong>A self-contained lighting zone.</strong> A box around the piano holds two bounded post-process volumes: <code>PP_Dark</code> (low exposure, desaturated, cold, vignette) and <code>PP_White</code>, which waits at weight 0 until the collapse. A moonlight spot and a soft fill light the keys. Because both volumes only work inside the box, the piano can sit in any level without changing the rest of it.</p>
-<p><strong>Every step is a note.</strong> The 52 white steps are the 52 white keys of a real piano, from A0 at the bottom to C8 at the top; standing on a black key plays its sharp. Notes play one at a time in order, so running up the stair becomes a fast run instead of skipped notes, and walking down plays the scale downward. For the prototype I synthesised all 88 notes in Python (three slightly detuned strings, inharmonic overtones, hammer noise, room reverb) and rendered the collapse cue in sync with the animation.</p>
-<div class="code-list"><div><code>TopStep · 51</code><p>The step that triggers the collapse (the 52nd white key).</p></div><div><code>NoteInterval · 0.17 s</code><p>Minimum time between step notes; faster climbing catches up as a run.</p></div><div><code>PeakTime · 4.3 s</code><p>When the ash fires; matches the animation.</p></div><div><code>WhiteStart · WhiteDuration</code><p>5.4 s and 3.5 s: when and how fast the world fades to white.</p></div><div><code>DissolveDelay · Spread · Len</code><p>2.4 s, 2 s and 0.9 s on the material: when keys start to crumble and how staggered it is.</p></div></div>
-<p>Design can call <code>StartCollapse</code> from any story event instead of the climb, and <code>ResetPiano</code> puts everything back for testing.</p>
-
-</section>
-<section class="p-sec" id="challenges"><h2><span class="n">11</span>Challenges & solutions</h2>
-<div class="cs"><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>Many owners, one playthrough</h4><p>Each level has its own game mode, player and ending, and old paths saved in Blueprints sent players to the wrong map.</p></div><div class="so"><small>Solution</small><h4>A level flow outside the levels</h4><p>A game-instance subsystem keeps the order and transitions in one table and redirects exits at load time, without editing anyone’s maps.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>Animation before the mocap session</h4><p>The shadow performances were needed for timing and review weeks before the capture was booked.</p></div><div class="so"><small>Solution</small><h4>Phone video to curve data</h4><p>MediaPipe pose tracking, retargeting to the mannequin and a CurveTable that the shadow Blueprint plays; the suit capture later dropped into the same format.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>A fall that lands on a staircase</h4><p>A straight drop onto the first step was blocked by the turn above it, and the camera had to end exactly on the gameplay view.</p></div><div class="so"><small>Solution</small><h4>Script the whole drop</h4><p>A near-vertical path that eases under the roof key, three camera rigs on one clock, and a landing orbit checked against every key turn.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>Will it run on a laptop?</h4><p>Most of the team are artists, and profiler output does not say what to fix.</p></div><div class="so"><small>Solution</small><h4>Budgets, tiers and plain-language reports</h4><p>Perf Checker judges every asset and level against device tiers, and the results are grouped into batch fixes the team can run in a few passes.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>One character, many player setups</h4><p>The formal MetaHuman had to appear in every level without changing each owner’s controls.</p></div><div class="so"><small>Solution</small><h4>A visible-only master character</h4><p>BP_MC_Mia follows each level’s pawn through an IK retargeter, so a future character swap is one asset.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>No FBX from Houdini Apprentice</h4><p>The licence can’t export the skinned animation Unreal expects.</p></div><div class="so"><small>Solution</small><h4>OBJ + JSON → Python → Blender → Unreal</h4><p>Export what Apprentice allows, build the rig in Python, bridge through Blender, verify to 0.001 mm before import.</p></div></div></div>
-</section>
-      
-    <div class="p-next">
-      <a href="theInsanity.html"><small>← PREVIOUS</small><b>The Insanity</b></a>
-      <a class="r" href="noWayOut.html"><small>NEXT PROJECT →</small><b>No Way Out</b></a>
+<!-- Full-Viewport Museum Lightbox -->
+<div class="modal-backdrop" id="archive-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h2 id="modal-title"></h2>
+      <button class="quiet-link" id="modal-close" type="button">Close ×</button>
     </div>
-    </main>
+    <img id="modal-img" src="" alt="">
+    <p id="modal-meta"></p>
+    <p class="ed-craft" id="modal-desc"></p>
   </div>
 </div>
-<footer class="footer" id="contact">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <h3>Get in touch</h3>
-        <p>Open to Technical Art roles &amp; collaborations – <a href="mailto:xingyan@usc.edu" style="color:var(--accent)">xingyan@usc.edu</a></p>
-      </div>
-      <div class="socials">
-        <a href="mailto:xingyan@usc.edu" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-        <a href="https://www.linkedin.com/in/liu-xingyan-yolanda6" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://yollienarae.itch.io" target="_blank" rel="noopener" aria-label="itch.io"><i class="fa-brands fa-itch-io"></i></a>
-      </div>
-    </div>
-    <div class="copyright">© 2026 Yolanda Liu · All rights reserved</div>
-  </div>
-</footer>
-<script src="../assets/js/gl.js"></script>
-<script src="../assets/js/site.js"></script>
+
+<script src="../assets/js/works-data.js"></script>
+<script src="../assets/js/exhibition.js"></script>
 </body>
 </html>

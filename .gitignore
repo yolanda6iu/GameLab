@@ -6,3 +6,6 @@ _preview/
 
 # raw screen recordings (web versions live in assets/img/<project>)
 assets/video/
+
+# preview images saved by Claude
+Claude outputs/

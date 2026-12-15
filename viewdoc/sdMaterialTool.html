@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tiling Material Generator for Substance 3D Designer · Yolanda Liu, Technical Artist</title>
+<meta name="description" content="A Substance Designer plugin for generating, tiling and processing PBR materials, developed for the Delta Force art team.">
+<meta property="og:title" content="AI Tiling Material Generator for Substance 3D Designer · Yolanda Liu, Technical Artist">
+<meta property="og:description" content="A Substance Designer plugin for generating, tiling and processing PBR materials, developed for the Delta Force art team.">
+<meta name="theme-color" content="#F2EEE6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23F2EEE6'/><text x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23A8412A'>YL</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/languages.css">
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:9999;background:#f4f6fa;border-bottom:1px solid rgba(21,24,34,0.12);padding:10px 24px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#4e5e91;">
+  <span>/viewdoc · NOINDEX TECHNICAL ARCHIVE</span>
+  <a href="../index.html#/work/sdMaterialTool" style="color:#151822;text-decoration:none;border-bottom:1px solid rgba(21,24,34,0.3);padding-bottom:2px;">← Return to exhibition</a>
+</div>
+<div class="wrap">
+  <div class="facts"><div><small>Role</small><span>Technical Artist, Tools &amp; Pipeline</span></div><div><small>Studio</small><span>Tencent Games · TiMi J3 · <em>Delta Force</em></span></div><div><small>Year</small><span>2026</span></div><div><small>Stack</small><span>Python, PySide, Substance Designer API, ONNX</span></div><div><small>Users</small><span>Production art team</span></div></div>
+  <div class="p-links"></div>
+  <div class="p-layout">
+    <aside class="toc">
+      <h4>On this page</h4>
+      <ol><li><a href="#overview">Overview</a></li><li><a href="#contributions">My contributions</a></li><li><a href="#pipeline">End-to-end pipeline</a></li><li><a href="#architecture">System architecture</a></li><li><a href="#challenges">Challenges & solutions</a></li><li><a href="#takeaways">What I learned</a></li></ol>
+    </aside>
+    <main class="p-content">
+      <div class="ta-box reveal"><h3><i class="fa-solid fa-bolt"></i> Project highlights</h3><ul><li>Shipped a production DCC plugin in Python/PySide for Substance Designer</li><li>Automated tileable PBR map generation (Base Color, Normal, Roughness, Height, Metallic)</li><li>Designed a gateway-based, model-agnostic architecture</li><li>Ran local ONNX inference for normal-map extraction</li><li>Built a searchable, versioned material library</li></ul></div>
+      
+<section class="p-sec" id="overview"><h2><span class="n">01</span>Overview</h2>
+
+<p class="lead">A production plugin for <strong>Adobe Substance 3D Designer</strong> that turns a text prompt into a seamless, tileable PBR material set without leaving the application. Artists stay in Designer; generation, tiling, map extraction, de-lighting, upscaling and library management all happen in one docked panel.</p>
+<p>The previous workflow involved sourcing an image, cleaning it, creating PBR maps, repairing seams and importing the result. I brought these steps into a Designer panel to reduce tool switching and standardise the process.</p>
+<div class="stat-row"><div><b>5</b><span>PBR maps generated per material</span></div><div><b>3+</b><span>Foundation models routed</span></div><div><b>1</b><span>Panel, no tool switching</span></div><div><b>Local</b><span>ONNX normal-map inference</span></div></div>
+<p class="note">Built March – July 2026 at Tencent Games · TiMi J3 Studio · <em>Delta Force</em>. Confidential information has been excluded.</p>
+
+</section>
+<section class="p-sec" id="contributions"><h2><span class="n">02</span>My contributions</h2>
+<div class="contrib"><div class="c reveal"><h4><i class="fa-brands fa-python"></i>Plugin development</h4><p>Built the panel in Python + PySide against the Substance Designer API, so results land directly as graphs and texture maps in the artist’s project.</p></div><div class="c reveal"><h4><i class="fa-solid fa-diagram-project"></i>Model-agnostic architecture</h4><p>Designed a client–server split where the plugin never talks to a model directly; a gateway owns keys, accounts and routing.</p></div><div class="c reveal"><h4><i class="fa-solid fa-layer-group"></i>PBR & image processing</h4><p>Chained seamless tiling, PBR map extraction (including a local ONNX DeepBump model), de-lighting and upscaling into one pass.</p></div><div class="c reveal"><h4><i class="fa-solid fa-flask"></i>Model research</h4><p>Evaluated which foundation models hold up at each stage of tiling-material production, and exposed them through a shared set of controls.</p></div><div class="c reveal"><h4><i class="fa-solid fa-box-archive"></i>Material library</h4><p>Built create / version / natural-language search / reuse so generated materials become references for the next generation.</p></div></div>
+</section>
+<section class="p-sec" id="pipeline"><h2><span class="n">03</span>End-to-end pipeline</h2>
+
+<figure class="fig reveal"><img src="../assets/img/sdMaterialTool/sd_hero.jpg" alt="<b>Output:</b> tileable PBR materials generated and processed inside Substance Designer (Base Color, Normal, Roughness, Height, Metallic)." width="2200" height="1455" loading="lazy"><figcaption><b>Output:</b> tileable PBR materials generated and processed inside Substance Designer (Base Color, Normal, Roughness, Height, Metallic).</figcaption></figure>
+<div class="split"><div><figure class="fig reveal"><img src="../assets/img/sdMaterialTool/sd_before.jpg" alt="<b>Before:</b> scan → manual cleanup → hand-made PBR maps → seam fixing → re-import, across multiple tools." width="2200" height="349" loading="lazy"><figcaption><b>Before:</b> scan → manual cleanup → hand-made PBR maps → seam fixing → re-import, across multiple tools.</figcaption></figure></div><figure class="fig reveal"><img src="../assets/img/sdMaterialTool/sd_after.jpg" alt="<b>After:</b> the same brick material generated, tiled, mapped and previewed without leaving Designer." width="2200" height="349" loading="lazy"><figcaption><b>After:</b> the same brick material generated, tiled, mapped and previewed without leaving Designer.</figcaption></figure></div>
+<ol class="steps"><li><b>Authenticate:</b> users sign in through a centralized API gateway that validates keys and manages access to AI services.</li><li><b>Material seeding:</b> generate several material concepts from a text prompt across different foundation models, with configurable resolution, aspect ratio and batch size.</li><li><b>Seamless tiling:</b> convert a generated texture into a tileable material with AI-assisted edge completion.</li><li><b>PBR map extraction:</b> produce Base Color, Roughness, Metallic, Normal and Height, with post-processing per map.</li><li><b>Optimization:</b> de-light and upscale, then save into the material library for reuse.</li></ol>
+<div class="gallery g5 contain reveal" style="--ar:1/2"><figure><img src="../assets/img/sdMaterialTool/sd_step1_auth.jpg" alt="01 · Authentication" width="825" height="1659" loading="lazy"><figcaption>01 · Authentication</figcaption></figure><figure><img src="../assets/img/sdMaterialTool/sd_step2_seed.jpg" alt="02 · Material seeding" width="841" height="1660" loading="lazy"><figcaption>02 · Material seeding</figcaption></figure><figure><img src="../assets/img/sdMaterialTool/sd_step3_tile.jpg" alt="03 · Seamless tiling" width="841" height="1660" loading="lazy"><figcaption>03 · Seamless tiling</figcaption></figure><figure><img src="../assets/img/sdMaterialTool/sd_step4_pbr.jpg" alt="04 · PBR map extraction" width="841" height="1660" loading="lazy"><figcaption>04 · PBR map extraction</figcaption></figure><figure><img src="../assets/img/sdMaterialTool/sd_step5_opt.jpg" alt="05 · Optimization" width="841" height="1660" loading="lazy"><figcaption>05 · Optimization</figcaption></figure></div>
+<div class="gallery g2 contain reveal" style="--ar:16/10"><figure><img src="../assets/img/sdMaterialTool/sd_tile_ba.jpg" alt="Seamless tiling: before / after" width="551" height="328" loading="lazy"><figcaption>Seamless tiling: before / after</figcaption></figure><figure><img src="../assets/img/sdMaterialTool/sd_delight_ba.jpg" alt="De-lighting & optimization: before / after" width="691" height="509" loading="lazy"><figcaption>De-lighting & optimization: before / after</figcaption></figure></div>
+<div class="gallery g2  reveal" style="--ar:16/9"><figure><img src="../assets/img/sdMaterialTool/sd_in_sd_1.jpg" alt="Plugin docked inside Substance Designer" width="2200" height="1194" loading="lazy"><figcaption>Plugin docked inside Substance Designer</figcaption></figure><figure><img src="../assets/img/sdMaterialTool/sd_in_sd_2.jpg" alt="Generation settings next to the material graph" width="2200" height="1192" loading="lazy"><figcaption>Generation settings next to the material graph</figcaption></figure></div>
+
+</section>
+<section class="p-sec" id="architecture"><h2><span class="n">04</span>System architecture</h2>
+
+<p>The plugin uses a modular client–server design. It never calls a model endpoint itself: every request goes through a gateway that handles keys, accounts and routing. That keeps credentials out of the client, keeps orchestration in one place, and lets a new foundation model be added <strong>without touching the artist-facing UI</strong>.</p>
+<figure class="fig reveal"><img src="../assets/img/sdMaterialTool/sd_architecture.jpg" alt="<b>Module map:</b> the plugin entry point reads config and prompts, calls <code>models/</code>, which routes through the AI gateway to the available image models, or runs DeepBump locally via ONNX." width="2056" height="1066" loading="lazy"><figcaption><b>Module map:</b> the plugin entry point reads config and prompts, calls <code>models/</code>, which routes through the AI gateway to the available image models, or runs DeepBump locally via ONNX.</figcaption></figure>
+<div class="split"><div><h3>Unified client interface</h3><p>Every model client implements the same <code>generate_image()</code> signature – task type, prompt, negative prompt, reference images, aspect ratio, resolution, PBR target, output path – and returns the same result shape, with success and failure handled identically. Swapping or adding a provider is a new client class, not a UI change.</p></div><figure class="fig reveal"><img src="../assets/img/sdMaterialTool/sd_interface.jpg" alt="Standardized request / response contract for all supported models." width="1631" height="1022" loading="lazy"><figcaption>Standardized request / response contract for all supported models.</figcaption></figure></div>
+<figure class="fig reveal"><img src="../assets/img/sdMaterialTool/sd_sequence.jpg" alt="<b>Request flow:</b> UI → QThread worker → model client (builds the final prompt) → gateway → model, returned as Base64. Async work keeps Designer’s UI responsive." width="2200" height="998" loading="lazy"><figcaption><b>Request flow:</b> UI → QThread worker → model client (builds the final prompt) → gateway → model, returned as Base64. Async work keeps Designer’s UI responsive.</figcaption></figure>
+
+</section>
+<section class="p-sec" id="challenges"><h2><span class="n">05</span>Challenges & solutions</h2>
+<div class="cs"><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>Fragmented material workflow</h4><p>Texture cleanup, PBR authoring, seam repair and generation each lived in a different tool, so iteration was slow and material quality drifted between artists.</p></div><div class="so"><small>Solution</small><h4>One workflow inside Designer</h4><p>Consolidated generation, tiling, PBR extraction, optimization and library management into a single docked panel, so the material never leaves the application it will be used in.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>Seams at the tile boundary</h4><p>Generated images can have visible seams when repeated across a surface.</p></div><div class="so"><small>Solution</small><h4>AI-assisted edge completion, then verify by tiling</h4><p>The tiling pass regenerates the wrap-around border, and the panel previews the result already tiled so the artist judges the material the way the engine will use it.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>Many providers, many formats</h4><p>Each provider had a different request structure, output format and size limit.</p></div><div class="so"><small>Solution</small><h4>Unified interface behind a gateway</h4><p>A standard request/response contract plus provider-specific adapters. New models are added as a class, invisible to the artist.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>Keeping the DCC responsive</h4><p>Remote generation takes seconds to minutes; a blocking call would freeze Designer.</p></div><div class="so"><small>Solution</small><h4>Asynchronous execution</h4><p>Requests run on QThread workers and return through signals, keeping interaction, request handling and inference separate.</p></div></div></div>
+</section>
+<section class="p-sec" id="takeaways"><h2><span class="n">06</span>What I learned</h2>
+<ul><li>A material generator is only useful if its output survives contact with a real material graph. Judging every result tiled, lit and at map level mattered more than the prompt UI.</li><li>Designing for replaceable models from day one paid off, because providers and model versions changed while the tool was in production.</li><li>Running one model locally through ONNX (normal-map inference) was worth it: no round trip, no quota, and predictable results.</li></ul>
+</section>
+    </main>
+  </div>
+</div>
+<footer style="border-top:1px solid rgba(21,24,34,0.12);background:#f4f6fa;padding:28px 24px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#4e5e91;">
+  <span style="color:#151822;">Yolanda Liu</span>
+  <span style="display:flex;flex-wrap:wrap;gap:8px 24px;">
+    <a href="mailto:yolandaliuxy@outlook.com" style="color:#151822;text-decoration:none;border-bottom:1px solid rgba(21,24,34,0.3);padding-bottom:2px;">yolandaliuxy@outlook.com</a>
+    <a href="https://www.linkedin.com/in/liu-xingyan-yolanda6/" target="_blank" rel="noopener" style="color:#151822;text-decoration:none;border-bottom:1px solid rgba(21,24,34,0.3);padding-bottom:2px;">https://www.linkedin.com/in/liu-xingyan-yolanda6/</a>
+  </span>
+</footer>
+<script src="../assets/js/gl.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubble Factory · Yolanda Liu, Technical Artist</title>
+<meta name="description" content="Unity gameplay programming, level design and stylised materials for a 48-hour Global Game Jam project.">
+<meta property="og:title" content="Bubble Factory · Yolanda Liu, Technical Artist">
+<meta property="og:description" content="Unity gameplay programming, level design and stylised materials for a 48-hour Global Game Jam project.">
+<meta name="theme-color" content="#F2EEE6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23F2EEE6'/><text x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23A8412A'>YL</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/languages.css">
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:9999;background:#f4f6fa;border-bottom:1px solid rgba(21,24,34,0.12);padding:10px 24px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#4e5e91;">
+  <span>/viewdoc · NOINDEX TECHNICAL ARCHIVE</span>
+  ← Return to exhibition
+</div>
+
+<div class="wrap">
+  <div class="facts"><div><small>Role</small><span>Lead Developer · Level Designer · Technical Artist</span></div><div><small>Year</small><span>2025</span></div><div><small>Event</small><span>Global Game Jam · 48 hours</span></div><div><small>Engine</small><span>Unity (URP), C# · Windows</span></div><div><small>Team</small><span>5 people · art, audio & 3 programmers</span></div></div>
+  <div class="p-links"></div>
+  <div class="p-layout">
+    <aside class="toc">
+      <h4>On this page</h4>
+      <ol><li><a href="#overview">Overview</a></li><li><a href="#contributions">My contributions</a></li><li><a href="#materials">Materials & shading</a></li><li><a href="#gameplay">Gameplay</a></li><li><a href="#code">Code</a></li><li><a href="#challenges">Challenges & solutions</a></li></ol>
+    </aside>
+    <main class="p-content">
+      <div class="ta-box reveal"><h3><i class="fa-solid fa-bolt"></i> Project highlights</h3><ul><li>Translucent bubble/shield material: Fresnel, normal distortion, premultiplied alpha</li><li>Glossy gum-lake surface tuned to the art direction</li><li>HDR emissive interaction highlights for bloom</li><li>Abstract C# power-up system</li><li>Spatial audio tied to moving VFX objects</li><li>Shipped in 48 hours as lead developer</li></ul></div>
+      
+<section class="p-sec" id="overview"><h2><span class="n">01</span>Overview</h2>
+
+<p class="lead"><em>Bubble Factory</em> is a 3D platformer made in 48 hours for <strong>Global Game Jam 2025</strong> (theme: <em>Bubble</em>). You play a bubble-gum-loving character crossing a candy-pink factory: chew different gums to unlock jumps and bubble shields, dodge cannon fire, and cross a glossy gum lake.</p>
+<p>I was lead developer, level designer and technical artist. I built the gameplay systems in Unity (URP, C#) and <strong>authored the game’s signature materials</strong>: the translucent bubbles and bubble shield, the gum-lake surface, the candy sky and the emissive interaction highlights. I also wrote the narrative and worldbuilding, using Figma flow diagrams to line the story up with the level layout.</p>
+<figure class="fig reveal"><img src="../assets/img/bubbleFactory/cover.jpg" alt="Title screen" width="2160" height="1080" loading="lazy"><figcaption>Title screen</figcaption></figure>
+
+</section>
+<section class="p-sec" id="contributions"><h2><span class="n">02</span>My contributions</h2>
+<div class="contrib"><div class="c reveal"><h4><i class="fa-solid fa-circle-half-stroke"></i>Bubble material</h4><p>Stylized translucent bubble in Shader Graph: Fresnel rim, transparency blending and normal distortion to fake reflection and refraction. Used on floating bubbles and the player’s bubble shield.</p></div><div class="c reveal"><h4><i class="fa-solid fa-water"></i>Gum-lake surface</h4><p>Re-tuned a normal-mapped, specular water material into a glossy pink bubble-gum lake that reads as sticky and soft.</p></div><div class="c reveal"><h4><i class="fa-solid fa-lightbulb"></i>Emissive feedback</h4><p>HDR emissive Highlight and Collect materials that bloom when players look at or pick up gum.</p></div><div class="c reveal"><h4><i class="fa-solid fa-code"></i>Gameplay systems (C#)</h4><p>An abstract GumBase power-up system, shields with hit counts and timers, drifting bubbles with distance-attenuated audio, and cannons.</p></div><div class="c reveal"><h4><i class="fa-solid fa-route"></i>Level design & narrative</h4><p>Level layout and story flow planned in Figma so progression and narrative beats line up.</p></div><div class="c reveal"><h4><i class="fa-solid fa-people-group"></i>Lead developer</h4><p>Led programming across a 3-person code team to ship a playable build in 48 hours.</p></div></div>
+</section>
+<section class="p-sec" id="materials"><h2><span class="n">03</span>Materials & shading</h2>
+
+<p>I used a small set of URP materials to establish the pink factory setting within the jam deadline:</p>
+<div class="cs"><div class="cs-item reveal"><div class="ch"><small>Material</small><h4>Bubble & bubble shield</h4><p>Transparent URP surface with <strong>premultiplied alpha</strong> and <strong>ZWrite off</strong> in the transparent queue (3000), to preserve bright highlights and improve overlapping transparency. <strong>Environment/cubemap reflections</strong> give the soap-film sheen. A Shader Graph layer adds a <strong>Fresnel rim</strong> and <strong>normal distortion</strong> for the fake refraction.</p></div><div class="so"><small>In the game</small><h4>Where it’s used</h4><p>Assigned to the drifting bubbles (<code>Bubble1–3</code>) and the player’s <code>Shield</code>, so the pickup and the power-up it grants share one visual language.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Material</small><h4>Gum-lake surface</h4><p>A normal-mapped, specular water material retinted and re-tuned into glossy pink bubble gum rather than water.</p></div><div class="so"><small>In the game</small><h4>Why</h4><p>Getting a reflective, wavy surface from an existing shader and tuning it to the art direction saved hours in a 48-hour jam.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Material</small><h4>Candy sky</h4><p>An emissive pink SKY material (base ≈ #F57882, red emission) plus a stylized skybox set the warm, sugary palette for the level.</p></div><div class="so"><small>In the game</small><h4>Palette</h4><p>Every material shares the same pink/coral family, so the scene holds together even with placeholder geometry.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Material</small><h4>Interaction highlights</h4><p><code>Highlight</code> (white, HDR emission ≈ 2.1) and <code>Collect</code> (pink, HDR emission ≈ 1.6) push past 1.0 so they <strong>bloom</strong>.</p></div><div class="so"><small>In the game</small><h4>System hook</h4><p><code>GumInteraction.cs</code> swaps in the highlight material when the camera looks at a gum, so players know what they can chew.</p></div></div></div>
+<div class="gallery g2  reveal" style="--ar:16/9"><figure><img src="../assets/img/bubbleFactory/gum_lake.jpg" alt="Gum-lake surface: normal-mapped and re-tinted to bubble-gum pink" width="748" height="359" loading="lazy"><figcaption>Gum-lake surface: normal-mapped and re-tinted to bubble-gum pink</figcaption></figure><figure><img src="https://img.itch.zone/aW1hZ2UvMzI1NDkwMy8yMDM3ODY1NS5wbmc=/original/scntXw.png" alt="Crossing the gum lake" loading="lazy" referrerpolicy="no-referrer"><figcaption>Crossing the gum lake</figcaption></figure></div>
+
+</section>
+<section class="p-sec" id="gameplay"><h2><span class="n">04</span>Gameplay</h2>
+
+<div class="gallery g3  reveal" style="--ar:16/9"><figure><img src="https://img.itch.zone/aW1hZ2UvMzI1NDkwMy8xOTQzMzk3OC5wbmc=/original/zojdEs.png" alt="Gum-lake corridor" loading="lazy" referrerpolicy="no-referrer"><figcaption>Gum-lake corridor</figcaption></figure><figure><img src="https://img.itch.zone/aW1hZ2UvMzI1NDkwMy8yMDM3ODY1NC5wbmc=/original/YZf2T0.png" alt="Gum pickup with interaction prompt" loading="lazy" referrerpolicy="no-referrer"><figcaption>Gum pickup with interaction prompt</figcaption></figure><figure><img src="https://img.itch.zone/aW1hZ2UvMzI1NDkwMy8yMDM3ODY1Mi5wbmc=/original/rD2oA1.png" alt="Platforming section" loading="lazy" referrerpolicy="no-referrer"><figcaption>Platforming section</figcaption></figure></div>
+
+</section>
+<section class="p-sec" id="code"><h2><span class="n">05</span>Code</h2>
+
+<p>Excerpts are condensed from the jam source, with comments translated to English.</p>
+<h3>Power-ups through one abstract class</h3>
+<p>Every gum inherits from <code>GumBase</code> and only implements <code>ActivateEffect()</code>, so adding a new power-up mid-jam was one small class.</p>
+<div class="code-head"><b>GumBase.cs · JumpGum.cs · TimeShieldGum.cs</b><span>Unity · C# · excerpt</span></div><pre class="code">public abstract class GumBase : MonoBehaviour
+{
+    public AudioClip chewingSound;
+    public void PlayChewingSound() { audioSource.PlayOneShot(chewingSound); }
+    public void HideGum() { gameObject.SetActive(false); }
+    public abstract void ActivateEffect();      // each gum defines its own power-up
+}
+
+public class JumpGum : GumBase
+{
+    public override void ActivateEffect()
+    {
+        playerController.ActivateJump();
+        PlayChewingSound(); HideGum();
+    }
+}
+
+public class TimeShieldGum : GumBase
+{
+    public override void ActivateEffect()
+    {
+        playerTimeShieldManager.ActivateTimeShield();   // bubble shield with a 5 s timer
+        PlayChewingSound(); HideGum();
+    }
+}</pre>
+<h3>Drifting bubbles with spatial audio</h3>
+<div class="code-head"><b>MovingBubble.cs</b><span>Unity · C# · excerpt</span></div><pre class="code">public class MovingBubble : MonoBehaviour
+{
+    public Vector3 startPosition, endPosition;
+    public float moveDuration = 4f;
+    public float minInterval = 1f, maxInterval = 3f;
+    public AudioSource bubbleAudioSource;
+    public Transform player;
+    public float maxDistance = 10f;           // sound fully fades out beyond this
+
+    IEnumerator MoveAndResetRoutine()
+    {
+        while (true)
+        {
+            bubbleAudioSource?.Play();
+            for (float t = 0; t &lt; moveDuration; t += Time.deltaTime)
+            {
+                float k = Mathf.SmoothStep(0, 1, t / moveDuration);   // ease in/out drift
+                transform.position = Vector3.Lerp(startPosition, endPosition, k);
+                yield return null;
+            }
+            bubbleAudioSource?.Stop();
+            transform.position = startPosition;                        // respawn
+            yield return new WaitForSeconds(Random.Range(minInterval, maxInterval));
+        }
+    }
+
+    void Update()   // distance-attenuated bubble sound
+    {
+        float d = Vector3.Distance(player.position, transform.position);
+        bubbleAudioSource.volume = d &lt; maxDistance ? Mathf.Lerp(1f, 0f, d / maxDistance) : 0f;
+    }
+}</pre>
+
+</section>
+<section class="p-sec" id="challenges"><h2><span class="n">06</span>Challenges & solutions</h2>
+<div class="cs"><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>Transparent bubbles sorting badly</h4><p>Overlapping translucent bubbles and the shield can flicker or darken if they write depth or blend like opaque surfaces.</p></div><div class="so"><small>Solution</small><h4>Premultiplied, depth-write-off transparency</h4><p>Rendered bubbles in the transparent queue with ZWrite off and premultiplied alpha, to improve blending and preserve bright highlights.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>Players not knowing what’s interactive</h4><p>In a busy, uniformly pink level, gum pickups blended into the scene.</p></div><div class="so"><small>Solution</small><h4>HDR emissive highlight on focus</h4><p>Swapped in an HDR emissive material on look-at, so interactables glow and bloom without extra UI.</p></div></div><div class="cs-item reveal"><div class="ch"><small>Challenge</small><h4>Limited environment-production time</h4><p>No time to model and texture a detailed environment.</p></div><div class="so"><small>Solution</small><h4>A small shared material set</h4><p>A few strong materials (bubbles, gum lake, candy sky, glowing pickups) establish the world over simple prototype geometry.</p></div></div></div>
+</section>
+    </main>
+  </div>
+</div>
+<footer style="border-top:1px solid rgba(21,24,34,0.12);background:#f4f6fa;padding:28px 24px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#4e5e91;">
+  <span style="color:#151822;">Yolanda Liu</span>
+  <span style="display:flex;flex-wrap:wrap;gap:8px 24px;">
+    <a href="mailto:yolandaliuxy@outlook.com" style="color:#151822;text-decoration:none;border-bottom:1px solid rgba(21,24,34,0.3);padding-bottom:2px;">yolandaliuxy@outlook.com</a>
+    <a href="https://www.linkedin.com/in/liu-xingyan-yolanda6/" target="_blank" rel="noopener" style="color:#151822;text-decoration:none;border-bottom:1px solid rgba(21,24,34,0.3);padding-bottom:2px;">https://www.linkedin.com/in/liu-xingyan-yolanda6/</a>
+  </span>
+</footer>
+<script src="../assets/js/gl.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
