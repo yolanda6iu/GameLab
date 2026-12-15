@@ -10,7 +10,7 @@
 
   const TEXT = {
     en: {
-      jump: [['ns-play', 'Gameplay'], ['ns-sound', 'Sound Design'], ['ns-tools', 'Tools']],
+      toc: [['ns-play', 'Game Design · Core Loop'], ['ns-levels', 'Game Design · Level Progression'], ['ns-eng', 'Gameplay Engineering · Unity C#'], ['ns-sound', 'Sound Design · SFX Map'], ['ns-midi', 'Audio Production · MIDI'], ['ns-tools', 'Tools · Editor Plugin']],
       playTitle: 'Four Walls, One Flashlight', playKicker: '01 · GAME DESIGN · CORE LOOP',
       playLede: 'You never leave the desk. You turn left, right or behind you, and every turn is a choice about what to stop watching.',
       lead: ['What You Stop Watching, Moves', 'A corrupted toy changes pose only while you face another wall. Look back and it has tilted its head. Look away again and its eyes are red. Miss the last warning and it runs off the belt and into your office.'],
@@ -21,13 +21,25 @@
         ['warehouse', 'Behind You', 'Hold the Light', 'The warehouse door opens by itself on later nights. Something stitched together from all three toys comes closer in the dark. Hold the beam on it and it backs away.']
       ],
       phone: ['Home Calls at the Worst Time', 'Your partner and daughter ring in the middle of a shift. While you talk, every threat moves 1.5× faster. Answering costs you attention, and hanging up costs you your family.'],
-      engTitle: 'Under the Desk', engKicker: '02 · GAMEPLAY ENGINEERING · UNITY C#',
+      levelsTitle: 'One Week, One New Rule a Night', levelsKicker: '02 · GAME DESIGN · LEVEL PROGRESSION',
+      levelsLede: 'The week is five shifts. Day 1 teaches every station in daylight with nothing hunting you. Each night after that adds one new threat, runs a little longer and puts another family call in the way.',
+      shiftNew: 'New this shift', shiftCall: 'Family', shiftLen: 'Real-time length',
+      shifts: [
+        ['Day 1 · 10 AM', 'Orientation', 'Learn every station', 'A guided practice run with 15 toys, no shift timer and no threats. The supervisor walks you through the two tests, defect reports, the approval chain and the generator.', 'No call', 'Untimed', 0],
+        ['Night 2 · 6 PM', 'The Gear Bot', 'Gear wall under attack', 'The first real night. After the first power dip the gear bot climbs onto the gear wall, and it starts by 8 PM even if the power never dips.', 'Partner, 6:30 PM', '6 min', 1],
+        ['Night 3 · 6 PM', 'The Toys Move', 'Corrupted toys', 'Corrupted toys change pose while you look away and can break into the office. A corrupted toy you approve now walks in too.', 'Partner and Mia, 8:30 PM', '6 min 54 s', 2],
+        ['Night 4 · 6 PM', 'The Warehouse', 'The door behind you', 'The warehouse door can open, and the creature stitched from all three toys comes closer in the dark.', 'Partner, 10:30 PM', '7 min 48 s', 3],
+        ['Night 5 · 6 PM', 'All at Once', 'No breathing room', 'The warehouse is open from the first minute and every threat is live at once.', 'Mia calls at 9 PM, too late to pick up; her voicemail plays', '9 min', 4]
+      ],
+      carryTitle: 'What carries over',
+      carry: 'Pay, reports and family choices carry over until Friday. Every shift pays $20, and the week ends at the dining table: whether the paycheck covers the $120 household bill, and how the family feels after your calls, decide which ending you get.',
+      engTitle: 'Under the Desk', engKicker: '03 · GAMEPLAY ENGINEERING · UNITY C#',
       eng: [
         ['The look-away rule', 'Four pose stages on a timer that runs only while the player faces another wall or has the console open. Watching the window is always safe, so the fear comes from choosing to turn.'],
         ['Tuned from a spreadsheet', '216 values and 132 text entries load from CSV files. The designer can rebalance a night or rewrite a prompt without opening a script.'],
-        ['Five nights, rules added one at a time', 'The gear bot arrives on Night 2, moving toys on Night 3 and the warehouse on Night 4. Pay, reports and family choices carry over until Friday.']
+        ['One factory scene, four nights', 'Nights 2 to 5 reuse one factory scene. Each threat switches on from a “first night” value in the tuning spreadsheet, so moving a mechanic to another night is a one-cell change. Progress is saved at the start of every night, which unlocks a level select that replays any night with the pay and calls you had when it began.']
       ],
-      soundTitle: 'Sound Design', soundKicker: '03 · SOUND DESIGN · INTERACTIVE SFX MAP',
+      soundTitle: 'Sound Design', soundKicker: '04 · SOUND DESIGN · INTERACTIVE SFX MAP',
       soundLede: 'You can face only one wall, so your ears have to watch the other three. Every sound plays from the wall it belongs to, and the player turns toward a problem before seeing it. Headphones on.',
       mode: { day: 'Orientation · Day', night: 'Night Shift' },
       modeLede: {
@@ -46,25 +58,31 @@
         ['Escalate it', 'The power alarm repeats every 4 s under 20%. Warehouse footsteps rise from half to full volume.'],
         ['Make room for it', 'During family calls the factory drops to 35%, quiet enough for a voice, loud enough to worry you.']
       ],
-      midiTitle: 'Composed as MIDI', midiKicker: '04 · AUDIO PRODUCTION · MIDI COMPOSITION · CLICK A SOUND',
+      midiTitle: 'Composed as MIDI', midiKicker: '05 · AUDIO PRODUCTION · MIDI COMPOSITION · CLICK A SOUND',
       midiLede: 'Each layer of a sound sits on its own sampler pad, and MIDI notes decide when it hits, how hard and at what pitch. A hit can be re-timed or swapped and the whole effect bounced again in seconds.',
       play: '▶ Play', lanes: n => `${n} lane${n > 1 ? 's' : ''}`, notes: n => `${n} note${n > 1 ? 's' : ''}`, melody: 'Blackout melody',
       stats: [['42', 'sound effects'], ['169', 'mixed stems'], ['79', 'MIDI lanes'], ['660', 'notes']],
-      toolTitle: 'Art Swap', toolKicker: '05 · TOOLS · UNITY EDITOR PLUGIN (C#)',
+      toolTitle: 'Art Swap', toolKicker: '06 · TOOLS · UNITY EDITOR PLUGIN',
       toolLede: 'On a five-person team, gameplay cannot wait for final models. Art Swap gives every prop a named slot that starts with a placeholder. When the artist drops an FBX with the same name into one folder, a single menu click swaps it in across the scene, and one more click swaps it back.',
-      before: 'Placeholder', after: 'Artist version', drag: 'Drag to compare · same room, same code',
-      views: { right: 'Gear wall', left: 'Generator', front: 'Conveyor toy' },
+      before: 'One-level prototype', after: 'Final five-night build', drag: 'Drag to compare · same seat, same camera',
+      views: { front: 'Front desk', right: 'Gear wall', left: 'Generator' },
       cmds: [
         ['Use Artist Versions', 'Finds every slot, including hidden ones, loads the model that matches its name and reports how many are still waiting.'],
         ['Use Placeholders', 'Returns the whole scene to placeholders, so a broken import never blocks a playtest.'],
         ['Refresh Bunny / Robot / Bear', 'Rebuilds a toy prefab from its model: fits it to belt height, sorts its meshes into normal and defective parts, and leaves finished rigs alone.']
       ],
       toolFacts: [['50', 'art slots in the factory scene'], ['1', 'click each way'], ['0', 'scene references to re-link']],
-      toolCode: 'The core of the plugin, abridged', codeNote: 'Gameplay code asks the slot for its model, so it never needs to know which version is showing.',
+      cmdLabel: 'Menu command', compareNote: 'Both shots are taken from the player’s seat in the game’s own scenes: the one-level prototype the team playtested, and the final five-night build after the art arrived.',
+      howTitle: 'How a slot works',
+      how: [
+        ['Give every prop a slot', 'Each prop sits in a named slot that starts with a placeholder, so the room is playable from the first day of production.'],
+        ['Drop in the art', 'The artist exports the finished model under the same name into one folder. Nothing in the scene has to be re-linked.'],
+        ['Gameplay never notices', 'Gameplay asks the slot for its model, so it never needs to know which version is showing, and an unfinished room is always ready to playtest.']
+      ],
       credits: 'Made With', creditText: 'Luna Lin (producer), Jack Fisher (designer), Lauren Maring (artist) and Erica Lin (QA). Voices: Luna Lin, Jack Fisher, Cris Cerda and MaryAnne Murray. The trailer is all in-engine footage, and its score is built only from the game’s own sound stems.'
     },
     zh: {
-      jump: [['ns-play', '玩法'], ['ns-sound', '声音设计'], ['ns-tools', '工具']],
+      toc: [['ns-play', '游戏设计 · 核心循环'], ['ns-levels', '游戏设计 · 关卡推进'], ['ns-eng', '玩法工程 · Unity C#'], ['ns-sound', '声音设计 · 音效地图'], ['ns-midi', '音频制作 · MIDI 编排'], ['ns-tools', '工具 · 编辑器插件']],
       playTitle: '四面墙，一支手电', playKicker: '01 · 游戏设计 · 核心循环',
       playLede: '你始终坐在桌前，只能左转、右转或回头。每一次转身，都是在决定放弃盯住什么。',
       lead: ['你不看的东西，会动', '异常玩偶只在你面向别处时改变姿势。回头，它歪了脑袋；再回头，它的眼睛已经发红。错过最后一次警告，它就会跳下传送带，钻进你的办公室。'],
@@ -75,13 +93,25 @@
         ['warehouse', '身后', '用光盯住它', '到了后几夜，仓库门会自己打开。一个由三种玩偶拼成的东西在黑暗里逐步靠近。用光束照住它，它才会后退。']
       ],
       phone: ['家里总在最糟的时候来电', '伴侣和女儿会在值班途中打来电话。通话期间，所有威胁的速度变为 1.5 倍。接听要分心，挂断则会失去家人。'],
-      engTitle: '桌面之下', engKicker: '02 · 玩法工程 · Unity C#',
+      levelsTitle: '一周五个班次，每晚一条新规则', levelsKicker: '02 · 游戏设计 · 关卡推进',
+      levelsLede: '一周共五个班次。第一天在白天教会玩家每一个工位，没有任何威胁。此后每一夜都加入一个新威胁，时长更长一点，并多一通家里的电话。',
+      shiftNew: '本班新增', shiftCall: '家人来电', shiftLen: '实际时长',
+      shifts: [
+        ['第 1 天 · 上午 10 点', '入职培训', '熟悉每个工位', '有引导的练习：15 只玩偶，不计班次时间，也没有威胁。主管带你走一遍两项测试、缺陷报告、放行链条和发电机。', '无来电', '不限时', 0],
+        ['第 2 夜 · 晚上 6 点', '齿轮机器人', '齿轮墙遇袭', '第一个真正的夜班。第一次电量下跌后，齿轮机器人爬上齿轮墙；即使电量从未下跌，它也会在晚上 8 点前出现。', '伴侣 · 晚上 6:30', '6 分钟', 1],
+        ['第 3 夜 · 晚上 6 点', '玩偶会动', '异常玩偶', '异常玩偶会在你移开视线时改变姿势，并可能闯进办公室。被你放行的异常玩偶也会走进来。', '伴侣与 Mia · 晚上 8:30', '6 分 54 秒', 2],
+        ['第 4 夜 · 晚上 6 点', '仓库', '身后的门', '仓库门可能打开，由三种玩偶拼成的怪物会在黑暗中逼近。', '伴侣 · 晚上 10:30', '7 分 48 秒', 3],
+        ['第 5 夜 · 晚上 6 点', '同时来袭', '没有喘息', '仓库从第一分钟起就敞开，所有威胁同时存在。', 'Mia 晚上 9 点来电，来不及接听，只剩语音留言', '9 分钟', 4]
+      ],
+      carryTitle: '会延续的东西',
+      carry: '工资、报告与家庭选择会一直延续到周五。每个班次工资 20 美元，一周在餐桌前结束：薪水能否付清 120 美元的家庭账单，以及家人在一通通电话之后的感受，共同决定你得到哪种结局。',
+      engTitle: '桌面之下', engKicker: '03 · 玩法工程 · Unity C#',
       eng: [
         ['“移开视线”规则', '四个姿势阶段由计时器推进，而计时器只在玩家面向别处或打开控制台时运行。盯着窗口永远安全，恐惧来自你主动转身的那一刻。'],
         ['用表格调平衡', '216 个数值与 132 条文本都从 CSV 读取。设计师不必打开脚本，就能重新平衡一夜的难度或改写一句提示。'],
-        ['五个夜晚，规则逐条加入', '第二夜出现齿轮机器人，第三夜玩偶开始移动，第四夜仓库开启。工资、报告与家庭选择会一直延续到周五。']
+        ['一个工厂场景，四个夜晚', '第 2 到第 5 夜共用同一个工厂场景。每个威胁从调参表里的“首次出现夜晚”开启，把某个机制挪到另一夜只需改一个单元格。每一夜开始时都会存档，并解锁关卡选择，可以带着当晚开始时的工资与通话记录重玩任意一夜。']
       ],
-      soundTitle: '声音设计', soundKicker: '03 · 声音设计 · 可交互音效地图',
+      soundTitle: '声音设计', soundKicker: '04 · 声音设计 · 可交互音效地图',
       soundLede: '你只能面对一面墙，另外三面要靠耳朵来看守。每个声音都从它所属的墙面发出，让玩家在看见问题之前就先转过身去。建议佩戴耳机。',
       mode: { day: '入职培训 · 白天', night: '夜班' },
       modeLede: {
@@ -100,21 +130,27 @@
         ['逐级加压', '电量低于 20% 时警报每 4 秒响一次；仓库脚步声从一半音量升到最大。'],
         ['让出空间', '家人来电时，工厂声压低到 35%：足够听清人声，也足够让你不安。']
       ],
-      midiTitle: '用 MIDI 编排音效', midiKicker: '04 · 音频制作 · MIDI 编排 · 点击任意音效',
+      midiTitle: '用 MIDI 编排音效', midiKicker: '05 · 音频制作 · MIDI 编排 · 点击任意音效',
       midiLede: '声音的每一层都放在独立的采样打击垫上，由 MIDI 音符决定何时触发、力度多大、音高多少。任何一击都能重新定时或替换，几秒内就能重新导出。',
       play: '▶ 播放', lanes: n => `${n} 条音轨`, notes: n => `${n} 个音符`, melody: '停电旋律',
       stats: [['42', '个音效'], ['169', '条混音分轨'], ['79', '条 MIDI 音轨'], ['660', '个音符']],
-      toolTitle: 'Art Swap 美术替换', toolKicker: '05 · 工具 · Unity 编辑器插件（C#）',
+      toolTitle: 'Art Swap 美术替换', toolKicker: '06 · 工具 · Unity 编辑器插件',
       toolLede: '五个人的团队里，玩法不能等最终模型。Art Swap 为每件道具设置一个带名字的插槽，先放占位模型。美术把同名 FBX 放进指定文件夹，点一次菜单，整个场景就换上新模型；再点一次，即可换回。',
-      before: '占位模型', after: '美术版本', drag: '拖动对比 · 同一房间，同一套代码',
-      views: { right: '齿轮墙', left: '发电机', front: '传送带玩偶' },
+      before: '单关原型', after: '五夜最终版', drag: '拖动对比 · 同一座位，同一机位',
+      views: { front: '正面工作台', right: '齿轮墙', left: '发电机' },
       cmds: [
         ['Use Artist Versions', '找到所有插槽（包括隐藏的），载入同名模型，并报告还有多少件在等待美术。'],
         ['Use Placeholders', '让整个场景回到占位模型，即使导入出错，也不会耽误试玩。'],
         ['Refresh Bunny / Robot / Bear', '从模型重建玩偶预制体：适配传送带高度，把网格归类为正常与缺陷部件，已完成绑定的预制体则保持不动。']
       ],
       toolFacts: [['50', '个场景美术插槽'], ['1', '次点击即可切换'], ['0', '处引用需要重新连接']],
-      toolCode: '插件核心（节选）', codeNote: '玩法代码只向插槽索取模型，因此不需要知道当前显示的是哪个版本。',
+      cmdLabel: '菜单命令', compareNote: '两张图都取自游戏场景中的玩家座位：一张是团队试玩用的单关原型，一张是美术到位后的五夜最终版。',
+      howTitle: '插槽如何运作',
+      how: [
+        ['每件道具一个插槽', '每件道具都放在一个有名字的插槽里，先用占位模型，所以从制作第一天起房间就能试玩。'],
+        ['放入美术资源', '美术把完成的模型以同样的名字导出到同一个文件夹。场景里的任何引用都不需要重新连接。'],
+        ['玩法完全无感', '玩法只向插槽索取模型，不需要知道当前显示的是哪个版本，因此未完成的房间随时可以试玩。']
+      ],
       credits: '共同制作', creditText: 'Luna Lin（制作人）、Jack Fisher（设计）、Lauren Maring（美术）、Erica Lin（QA）。配音：Luna Lin、Jack Fisher、Cris Cerda、MaryAnne Murray。预告片全部为引擎内实机画面，配乐全部取自游戏自身的音效分轨。'
     }
   };
@@ -199,33 +235,6 @@
   const ROLL_ORDER = ['PowerNote1', 'LowPowerAlarm', 'GearsRunning', 'Burn', 'ChainPull', 'WarehouseDoor', 'StorageHeadShake', 'PhoneRing', 'ConveyorMotor', 'AlarmClock', 'PowerDrain', 'MenuJingle'];
   const LANES = ['#4E5E91', '#A8412A', '#B8862F', '#6B4FA0', '#3A7B5C', '#2F7F9A', '#8a5a7a', '#5b6b2f', '#9a6b4a', '#44506e', '#7a3f3f'];
 
-  const CODE = `public class ArtSlot : MonoBehaviour
-{
-    public string id;
-    public GameObject placeholder;
-    public GameObject artist;
-
-    public string ArtistPath => $"Assets/FunFactory/Art/Artist/{id}.fbx";
-    public GameObject Model => artist && artist.activeSelf
-        ? artist : placeholder.transform.GetChild(0).gameObject;
-}
-
-[MenuItem("FunFactory/Art/Use Artist Versions")]
-static void UseArtist()
-{
-    foreach (var slot in Slots())
-    {
-        var model = AssetDatabase
-            .LoadAssetAtPath<GameObject>(slot.ArtistPath);
-        if (!model) { missing++; continue; }
-        if (!slot.artist)
-            slot.artist = (GameObject)PrefabUtility
-                .InstantiatePrefab(model, slot.transform);
-        Toggle(slot, true);
-        swapped++;
-    }
-}`;
-
   let ctx = null, master = null, useElement = location.protocol === 'file:';
   let timers = [], run = 0, gearLoop = null, ambience = null, rollFrame = 0;
   const buffers = {}, active = new Set();
@@ -309,8 +318,6 @@ static void UseArtist()
 
   const facts = list => `<div class="ns-facts">${list.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
 
-  const escapeHtml = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
   function gameplay(t) {
     return `
       ${head(t.playTitle, t.playKicker, 'ns-play')}
@@ -332,7 +339,26 @@ static void UseArtist()
         <div class="ns-frame">${clip('phone')}</div>
         <div><h3>${t.phone[0]}</h3><p>${t.phone[1]}</p></div>
       </div>
-      ${head(t.engTitle, t.engKicker)}
+      ${head(t.levelsTitle, t.levelsKicker, 'ns-levels')}
+      <p class="ns-lede">${t.levelsLede}</p>
+      <ol class="ns-shifts">
+        ${t.shifts.map(([when, name, fresh, body, call, len, level]) => `
+          <li style="--lvl:${level}">
+            <div class="ns-shift-when">${when}</div>
+            <h3>${name}</h3>
+            <div class="ns-shift-meter" aria-hidden="true">${[1, 2, 3, 4].map(i => `<i class="${i <= level ? 'on' : ''}"></i>`).join('')}</div>
+            <dl>
+              <dt>${t.shiftNew}</dt><dd>${fresh}</dd>
+            </dl>
+            <p>${body}</p>
+            <dl class="ns-shift-foot">
+              <dt>${t.shiftCall}</dt><dd>${call}</dd>
+              <dt>${t.shiftLen}</dt><dd>${len}</dd>
+            </dl>
+          </li>`).join('')}
+      </ol>
+      <div class="ns-carry"><h3>${t.carryTitle}</h3><p>${t.carry}</p></div>
+      ${head(t.engTitle, t.engKicker, 'ns-eng')}
       <div class="ns-notes">${t.eng.map(([title, body]) => `<div><h3>${title}</h3><p>${body}</p></div>`).join('')}</div>`;
   }
 
@@ -403,7 +429,7 @@ static void UseArtist()
         <div class="ns-cuelist"></div>
       </div>
       <div class="ns-notes four">${t.rules.map(([title, body]) => `<div><h3>${title}</h3><p>${body}</p></div>`).join('')}</div>
-      ${head(t.midiTitle, t.midiKicker)}
+      ${head(t.midiTitle, t.midiKicker, 'ns-midi')}
       <p class="ns-lede">${t.midiLede}</p>
       <div class="ns-midi">
         <div class="ns-sfxlist"></div>
@@ -424,15 +450,19 @@ static void UseArtist()
         <span class="stage-hint">${t.drag}</span>
       </div>
       <div class="ns-compare" style="--x:50%">
-        <img class="ns-after" src="${IMG}art_right_artist.jpg" alt="${t.after}" draggable="false">
-        <img class="ns-before" src="${IMG}art_right_placeholder.jpg" alt="${t.before}" draggable="false">
+        <img class="ns-after" src="${IMG}swap_front_after.jpg" alt="${t.after}" draggable="false">
+        <img class="ns-before" src="${IMG}swap_front_before.jpg" alt="${t.before}" draggable="false">
         <span class="split-label l">${t.before}</span><span class="split-label r">${t.after}</span>
         <input type="range" min="0" max="100" value="50" aria-label="${t.drag}">
       </div>
+      <p class="ns-compare-note">${t.compareNote}</p>
       ${facts(t.toolFacts)}
       <div class="ns-tool">
-        <div class="ns-cmds">${t.cmds.map(([name, body]) => `<div><code>FunFactory ▸ Art ▸ ${name}</code><p>${body}</p></div>`).join('')}</div>
-        <figure><figcaption>${t.toolCode}</figcaption><pre><code>${escapeHtml(CODE)}</code></pre><p>${t.codeNote}</p></figure>
+        <div class="ns-how">
+          <h3>${t.howTitle}</h3>
+          <ol>${t.how.map(([title, body]) => `<li><h4>${title}</h4><p>${body}</p></li>`).join('')}</ol>
+        </div>
+        <div class="ns-cmds">${t.cmds.map(([name, body]) => `<div><span class="ns-cmd-label">${t.cmdLabel}</span><h4>${name}</h4><p>${body}</p></div>`).join('')}</div>
       </div>`;
   }
 
@@ -456,12 +486,10 @@ static void UseArtist()
     const t = TEXT[lang];
     const pickLang = (en, zh) => lang === 'zh' ? zh : en;
     root.innerHTML = `
-      <nav class="ns-jump">${t.jump.map(([id, label]) => `<button type="button" data-jump="${id}">${label}</button>`).join('')}</nav>
       ${gameplay(t)}${sound(t)}${tools(t)}
       <div class="editorial-grid ns-credits"><div class="ed-label">${t.credits}</div><div class="ed-craft">${t.creditText}</div></div>`;
     const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
 
-    $$('[data-jump]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.jump).scrollIntoView({ behavior: 'smooth' })));
 
     const watcher = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
       if (isIntersecting) target.play().catch(() => {});
@@ -661,10 +689,13 @@ static void UseArtist()
     $('.ns-compare input').addEventListener('input', e => compare.style.setProperty('--x', `${e.target.value}%`));
     $$('[data-view]').forEach(b => b.addEventListener('click', () => {
       $$('[data-view]').forEach(x => x.classList.toggle('active', x === b));
-      $('.ns-after').src = `${IMG}art_${b.dataset.view}_artist.jpg`;
-      $('.ns-before').src = `${IMG}art_${b.dataset.view}_placeholder.jpg`;
+      $('.ns-after').src = `${IMG}swap_${b.dataset.view}_after.jpg`;
+      $('.ns-before').src = `${IMG}swap_${b.dataset.view}_before.jpg`;
     }));
   }
 
-  window.NiceShift = { mount, stop };
+  /* Sections for the project page's Contents rail, one entry per production track */
+  const toc = lang => (TEXT[lang] || TEXT.en).toc.map(([id, label]) => ({ id, label }));
+
+  window.NiceShift = { mount, stop, toc };
 })();

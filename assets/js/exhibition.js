@@ -1125,7 +1125,6 @@
       : (hasShader ? '← Back to highlights' : '← Back to more works');
     const ideaLbl = lang === 'zh' ? '体验目标与创作意图' : 'The Vision';
     const instLbl = lang === 'zh' ? '媒介与管线' : 'Instruments';
-    const docLbl = lang === 'zh' ? '完整工程归档 (/viewdoc) →' : 'Engineering archive (/viewdoc) →';
     const nextLbl = lang === 'zh' ? `下一件作品：${nextProj.title} →` : `Next piece: ${nextProj.title} →`;
 
     /* Hero Stage: If a project has capture/video, show capture directly (NO optional shader-pass switcher).
@@ -1386,16 +1385,17 @@
     ` : '';
 
     const moduleHtml = p.module ? `<section class="proj-anchor" id="sec-module"><div id="proj-module-root"></div></section>` : '';
-    const viewdocLinkHtml = p.viewdocUrl
-      ? `<a class="quiet-link" href="${asset(p.viewdocUrl)}" style="text-decoration:none;">${docLbl}</a>`
-      : '';
 
     /* Build dynamic sticky left sidebar TOC */
     const tocItems = [{ id: 'sec-overview', label: lang === 'zh' ? '作品概览' : 'Overview' }];
     if (p.audioShowcase) tocItems.push({ id: 'sec-audio', label: lang === 'zh' ? '原创配乐与音效' : 'Score & SFX' });
     if (p.layerInspector) tocItems.push({ id: 'sec-inspector', label: lang === 'zh' ? (p.layerInspector.tocZh || p.layerInspector.titleZh) : (p.layerInspector.tocEn || p.layerInspector.titleEn) });
     if (p.materialShelf) tocItems.push({ id: 'sec-materials', label: lang === 'zh' ? '16 套实时材质' : '16-Shader Library' });
-    if (p.module) tocItems.push({ id: 'sec-module', label: lang === 'zh' ? '互动控制台' : 'Interactive Lab' });
+    if (p.module) {
+      const modToc = window[p.module] && typeof window[p.module].toc === 'function' ? window[p.module].toc(lang) : null;
+      if (modToc && modToc.length) modToc.forEach(it => tocItems.push(it));          // one entry per track inside the module
+      else tocItems.push({ id: 'sec-module', label: lang === 'zh' ? '互动控制台' : 'Interactive Lab' });
+    }
     if (p.storyboardDeck) tocItems.push({ id: 'sec-storyboard', label: lang === 'zh' ? (p.storyboardDeck.tocZh || '手绘分镜') : (p.storyboardDeck.tocEn || 'Storyboards') });
     if (p.studies && p.studies.length) {
       p.studies.forEach((st, idx) => {
@@ -1433,7 +1433,6 @@
       </div>
       <div class="quiet-viewdoc-bar">
         <button class="quiet-link" id="proj-next" type="button">${nextLbl}</button>
-        ${viewdocLinkHtml}
       </div>
     `;
 
@@ -1469,6 +1468,11 @@
 
     document.getElementById('proj-back').addEventListener('click', () => showView(backTarget));
     document.getElementById('proj-next').addEventListener('click', () => goToProject(nextSlug));
+
+    /* Mount the project's interactive module first, so its sections exist for the Contents rail */
+    if (p.module && window[p.module] && typeof window[p.module].mount === 'function') {
+      window[p.module].mount(document.getElementById('proj-module-root'), lang);
+    }
 
     /* Sticky TOC smooth scroll + active highlight */
     const tocLinks = Array.from(container.querySelectorAll('.proj-toc-link'));
@@ -1529,9 +1533,6 @@
       }
     }
 
-    if (p.module && window[p.module] && typeof window[p.module].mount === 'function') {
-      window[p.module].mount(document.getElementById('proj-module-root'), lang);
-    }
 
     if (p.layerInspector && p.layerInspector.items) {
       const items = p.layerInspector.items;
