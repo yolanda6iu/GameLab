@@ -9,3 +9,6 @@ assets/video/
 
 # preview images saved by Claude
 Claude outputs/
+
+# scratch contact sheets left by Claude
+.tmp-claude/

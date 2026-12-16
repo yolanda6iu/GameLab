@@ -1354,6 +1354,15 @@ a, button, summary, label, select, [role="button"] { cursor: var(--cur-pointer);
 .proj-toc-num {
   font-family: var(--font-mono); font-size: 9.5px; color: var(--accent); flex-shrink: 0;
 }
+/* Sections related to the skill filter the visitor came from */
+.proj-toc-focus {
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink); background: rgba(78, 94, 145, 0.10); border-radius: 6px; padding: 7px 8px; margin: 0 0 8px;
+}
+.proj-toc-focus span { color: var(--muted); }
+.proj-toc-link.related { color: var(--ink); background: rgba(78, 94, 145, 0.08); }
+.proj-toc-link.related::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: auto; align-self: center; flex-shrink: 0; }
+.proj-toc-link.related.active { background: rgba(255, 255, 255, 0.9); }
 .proj-body-col { min-width: 0; }
 .proj-anchor { scroll-margin-top: 96px; }
 
@@ -1510,6 +1519,7 @@ a, button, summary, label, select, [role="button"] { cursor: var(--cur-pointer);
 .proj-hero-still {
   aspect-ratio: auto !important;
   height: auto !important;
+  width: fit-content !important; max-width: 100%; margin-left: auto; margin-right: auto;   /* the frame hugs the picture: no empty side bars */
   background: rgba(244, 246, 251, 0.72);
 }
 .proj-hero-still img {

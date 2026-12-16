@@ -21,7 +21,7 @@
       capHeadspace: "Fragile memory translated into physical fracture, tear-path shaders, and production tools in Unreal 5.8.",
       capLittle: "Twenty-three singing porcelain dolls sharing one skeletal soul across an eerie VR dark ride.",
       capRhythm: "Dusk shrines that breathe with every drum strike – sound bending sky color and bounce light in real time.",
-      fAll: "All", fAi: "AI & GenAI", fShaders: "Shaders & Look-Dev", fTools: "Tools & Pipelines", fGames: "Games & VR", fArt2d: "2D Art", fAudioStage: "Film, Stage & Audio",
+      fAll: "All", fTools: "Tools & Pipeline", fRender: "Rendering & Lighting", fVfx: "VFX", fArt3d: "3D Art & Rigging", fArt2d: "2D Art", fDesign: "Game Design", fStage: "Staging & Audio",
       openPiece: "Open", wipBadge: "Work in Progress",
       aboutTitle: "From cinema framing to real-time systems.",
       aboutLabel1: "Practice",
@@ -43,7 +43,7 @@
       capHeadspace: "将脆弱记忆转译为 Unreal 5.8 实时破碎、泪痕着色器与十四人团队工具链。",
       capLittle: "二十三个瓷偶共享同一套骨骼灵魂的暗黑 VR 游船体验。",
       capRhythm: "随鼓点呼吸的暮色神龛，声音实时牵动天光与漫反射。",
-      fAll: "全部", fAi: "AI 与生成式工具", fShaders: "着色器与视觉开发", fTools: "工具与管线", fGames: "游戏与 VR", fArt2d: "2D 美术", fAudioStage: "电影、舞台与声音",
+      fAll: "全部", fTools: "工具与管线", fRender: "渲染与灯光", fVfx: "特效", fArt3d: "3D 美术与绑定", fArt2d: "2D 美术", fDesign: "游戏设计", fStage: "舞台与声音",
       openPiece: "进入", wipBadge: "制作中 · WIP",
       aboutTitle: "从银幕构图到实时交互系统。",
       aboutLabel1: "创作路径",
@@ -637,7 +637,7 @@
       ['u_res','u_imgRes','u_time','u_mouse','u_reveal','u_dragX','u_dragY','u_hover','u_tint','u_texFinal'].forEach(u => {
         st.locs[u] = gl.getUniformLocation(st.program, u);
       });
-      st.texFinal = loadTexture(gl, asset((!STANDALONE_SLUG && PROJECTS[slug].windowImg) || PROJECTS[slug].finalImg), (w, h) => {
+      st.texFinal = loadTexture(gl, asset(PROJECTS[slug].windowImg || PROJECTS[slug].finalImg), (w, h) => {
         st.imgRes = [w, h];
         st.ready = true;
         if (st.el) st.el.classList.add('gl-ready');
@@ -670,14 +670,16 @@
     }
   }, { passive: true });
 
-  function goToProject(slug) {
+  /* Opened from "All" or a highlight: start at the top. Opened from a skill filter: ?focus=<skill>
+     jumps to the first section tagged with that skill and marks the related entries in Contents. */
+  function goToProject(slug, focus) {
     if (!slug || !PROJECTS[slug]) return;
-    if (STANDALONE_SLUG) {
-      window.location.href = `${slug}.html`;
-    } else {
-      window.location.href = `projects/${slug}.html`;
-    }
+    haltMedia();
+    const q = focus && focus !== 'all' ? `?focus=${encodeURIComponent(focus)}` : '';
+    window.location.href = (STANDALONE_SLUG ? '' : 'projects/') + `${slug}.html${q}`;
   }
+  const FOCUS = new URLSearchParams(window.location.search).get('focus');
+  let focusJumped = false;
 
   Object.keys(windowStates).forEach(slug => {
     const st = windowStates[slug];
@@ -758,7 +760,7 @@
   function openStageItem(item) {
     if (!item) return;
     if (item.slug && PROJECTS[item.slug]) {
-      goToProject(item.slug);
+      goToProject(item.slug, stageFilter);
     }
   }
 
@@ -1016,6 +1018,23 @@
     activeAudio = null;
   }
 
+  /* Stop every video, embed and sound on the page. Called before any navigation and when the page is hidden,
+     so a film or score never keeps playing after the visitor leaves the project. */
+  function haltMedia() {
+    stopActiveAudio();
+    document.querySelectorAll('video, audio').forEach(m => { try { m.pause(); } catch (e) {} });
+    document.querySelectorAll('iframe').forEach(f => {
+      try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*'); } catch (e) {}
+      f.dataset.haltedSrc = f.getAttribute('src') || '';
+      f.setAttribute('src', 'about:blank');
+    });
+  }
+  window.addEventListener('pagehide', haltMedia);
+  window.addEventListener('pageshow', (e) => {            // restored from the back/forward cache: bring the embeds back, paused
+    if (!e.persisted) return;
+    document.querySelectorAll('iframe[data-halted-src]').forEach(f => { if (f.dataset.haltedSrc) f.setAttribute('src', f.dataset.haltedSrc); f.removeAttribute('data-halted-src'); });
+  });
+
   function showView(route, slug = null, pushHash = true) {
     if (document.body.dataset.page === 'shaders') {
       if (route === 'home') window.location.href = 'index.html';
@@ -1026,6 +1045,7 @@
       return;
     }
     if (STANDALONE_SLUG) {
+      haltMedia();
       if (route === 'home') window.location.href = '../index.html';
       else if (route === 'work') window.location.href = '../index.html#work';
       else if (route === 'about') window.location.href = '../index.html#about';
@@ -1145,7 +1165,7 @@
     } else if (hasShader) {
       heroStageHtml = `
         <div class="proj-shader-stage" id="proj-shader-stage">
-          <img class="aperture-fallback" src="${asset(p.finalImg)}" alt="${p.title}">
+          <img class="aperture-fallback" src="${asset(p.windowImg || p.finalImg)}" alt="${p.title}">
           <span class="split-label l">Final</span>
           <span class="split-label r">${p.passLabel || 'Shader Pass'}</span>
         </div>
@@ -1388,24 +1408,28 @@
 
     /* Build dynamic sticky left sidebar TOC */
     const tocItems = [{ id: 'sec-overview', label: lang === 'zh' ? '作品概览' : 'Overview' }];
-    if (p.audioShowcase) tocItems.push({ id: 'sec-audio', label: lang === 'zh' ? '原创配乐与音效' : 'Score & SFX' });
-    if (p.layerInspector) tocItems.push({ id: 'sec-inspector', label: lang === 'zh' ? (p.layerInspector.tocZh || p.layerInspector.titleZh) : (p.layerInspector.tocEn || p.layerInspector.titleEn) });
-    if (p.materialShelf) tocItems.push({ id: 'sec-materials', label: lang === 'zh' ? '16 套实时材质' : '16-Shader Library' });
+    if (p.audioShowcase) tocItems.push({ id: 'sec-audio', cats: p.audioShowcase.cats, label: lang === 'zh' ? '原创配乐与音效' : 'Score & SFX' });
+    if (p.layerInspector) tocItems.push({ id: 'sec-inspector', cats: p.layerInspector.cats, label: lang === 'zh' ? (p.layerInspector.tocZh || p.layerInspector.titleZh) : (p.layerInspector.tocEn || p.layerInspector.titleEn) });
+    if (p.materialShelf) tocItems.push({ id: 'sec-materials', cats: p.materialShelf.cats, label: lang === 'zh' ? '16 套实时材质' : '16-Shader Library' });
     if (p.module) {
       const modToc = window[p.module] && typeof window[p.module].toc === 'function' ? window[p.module].toc(lang) : null;
       if (modToc && modToc.length) modToc.forEach(it => tocItems.push(it));          // one entry per track inside the module
       else tocItems.push({ id: 'sec-module', label: lang === 'zh' ? '互动控制台' : 'Interactive Lab' });
     }
-    if (p.storyboardDeck) tocItems.push({ id: 'sec-storyboard', label: lang === 'zh' ? (p.storyboardDeck.tocZh || '手绘分镜') : (p.storyboardDeck.tocEn || 'Storyboards') });
+    if (p.storyboardDeck) tocItems.push({ id: 'sec-storyboard', cats: p.storyboardDeck.cats, label: lang === 'zh' ? (p.storyboardDeck.tocZh || '手绘分镜') : (p.storyboardDeck.tocEn || 'Storyboards') });
     if (p.studies && p.studies.length) {
       p.studies.forEach((st, idx) => {
         tocItems.push({
           id: `sec-study-${idx}`,
+          cats: st.cats,
           label: lang === 'zh' ? (st.tocZh || st.titleZh) : (st.tocEn || st.titleEn)
         });
       });
     }
 
+    const focusCat = FOCUS && tocItems.some(it => (it.cats || []).includes(FOCUS)) ? FOCUS : null;
+    const isRelated = it => Boolean(focusCat) && (it.cats || []).includes(focusCat);
+    const focusLabel = focusCat ? (I18N[lang]['f' + focusCat.charAt(0).toUpperCase() + focusCat.slice(1)] || focusCat) : '';
     const useToc = tocItems.length >= 2;
     container.classList.toggle('has-toc', useToc);
 
@@ -1439,10 +1463,11 @@
     const tocSidebarHtml = useToc ? `
       <aside class="proj-toc" aria-label="Section navigation">
         <div class="proj-toc-head">${lang === 'zh' ? '目录导航' : 'Contents'}</div>
+        ${focusCat ? `<div class="proj-toc-focus"><span>${lang === 'zh' ? '相关章节' : 'Related to'}</span> ${focusLabel}</div>` : ''}
         <ul class="proj-toc-list">
           ${tocItems.map((it, idx) => `
             <li>
-              <a class="proj-toc-link ${idx === 0 ? 'active' : ''}" href="#${it.id}" data-toc-target="${it.id}">
+              <a class="proj-toc-link ${idx === 0 ? 'active' : ''} ${isRelated(it) ? 'related' : ''}" href="#${it.id}" data-toc-target="${it.id}">
                 <span class="proj-toc-num">${String(idx + 1).padStart(2, '0')}</span>
                 <span>${it.label}</span>
               </a>
@@ -1472,6 +1497,15 @@
     /* Mount the project's interactive module first, so its sections exist for the Contents rail */
     if (p.module && window[p.module] && typeof window[p.module].mount === 'function') {
       window[p.module].mount(document.getElementById('proj-module-root'), lang);
+    }
+
+    /* Arrived from a skill filter: land on the first section that shows that skill */
+    if (focusCat && !focusJumped) {
+      focusJumped = true;
+      const first = tocItems.find(isRelated);
+      const jump = () => { const el = first && document.getElementById(first.id); if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' }); };
+      requestAnimationFrame(jump);
+      window.addEventListener('load', jump, { once: true });      // again once media has sized the page
     }
 
     /* Sticky TOC smooth scroll + active highlight */

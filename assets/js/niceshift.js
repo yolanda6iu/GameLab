@@ -695,7 +695,8 @@
   }
 
   /* Sections for the project page's Contents rail, one entry per production track */
-  const toc = lang => (TEXT[lang] || TEXT.en).toc.map(([id, label]) => ({ id, label }));
+  const TOC_CATS = { 'ns-play': ['design'], 'ns-levels': ['design'], 'ns-eng': ['design'], 'ns-sound': ['stage'], 'ns-midi': ['stage'], 'ns-tools': ['tools'] };
+  const toc = lang => (TEXT[lang] || TEXT.en).toc.map(([id, label]) => ({ id, label, cats: TOC_CATS[id] }));
 
   window.NiceShift = { mount, stop, toc };
 })();
