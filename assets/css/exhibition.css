@@ -213,14 +213,17 @@ a, button, summary, label, select, [role="button"] { cursor: var(--cur-pointer);
     gap: 24px; align-items: end;
   }
 
+  .piece-weather .aperture-wrap { grid-column: 1 / 9; grid-row: 1; }
+  .piece-weather .piece-meta { grid-column: 9 / 13; grid-row: 1; align-self: center; margin-top: 0; z-index: 8; }
+
   .piece-feeding .aperture-wrap { grid-column: 5 / 13; grid-row: 1; }
   .piece-feeding .piece-meta { grid-column: 1 / 5; grid-row: 1; align-self: center; margin-top: 0; z-index: 8; }
 
   .piece-sd .aperture-wrap { grid-column: 1 / 8; }
   .piece-sd .piece-meta { grid-column: 9 / 13; align-self: center; }
 
-  .piece-headspace .aperture-wrap { grid-column: 4 / 13; }
-  .piece-headspace .piece-meta { grid-column: 1 / 4; align-self: end; padding-bottom: 18px; }
+  .piece-headspace .aperture-wrap { grid-column: 5 / 13; grid-row: 1; }
+  .piece-headspace .piece-meta { grid-column: 1 / 5; grid-row: 1; align-self: center; padding-bottom: 0; z-index: 8; }
 
   .piece-little .aperture-wrap { grid-column: 1 / 9; }
   .piece-little .piece-meta { grid-column: 9 / 13; align-self: center; }
@@ -230,7 +233,7 @@ a, button, summary, label, select, [role="button"] { cursor: var(--cur-pointer);
 
   @media (max-width: 900px) {
     .window-piece { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
-    .piece-feeding .piece-meta, .piece-headspace .piece-meta, .piece-rhythm .piece-meta { margin-top: 0; padding-bottom: 0; }
+    .piece-weather .piece-meta, .piece-feeding .piece-meta, .piece-headspace .piece-meta, .piece-rhythm .piece-meta { margin-top: 0; padding-bottom: 0; }
   }
 
   .aperture-wrap { position: relative; }
@@ -246,6 +249,7 @@ a, button, summary, label, select, [role="button"] { cursor: var(--cur-pointer);
     outline-offset: 8px;
   }
 
+  .piece-weather .aperture-frame { aspect-ratio: 1.85 / 1; }
   .piece-feeding .aperture-frame { aspect-ratio: 1.85 / 1; }
   .piece-sd .aperture-frame { aspect-ratio: 1.48 / 1; }
   .piece-headspace .aperture-frame { aspect-ratio: 1.72 / 1; }
@@ -253,6 +257,7 @@ a, button, summary, label, select, [role="button"] { cursor: var(--cur-pointer);
   .piece-rhythm .aperture-frame { aspect-ratio: 1.895 / 1; }   /* the thumbnail's own shape, so its title is never cropped */
 
   @media (max-width: 640px) {
+    .piece-weather .aperture-frame,
     .piece-feeding .aperture-frame { aspect-ratio: 1.65 / 1; }
   }
 
@@ -261,6 +266,30 @@ a, button, summary, label, select, [role="button"] { cursor: var(--cur-pointer);
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; opacity: 1; pointer-events: none;
     transition: opacity 0.35s ease;
+  }
+  .weather-cover-fallback,
+  .stage-cover-placeholder {
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+    padding: clamp(20px, 3vw, 34px);
+    background:
+      radial-gradient(circle at 68% 42%, rgba(244, 198, 134, 0.34) 0%, rgba(244, 198, 134, 0.08) 24%, rgba(16, 22, 34, 0) 56%),
+      radial-gradient(circle at 24% 30%, rgba(124, 162, 206, 0.22) 0%, rgba(16, 22, 34, 0) 52%),
+      linear-gradient(160deg, #121a28 0%, #1b2738 48%, #0f1622 100%);
+    color: rgba(244, 247, 252, 0.9);
+  }
+  .stage-cover-placeholder {
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .weather-cover-kicker {
+    font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: rgba(244, 198, 134, 0.85);
+    margin-bottom: 8px;
+  }
+  .weather-cover-title {
+    font-family: var(--font-display); font-weight: 300;
+    font-size: clamp(24px, 3vw, 38px); line-height: 1.05;
+    color: rgba(248, 250, 255, 0.94);
   }
   .aperture-frame.gl-ready .aperture-fallback,
   .proj-shader-stage.gl-ready .aperture-fallback { opacity: 0; }
@@ -1565,6 +1594,28 @@ a, button, summary, label, select, [role="button"] { cursor: var(--cur-pointer);
 .study-gallery-1 .study-media img,
 .study-gallery-1 .study-media video {
   max-height: 680px;
+}
+.study-gallery-2 .study-media.is-span-2,
+.study-gallery-3 .study-media.is-span-2 {
+  grid-column: 1 / -1;
+}
+.study-gallery-2 .study-media.is-compact,
+.study-gallery-3 .study-media.is-compact {
+  grid-column: 1 / -1;
+  width: min(68%, 680px);
+  justify-self: center;
+}
+@media (max-width: 780px) {
+  .study-gallery-2 .study-media.is-compact,
+  .study-gallery-3 .study-media.is-compact {
+    width: 100%;
+  }
+}
+.study-gallery-2 .study-media.is-span-2 img,
+.study-gallery-2 .study-media.is-span-2 video,
+.study-gallery-3 .study-media.is-span-2 img,
+.study-gallery-3 .study-media.is-span-2 video {
+  max-height: 700px;
 }
 .study-gallery-3 .study-media img,
 .study-gallery-3 .study-media video {

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Within – Yolanda Liu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&family=JetBrains+Mono:wght@300;400&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/exhibition.css">
+<link rel="icon" type="image/svg+xml" href="../assets/img/brand/yl-mark.svg">
+</head>
+<body data-project="weatherWithin">
+
+<canvas id="gl-canvas" aria-hidden="true"></canvas>
+<div class="cursor-ring" id="cursor-ring"><span>Drag · Open</span></div>
+
+<header class="topbar">
+  <button class="brand" aria-label="Yolanda Liu – home" id="nav-home" type="button"><img class="brand-mark" src="../assets/img/brand/yl-mark.svg" alt="" width="36" height="36"></button>
+  <nav class="nav-group" aria-label="Primary">
+    <button class="nav-btn" data-route="home" data-i18n="navExhibition" type="button">Highlights</button>
+    <button class="nav-btn active" data-route="work" data-i18n="navWork" type="button">More Works</button>
+    <a class="nav-btn" href="../shaders.html" data-i18n="navShaders" style="text-decoration:none;">Shader Lab</a>
+    <button class="nav-btn" data-route="about" data-i18n="navAbout" type="button">About</button>
+    <button class="nav-btn" data-route="resume" data-i18n="navResume" type="button">Résumé</button>
+    <button class="lang-btn" id="lang-toggle" type="button">中文</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-project" class="view active">
+    <div class="project-view" id="project-container"></div>
+  </section>
+</main>
+
+<!-- Full-Viewport Museum Lightbox -->
+<div class="modal-backdrop" id="archive-modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h2 id="modal-title"></h2>
+      <button class="quiet-link" id="modal-close" type="button">Close ×</button>
+    </div>
+    <img id="modal-img" src="" alt="">
+    <p id="modal-meta"></p>
+    <p class="ed-craft" id="modal-desc"></p>
+  </div>
+</div>
+
+<script src="../assets/js/works-data.js"></script>
+<script src="../assets/js/exhibition.js"></script>
+</body>
+</html>

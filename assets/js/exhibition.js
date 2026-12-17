@@ -16,6 +16,7 @@
       toySub: "Real-time GLSL studies behind my worlds – adjust PBR and subsurface parameters on Jade, Porcelain, and Brushed Steel, or interact directly with mountain mist, a rain-ringed koi pond, iridescent soap film, and a burning ink scroll.",
       toyFiveTitle: "Four Interactive GLSL Studies",
       toyFiveKicker: "REAL-TIME FRAGMENT SHADERS · CLICK · DRAG · FULLSCREEN",
+      capWeather: "A rainy night walk home in Unreal 5.9 – MetaHuman look-dev, Marvelous Designer to Maya garment tailoring, facial deformation, and four shifting weather spaces.",
       capFeeding: "A mountain village held in damp fog and ritual firelight – procedural terrain and foliage shaped like a brush for atmosphere.",
       capSd: "Seamless PBR synthesis living directly inside Substance Designer – where a material stays physical, tactile, and editable.",
       capHeadspace: "Fragile memory translated into physical fracture, tear-path shaders, and production tools in Unreal 5.8.",
@@ -38,6 +39,7 @@
       toySub: "实时 GLSL 材质与光学练习——在下方调节青玉、白瓷与拉丝钢的 PBR 和次表面参数，或直接上手交互山雾、锦鲤池雨、虹彩肥皂泡与焚画。",
       toyFiveTitle: "四款实时 GLSL 光学互动作品",
       toyFiveKicker: "实时片元着色器 · 点击与拖拽 · 调参 · 支持全屏",
+      capWeather: "Unreal 5.9 雨夜归途垂直切片——涵盖 MetaHuman 角色视效、Marvelous Designer 至 Maya 层次化服装管线、面部形变与四重天气空间。",
       capFeeding: "被祭火与山雾托起的村落——把程序化地形与植被当作营造氛围的画笔。",
       capSd: "生长在 Substance Designer 里的无缝 PBR 材质生成，让材质始终保持物理质感与可编辑性。",
       capHeadspace: "将脆弱记忆转译为 Unreal 5.8 实时破碎、泪痕着色器与十四人团队工具链。",
@@ -529,7 +531,173 @@
     }
   `;
 
+  const FRAG_WEATHER = COMMON_GLSL + `
+    /* Physically-inspired Rain-on-Conservatory-Glass shader:
+       Subtle living raindrops at rest (keeping title & portrait crisp);
+       hover/drag blooms nocturnal condensation mist with raindrop-cleared trails and a silky cursor glass-wipe. */
+    float N21(vec2 p) {
+      p = fract(p * vec2(123.34, 345.45));
+      p += dot(p, p + 34.345);
+      return fract(p.x * p.y);
+    }
+
+    vec2 rainDropLayer(vec2 uv, float t) {
+      vec2 aspect = vec2(2.0, 1.0);
+      vec2 st = uv * aspect;
+      st.y += t * 0.25;
+      vec2 st2 = st;
+
+      /* Subtle organic gravity wobble per column */
+      float wobble = sin(uv.y * 10.0) * sin(uv.y * 3.2) * 0.25;
+      st.x += wobble * 0.14;
+
+      vec2 id = floor(st);
+      float n = N21(id);
+      t += n * 6.2831;
+
+      /* Stick-slip vertical fall: pauses via surface tension, then slides smoothly down */
+      float w = uv.y * 10.0;
+      float x = (n - 0.5) * 0.72;
+      x += (0.4 - abs(x)) * sin(3.0 * w) * pow(sin(w), 6.0) * 0.35;
+      float y = -sin(t + sin(t + sin(t) * 0.5)) * 0.42;
+      y -= (st.x - id.x - 0.5 - x) * (st.x - id.x - 0.5 - x) * 0.35;
+
+      vec2 gv = fract(st) - 0.5;
+      vec2 dropPos = (gv - vec2(x, y)) / aspect;
+      float drop = smoothstep(0.052, 0.018, length(dropPos));
+
+      /* Beaded condensation trail left ABOVE the falling droplet */
+      vec2 trailPos = (gv - vec2(x, t * 0.25)) / aspect;
+      trailPos.y = (fract(trailPos.y * 8.0) - 0.5) / 8.0;
+      float trail = smoothstep(0.026, 0.008, length(trailPos));
+      float fogTrail = smoothstep(-0.04, 0.05, dropPos.y);
+      fogTrail *= smoothstep(0.5, y, gv.y);
+      trail *= fogTrail;
+      fogTrail *= smoothstep(0.055, 0.025, abs(dropPos.x));
+
+      /* Returns (droplet height, fog-clearing wake mask) */
+      return vec2(max(drop, trail * 0.55), fogTrail);
+    }
+
+    float staticMicroDrops(vec2 uv, float t) {
+      uv *= 36.0;
+      vec2 id = floor(uv);
+      vec2 gv = fract(uv) - 0.5;
+      float n = N21(id);
+      vec2 p = vec2(fract(n * 17.3) - 0.5, fract(n * 43.1) - 0.5) * 0.55;
+      float d = length(gv - p);
+      float fade = smoothstep(0.0, 0.25, fract(t * 0.08 + n)) * smoothstep(1.0, 0.45, fract(t * 0.08 + n));
+      return smoothstep(0.24, 0.05, d) * fade * smoothstep(0.35, 0.95, n);
+    }
+
+    vec2 rainHeightAndWake(vec2 uv, float t, float amt) {
+      vec2 a = rainDropLayer(uv * 3.4, t * 0.85);
+      vec2 b = rainDropLayer(uv * 6.2 + vec2(1.7, 0.4), t * 0.65);
+      float s = staticMicroDrops(uv, t) * 0.55;
+      float h = clamp((a.x + b.x * 0.72 + s * 0.45) * amt, 0.0, 1.0);
+      float wake = clamp(max(a.y, b.y * 0.85) * amt, 0.0, 1.0);
+      return vec2(h, wake);
+    }
+
+    vec3 bokehFogBlur(sampler2D tex, vec2 uv, float radius, float aspect) {
+      vec3 acc = vec3(0.0);
+      float total = 0.0;
+      /* 12-tap golden-angle spiral bokeh disc for realistic frosted condensation */
+      for (int i = 0; i < 12; i++) {
+        float fi = float(i);
+        float ang = fi * 2.39996323;
+        float r = sqrt((fi + 0.5) / 12.0) * radius;
+        vec2 off = vec2(cos(ang) / aspect, sin(ang)) * r;
+        float w = 1.0 - 0.25 * (fi / 12.0);
+        acc += texture2D(tex, clamp(uv + off, 0.002, 0.998)).rgb * w;
+        total += w;
+      }
+      return acc / total;
+    }
+
+    void main() {
+      vec2 uv = v_uv;
+      float aspect = u_res.x / max(u_res.y, 1.0);
+      vec2 asp = vec2(aspect, 1.0);
+      float active = clamp(max(u_hover, u_reveal), 0.0, 1.0);
+
+      /* Subtle parallax shift on hover */
+      vec2 par = (u_mouse - 0.5) * 0.010 * u_hover;
+      vec2 cuv = coverUV(clamp(uv + par, 0.002, 0.998), u_res, u_imgRes);
+      vec3 fin = texture2D(u_texFinal, cuv).rgb;
+
+      /* Cursor hand-wipe mask: wipes BOTH rainwater droplets and condensation mist completely clear */
+      float fogNoise = fbm(uv * vec2(aspect * 3.2, 3.2) + vec2(0.0, u_time * 0.014));
+      float dist = length((uv - u_mouse) * asp);
+      float wipeR = 0.30 + 0.12 * u_reveal + (fogNoise - 0.5) * 0.08;
+      float wipe = smoothstep(wipeR, wipeR * 0.42, dist) * active;
+      float rainClear = smoothstep(wipeR * 0.95, wipeR * 0.38, dist) * active;
+
+      /* Rain intensity: living beads at rest, richer outside cursor on hover, wiped clean inside cursor */
+      float titleGuard = mix(smoothstep(0.18, 0.55, uv.x), 1.0, active);
+      float rainAmt = mix(0.42 * titleGuard, 1.0, active) * (1.0 - rainClear);
+      vec2 rUV = vec2(uv.x * aspect, uv.y);
+
+      /* Analytical 2-tap heightfield gradient for true convex-lens droplet normals */
+      vec2 eps = vec2(0.0022, 0.0);
+      vec2 rw = rainHeightAndWake(rUV, u_time, rainAmt);
+      float hx = rainHeightAndWake(rUV + eps.xy, u_time, rainAmt).x;
+      float hy = rainHeightAndWake(rUV + eps.yx, u_time, rainAmt).x;
+      vec2 normal = vec2(rw.x - hx, rw.x - hy) * 14.0;
+      float dropMask = rw.x;
+      float wakeMask = rw.y;
+
+      /* Refracted sharp layer with subtle optical chromatic dispersion on droplet rims */
+      vec2 refrUV = clamp(cuv + normal * vec2(0.045 / aspect, 0.045), 0.002, 0.998);
+      vec2 ca = normal * 0.0045;
+      vec3 sharpRefr;
+      sharpRefr.r = texture2D(u_texFinal, clamp(refrUV + ca, 0.002, 0.998)).r;
+      sharpRefr.g = texture2D(u_texFinal, refrUV).g;
+      sharpRefr.b = texture2D(u_texFinal, clamp(refrUV - ca, 0.002, 0.998)).b;
+
+      /* Nocturnal condensation mist on hover, cleared by cursor hand-wipe AND falling raindrop trails */
+      float clearMask = clamp(max(wipe, max(wakeMask * 0.88, dropMask)), 0.0, 1.0);
+      float mist = (1.0 - clearMask) * active;
+
+      vec3 col = sharpRefr;
+      if (mist > 0.005) {
+        float blurR = (0.011 + 0.012 * fogNoise) * (0.45 + 0.55 * mist);
+        vec3 fogged = bokehFogBlur(u_texFinal, refrUV, blurR, aspect);
+        /* Cool misty glass scatter that preserves warm amber streetlight bokeh */
+        vec3 mistTint = mix(vec3(0.20, 0.28, 0.36), vec3(0.42, 0.34, 0.26), smoothstep(0.45, 0.92, uv.x));
+        fogged = mix(fogged, mistTint, 0.18 + 0.12 * fogNoise);
+        col = mix(sharpRefr, fogged, mist * 0.94);
+      }
+
+      /* Directional specular catchlights & lower caustic crescent on remaining raindrops */
+      vec2 lightDir = normalize(vec2(0.65, 0.76));
+      float specHi = pow(max(dot(normalize(vec3(normal, 0.35)), normalize(vec3(lightDir, 0.55))), 0.0), 10.0) * dropMask;
+      float caustic = smoothstep(0.08, 0.55, -normal.y) * dropMask;
+      vec3 lampColor = mix(vec3(0.62, 0.80, 0.98), vec3(1.0, 0.82, 0.54), smoothstep(0.32, 0.88, uv.x));
+      col += lampColor * (specHi * 0.48 + caustic * 0.22) * mix(0.65, 1.0, active) * (1.0 - rainClear);
+
+      /* Delicate diagonal background rain streaks outside the wiped window */
+      if (active > 0.01) {
+        vec2 sUV = vec2(uv.x * aspect * 52.0 + uv.y * 6.0, uv.y * 7.5 + u_time * 4.8);
+        float sRand = N21(floor(sUV));
+        float streak = smoothstep(0.94, 0.996, sRand) * smoothstep(0.32, 0.0, abs(fract(sUV.x) - 0.5));
+        col += vec3(0.72, 0.82, 0.95) * streak * 0.14 * active * (1.0 - wipe);
+
+        /* Crystal-clear pure image inside the wiped glass center */
+        float coreClear = smoothstep(wipeR * 0.68, wipeR * 0.28, dist) * active;
+        col = mix(col, fin, coreClear);
+
+        /* Subtle damp water-edge meniscus rim where wiped rainwater gathers */
+        float rim = smoothstep(wipeR + 0.015, wipeR - 0.012, dist) * smoothstep(wipeR - 0.055, wipeR - 0.012, dist);
+        col += mix(vec3(0.76, 0.86, 0.98), vec3(0.98, 0.86, 0.68), smoothstep(0.35, 0.85, uv.x)) * rim * 0.20 * active;
+      }
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
   const SHADER_MAP = {
+    weatherWithin: FRAG_WEATHER,
     theFeeding: FRAG_FEEDING,
     sdMaterialTool: FRAG_SD,
     headspace: FRAG_HEADSPACE,
@@ -637,19 +805,34 @@
       ['u_res','u_imgRes','u_time','u_mouse','u_reveal','u_dragX','u_dragY','u_hover','u_tint','u_texFinal'].forEach(u => {
         st.locs[u] = gl.getUniformLocation(st.program, u);
       });
-      st.texFinal = loadTexture(gl, asset(PROJECTS[slug].windowImg || PROJECTS[slug].finalImg), (w, h) => {
-        st.imgRes = [w, h];
+      const imgSrc = PROJECTS[slug].windowImg || PROJECTS[slug].finalImg;
+      if (!imgSrc) {
+        st.texFinal = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, st.texFinal);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([18, 26, 40, 255]));
+        st.imgRes = [1600, 900];
         st.ready = true;
         if (st.el) st.el.classList.add('gl-ready');
         if (projStageState && projStageState.slug === slug) {
-          projStageState.imgRes = [w, h];
+          projStageState.imgRes = [1600, 900];
           projStageState.ready = true;
           if (projStageState.el) projStageState.el.classList.add('gl-ready');
         }
-      }, () => {
-        st.failed = true;
-        if (projStageState && projStageState.slug === slug) projStageState.failed = true;
-      });
+      } else {
+        st.texFinal = loadTexture(gl, asset(imgSrc), (w, h) => {
+          st.imgRes = [w, h];
+          st.ready = true;
+          if (st.el) st.el.classList.add('gl-ready');
+          if (projStageState && projStageState.slug === slug) {
+            projStageState.imgRes = [w, h];
+            projStageState.ready = true;
+            if (projStageState.el) projStageState.el.classList.add('gl-ready');
+          }
+        }, () => {
+          st.failed = true;
+          if (projStageState && projStageState.slug === slug) projStageState.failed = true;
+        });
+      }
     });
 
     resizeCanvas();
@@ -753,7 +936,14 @@
     if (t) t.innerHTML = statusTxt ? `${item.name} <span class="wip-badge placard-wip">${statusTxt}</span>` : item.name;
     if (s) s.textContent = `${item.kind} · ${item.year}`;
     if (c) c.textContent = `${String(stageIdx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
-    if (bg) bg.src = asset(item.img);
+    if (bg) {
+      if (item.img) {
+        bg.src = asset(item.img);
+        bg.style.opacity = '';
+      } else {
+        bg.style.opacity = '0';
+      }
+    }
     document.querySelectorAll('.stage-item').forEach((el, i) => el.classList.toggle('focused', i === stageIdx));
   }
 
@@ -772,9 +962,12 @@
 
     track.innerHTML = list.map((item, i) => {
       const st = item.statusEn ? (lang === 'zh' ? (item.statusZh || item.statusEn) : item.statusEn) : '';
+      const inner = item.img
+        ? `<img src="${asset(item.img)}" alt="${item.name}" draggable="false">`
+        : `<div class="stage-cover-placeholder"><span class="weather-cover-kicker">UNREAL ENGINE 5.9 · CONCEPT ART INCOMING</span><span class="weather-cover-title">${item.name}</span></div>`;
       return `
       <div class="stage-item ${item.shape} ${i === 0 ? 'focused' : ''}" data-sidx="${i}">
-        <div class="stage-item-frame" style="--ar:${item.shape === 'portrait' ? 0.72 : (item.shape === 'wide' ? 1.9 : 1.6)}">${st ? `<span class="stage-wip-badge">${st}</span>` : ''}<img src="${asset(item.img)}" alt="${item.name}" draggable="false"></div>
+        <div class="stage-item-frame" style="--ar:${item.shape === 'portrait' ? 0.72 : (item.shape === 'wide' ? 1.9 : 1.6)}">${st ? `<span class="stage-wip-badge">${st}</span>` : ''}${inner}</div>
       </div>`;
     }).join('');
 
@@ -1162,7 +1355,7 @@
         }
       }
       heroStageHtml = `<div class="proj-video-stage" id="proj-video-stage">${videoInner}</div>`;
-    } else if (hasShader) {
+    } else if (hasShader && !p.heroStillOnly) {
       heroStageHtml = `
         <div class="proj-shader-stage" id="proj-shader-stage">
           <img class="aperture-fallback" src="${asset(p.windowImg || p.finalImg)}" alt="${p.title}">
@@ -1340,12 +1533,13 @@
 
     /* Bespoke Craft Studies – tailored per-section layout grammar (wide-3, wide-2, wide-1, compare, split, split-rev) */
     const renderMediaItem = (item, st) => {
+      const spanCls = (item.span === 2 ? ' is-span-2' : '') + (item.compact ? ' is-compact' : '');
       if (item.type === 'video') {
         const cap = lang === 'zh' ? (item.capZh || '') : (item.capEn || '');
-        return `<div class="study-media"><video src="${asset(item.src)}" ${item.poster ? `poster="${asset(item.poster)}"` : ''}${mediaStyle(item)} autoplay muted loop playsinline></video>${cap ? `<div class="study-media-cap">${cap}</div>` : ''}</div>`;
+        return `<div class="study-media${spanCls}"><video src="${asset(item.src)}" ${item.poster ? `poster="${asset(item.poster)}"` : ''}${mediaStyle(item)} autoplay muted loop playsinline></video>${cap ? `<div class="study-media-cap">${cap}</div>` : ''}</div>`;
       }
       const cap = lang === 'zh' ? (item.capZh || st.titleZh) : (item.capEn || st.titleEn);
-      return `<div class="study-media ${item.fit === 'contain' ? 'is-contain' : ''}" data-zoom-img="${asset(item.src)}" data-zoom-cap="${cap.replace(/"/g, '&quot;')}" style="cursor:var(--cur-zoom);"><img src="${asset(item.src)}" alt="${cap.replace(/"/g, '&quot;')}" loading="lazy"${mediaStyle(item)}>${item.capEn || item.capZh ? `<div class="study-media-cap">${cap}</div>` : ''}</div>`;
+      return `<div class="study-media${spanCls} ${item.fit === 'contain' ? 'is-contain' : ''}" data-zoom-img="${asset(item.src)}" data-zoom-cap="${cap.replace(/"/g, '&quot;')}" style="cursor:var(--cur-zoom);"><img src="${asset(item.src)}" alt="${cap.replace(/"/g, '&quot;')}" loading="lazy"${mediaStyle(item)}>${item.capEn || item.capZh ? `<div class="study-media-cap">${cap}</div>` : ''}</div>`;
     };
 
     const studiesHtml = (p.studies && p.studies.length) ? `

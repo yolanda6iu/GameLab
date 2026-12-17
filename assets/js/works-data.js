@@ -1,5 +1,232 @@
 window.EXHIBITION_DATA = {
   "PROJECTS": {
+    "weatherWithin": {
+      "slug": "weatherWithin",
+      "title": "Weather Within",
+      "year": "2026",
+      "statusEn": "Work in Progress",
+      "statusZh": "制作中 · WIP",
+      "roleEn": "Solo Technical Artist · Unreal Engine 5.9 Vertical Slice",
+      "roleZh": "独立技术美术 · Unreal Engine 5.9 垂直切片",
+      "medium": "Solo Project · AI-Integrated UE 5.9 Pipeline · MetaHuman · Maya · Marvelous Designer",
+      "passLabel": "Rain Condensation & Optical Refraction",
+      "finalImg": "assets/img/weatherWithin/cover.png",
+      "windowImg": "assets/img/weatherWithin/cover.png",
+      "heroStillOnly": true,
+      "studiesHeadEn": "Character Modeling, Rigging, Animation & Clothing Pipeline",
+      "studiesHeadZh": "角色建模、绑定动画与服装全流程管线",
+      "visionEn": "A solo Unreal Engine 5.9 narrative vertical slice following a night-shift botanical researcher walking home through rain into her glass conservatory and two weather-bound memories. Built solo to demonstrate how AI can be integrated into production to increase efficiency without sacrificing craft: ~85% manual Technical Art (character look-dev, Maya rigging, facial/body animation, layered tailoring, shaders, profiling) paired with ~15% public editor-side AI and automation (Unreal Canvas lighting exploration, Unreal MCP FabToolset & PerfToolset, GaiA/Kimodo locomotion blocking, and UE 5.9 Python scripts — zero runtime AI dependency). Currently presenting the complete character production pipeline, with environment and weather shader chapters added as milestones complete.",
+      "visionZh": "由我独立制作的 Unreal Engine 5.9 叙事垂直切片，讲述夜班植物标本修复师穿过雨夜山坡街道回到玻璃温室，并在两段与天气相连的记忆间穿行的故事。项目在保持手工技术美术精度的前提下，将公开的编辑器侧 AI 工具融入生产管线以提升单人研发效率：约 85% 核心手工 TA 工艺（角色视效、Maya 绑定、面部与肢体动画、层次化服装制作、着色器与性能调优）结合约 15% 编辑器侧 AI 与脚本辅助（Unreal Canvas 氛围打光、Unreal MCP FabToolset/PerfToolset、GaiA/Kimodo 动作阻断与 UE 5.9 Python 自动化，运行时零 AI 依赖）。当前呈现完整角色生产管线，后续将随进度持续扩展场景与天气着色器章节。",
+      "studies": [
+        {
+          "kickerEn": "01 · CHARACTER MODELING · SCULPT & GROOM (METAHUMAN & UE 5.9)",
+          "kickerZh": "01 · 角色建模 · 雕刻与发型（MetaHuman & UE 5.9）",
+          "titleEn": "MetaHuman Sculpting & Hair Groom Look-Dev",
+          "titleZh": "MetaHuman 角色雕刻与头发（Groom）定妆",
+          "artEn": "Haneul begins in MetaHuman with custom facial sculpting, proportion tuning, and strand-based hair groom authored to read naturally under dim rainy night lighting. Establishing the bare character silhouette and hair response first ensures every downstream rig, expression, and collar clearance decision sits on a clean anatomical base.",
+          "artZh": "主角 Haneul 从 MetaHuman 面部雕刻、体态比例调节与发丝级 Groom 造型起步，确保在低照度雨夜光影下保持自然写实的轮廓与发丝高光。先确立素模与头发定妆基准，为后续 Maya 绑定、微表情形变与领口净空提供可靠的解剖结构基础。",
+          "mechEn": "MetaHuman Creator & UE 5.9 (L_01_Street) · Hair_M_BobMessy · Eyebrows_L_Shaded · Eyelashes_L_SlightCurl · SKM_MHC_Researcher_FaceMesh",
+          "mechZh": "MetaHuman Creator 与 UE 5.9（L_01_Street）· Hair_M_BobMessy · Eyebrows_L_Shaded · Eyelashes_L_SlightCurl · SKM_MHC_Researcher_FaceMesh",
+          "media": [
+            {
+              "type": "img",
+              "src": "assets/img/weatherWithin/MetaHumanFront.png",
+              "fit": "contain",
+              "capEn": "Front view in Unreal Engine 5.9 with base sweater visible and outer layers hidden — facial proportions and hairline with Hair_M_BobMessy groom",
+              "capZh": "UE 5.9 实机正面定妆（隐藏风衣与雨衣，保留毛衣与短发 Groom）：展示面部比例与发际线"
+            },
+            {
+              "type": "img",
+              "src": "assets/img/weatherWithin/MetaHumanThreeQuarter.png",
+              "fit": "contain",
+              "capEn": "Three-quarter view revealing how the short bob frames the cheek and tapers cleanly at the nape",
+              "capZh": "UE 5.9 实机 3/4 侧面定妆：呈现短发 Groom 贴合脸颊与后颈收束层次"
+            }
+          ],
+          "layout": "wide-2",
+          "tocEn": "Character · MetaHuman",
+          "tocZh": "角色建模 · MetaHuman",
+          "cats": [
+            "art3d",
+            "render"
+          ]
+        },
+        {
+          "kickerEn": "02 · RIGGING · SKELETON & RETARGETING (MAYA)",
+          "kickerZh": "02 · 绑定 · 骨骼与重定向（Maya）",
+          "titleEn": "MetaHuman Rigging & Retargeting in Maya 2026",
+          "titleZh": "Maya 2026 骨骼绑定调整与重定向",
+          "artEn": "Both the body skeleton and MetaHuman Face DNA are assembled inside Maya 2026 (SK_Researcher_Fitting.fbx and Researcher_PerformanceBR_Hair.ma) for direct control-rig tuning and motion retargeting. Keeping rigging, retargeting, and Python verification scripts in one Maya workspace allows body and facial performances to be refined before exporting back to Unreal Engine 5.9.",
+          "artZh": "将 MetaHuman 身体骨架与 Face DNA 同步导入 Maya 2026（SK_Researcher_Fitting.fbx 与 Researcher_PerformanceBR_Hair.ma），在统一的绑定环境中完成控制器调整、动作重定向与 Python 校验脚本，确保肢体与面部动作在回导 Unreal Engine 5.9 前即达到干净可控的状态。",
+          "mechEn": "MetaHuman Face DNA → Maya 2026 · Body Skeleton & Control Rig Retargeting · PerformanceBR.py Assembly · UE 5.9 Export Pipeline",
+          "mechZh": "MetaHuman Face DNA → Maya 2026 · 身体骨架与控制器重定向 · PerformanceBR.py 场景装配 · UE 5.9 回导管线",
+          "media": [
+            {
+              "type": "img",
+              "src": "assets/img/weatherWithin/MayaBodyRig.png",
+              "fit": "contain",
+              "capEn": "Haneul testing a puddle at frame 350 — X-Ray Joints and control curves showing weight shift and forward reach (facial & secondary joints hidden for clarity)",
+              "capZh": "第 350 帧试探水洼姿态：X-Ray 全身骨骼与控制器曲线清晰呈现重心转移与前探步幅"
+            },
+            {
+              "type": "img",
+              "src": "assets/img/weatherWithin/MayaJointHierarchy.png",
+              "capEn": "Outliner paired with two views of the bus braking gesture at frame 270 — tracing left clavicle to wrist and orientation constraints against the shaded arm",
+              "capZh": "第 270 帧公交刹车姿态：Outliner 骨骼层级、左锁骨至手腕的旋转约束与双视口动作对照"
+            },
+            {
+              "type": "video",
+              "src": "assets/img/weatherWithin/FaceControls.mp4",
+              "poster": "assets/img/weatherWithin/FaceControls.png",
+              "capEn": "Maya 2026 MetaHuman facial control rig driving 14 paired L/R channels",
+              "capZh": "Maya 2026 MetaHuman 面部控制器驱动 14 个左右对称通道"
+            }
+          ],
+          "layout": "wide-3",
+          "tocEn": "Rigging · Maya",
+          "tocZh": "绑定 · Maya",
+          "cats": [
+            "art3d",
+            "tools"
+          ]
+        },
+        {
+          "kickerEn": "03 · FACIAL ANIMATION · PERFORMANCE & DEFORMATION (METAHUMAN & MAYA)",
+          "kickerZh": "03 · 面部动画 · 表情与形变验证（MetaHuman & Maya）",
+          "titleEn": "Porch Light Facial Animation & 11,977-Vertex Deformation",
+          "titleZh": "Porch Light 面部动画与 11,977 顶点形变热力图",
+          "artEn": "For restrained, quiet acting without exaggerated keyframe distortion, the 145-frame Porch Light sequence drives 7 paired L/R channels (14 channels, 116 authored keys). Head-space displacement is measured across all 11,977 LOD 1 head vertices (peaking at 10.85 mm on blink and 4.30 mm on lower-face motion), then verified in Unreal Engine 5.9 across four emotional beats: Observe, Listen, Exhale, and Reach.",
+          "artZh": "为呈现克制细腻的微表情，145 帧的 Porch Light 表演在 Maya 中手调 7 对左右通道（共 14 通道、116 个关键帧），并在头部空间量化全部 11,977 个 LOD 1 头部顶点的形变位移（眨眼峰值 10.85 mm，下半脸峰值 4.30 mm），随后在 Unreal Engine 5.9 中完成 Observe、Listen、Exhale、Reach 四段情绪实机验证。",
+          "mechEn": "PorchLight_FACE (145f, 14 L/R Channels, 116 Keys) · 11,977 LOD 1 Vertex Heatmap (0–11 mm) · UE 5.9 Channel Audit (HeroMotionBA.csv)",
+          "mechZh": "PorchLight_FACE（145 帧、14 通道、116 关键帧）· 11,977 顶点 0–11 mm 形变热力图 · UE 5.9 通道实测验证",
+          "media": [
+            {
+              "type": "video",
+              "src": "assets/img/weatherWithin/Hero.mp4",
+              "poster": "assets/img/weatherWithin/Observe.png",
+              "span": 2,
+              "capEn": "Four real-time Unreal Engine 5.9 facial beats: Observe, Listen, Exhale, and Reach",
+              "capZh": "Unreal Engine 5.9 实时四段面部情绪表演：观察、倾听、呼气与伸手"
+            },
+            {
+              "type": "video",
+              "src": "assets/img/weatherWithin/Face.mp4",
+              "poster": "assets/img/weatherWithin/Face.png",
+              "compact": true,
+              "capEn": "Isolated 0–11 mm head-space deformation heatmap across 11,977 LOD 1 vertices",
+              "capZh": "11,977 个 LOD 1 头部顶点的 0–11 mm 头部空间形变热力图"
+            }
+          ],
+          "layout": "wide-2",
+          "tocEn": "Facial · Maya & UE",
+          "tocZh": "面部动画 · Maya & UE",
+          "cats": [
+            "art3d",
+            "tools"
+          ]
+        },
+        {
+          "kickerEn": "04 · BODY ANIMATION · GESTURES & LOCOMOTION (MAYA & UE 5.9)",
+          "kickerZh": "04 · 动作动画 · 姿态与步态精修（Maya & UE 5.9）",
+          "titleEn": "City Gestures & Walk-to-Run Curve Refinement",
+          "titleZh": "城市肢体姿态库与走跑步态曲线精修",
+          "artEn": "Narrative gestures and locomotion cycles are authored and curve-audited in Maya 2026. Eight three-second city gestures are staged in synchronized front and 3/4 views, while the forward jog clip is curve-edited to reduce upper-arm angular excursion (Left 137.7° → 88.1°, Right 124.3° → 79.5° across 54 samples) so shoulders and sleeves stay clean inside the outer raincoat.",
+          "artZh": "叙事肢体动作与玩法移动均在 Maya 2026 中制作并做曲线审计：8 组 3 秒城市生活姿态采用正面与 3/4 双视角同步校验；前进奔跑动作重调了上臂摆动曲线（54 采样点内左臂由 137.7° 降至 88.1°、右臂由 124.3° 降至 79.5°），确保走跑过渡时肩袖在雨衣内顺滑不穿插。",
+          "mechEn": "Maya 2026 24 fps Gesture Library (8 × 72f) · Forward Jog Curve Revision (−36% Arm Excursion) · UE 5.9 BlendSpace (WW_BS_Idle_Walk_Run)",
+          "mechZh": "Maya 2026 24 fps 姿态库（8 组 × 72 帧）· 奔跑上臂曲线精修（摆幅降低约 36%）· UE 5.9 混合空间",
+          "media": [
+            {
+              "type": "video",
+              "src": "assets/img/weatherWithin/CityGestures.mp4",
+              "poster": "assets/img/weatherWithin/CityGestures.png",
+              "capEn": "Eight city gestures authored in Maya 2026 in synchronized front and 3/4 views",
+              "capZh": "Maya 2026 制作的 8 组城市肢体姿态（正面与 3/4 双视角同步）"
+            },
+            {
+              "type": "video",
+              "src": "assets/img/weatherWithin/Stride.mp4",
+              "poster": "assets/img/weatherWithin/Walk.png",
+              "capEn": "Revised walk-to-run transition inside the translucent rain shell (−36% upper-arm excursion, 130-frame cut)",
+              "capZh": "透明雨衣内的走跑过渡精修效果（上臂摆幅收束约 36%，130 帧实机剪辑）"
+            }
+          ],
+          "layout": "wide-2",
+          "tocEn": "Animation · Maya",
+          "tocZh": "动作动画 · Maya",
+          "cats": [
+            "art3d"
+          ]
+        },
+        {
+          "kickerEn": "05 · CHARACTER CLOTHING · PATTERNS, TAILORING & LOOK-DEV (MARVELOUS DESIGNER & MAYA)",
+          "kickerZh": "05 · 角色服装 · 打版、精修与实机视效（Marvelous Designer & Maya）",
+          "titleEn": "Layered Wardrobe From Pattern Simulation to UE 5.9",
+          "titleZh": "三层服装管线：打版模拟、裁缝结构与 UE 5.9 实时穿搭",
+          "artEn": "Haneul’s three-layer wardrobe (knitwear, wool trench, translucent rain shell) is drafted and draped in Marvelous Designer (24,509 vertices / 48,077 triangles on the trench base), then refined in Maya 2026 with fitted panels, continuous center-back seams (139 shared vertices on the trench, 184 on the clear shell), turned neckline, rolled collar, and a skinned two-loop waist belt. Python clearance audits verify a 1.18 cm minimum bind-pose belt-to-shell gap for clean real-time playback in Unreal Engine 5.9.",
+          "artZh": "Haneul 的三层服装（针织内搭、羊毛风衣、透明雨衣）先在 Marvelous Designer 完成 2D 打版与 3D 悬垂模拟（风衣基础网格 24,509 顶点 / 48,077 三角面），再导入 Maya 2026 精修衣片贴合、贯通后中缝（风衣 139 / 雨衣 184 共享顶点）、翻折领口、卷领与可动双环腰带；通过 Python 净空审计保持绑定态最小 1.18 cm 腰带至雨衣间距，最终在 Unreal Engine 5.9 中呈现透明雨衣叠加羊毛风衣的实时层次。",
+          "mechEn": "Marvelous Designer Patterns (24,509 Verts / 48,077 Tris) → Maya 2026 Tailoring & Skinning → UE 5.9 · Continuous Back Seam (139 / 184 Verts) · 1.18 cm Bind-Pose Clearance",
+          "mechZh": "Marvelous Designer 打版 → Maya 2026 裁缝精修与蒙皮 → UE 5.9 · 贯通后中缝（139 / 184 顶点）· 1.18 cm 绑定态净空",
+          "media": [
+            {
+              "type": "video",
+              "src": "assets/img/weatherWithin/GarmentPipeline.mp4",
+              "poster": "assets/img/weatherWithin/GarmentPipeline.png",
+              "span": 2,
+              "capEn": "Three-stage turntable comparing Marvelous Designer drape, Maya tailored mesh, and Unreal Engine 5.9",
+              "capZh": "三阶段旋转对比：Marvelous Designer 模拟、Maya 精修网格与 Unreal Engine 5.9 实机渲染"
+            },
+            {
+              "type": "img",
+              "src": "assets/img/weatherWithin/MDTrenchPatterns.png",
+              "capEn": "Simulated trench base on the dress form alongside the two body panels and two sleeves, with colored sewing marks matching sleeve caps to armholes",
+              "capZh": "Marvelous Designer 风衣 3D 模拟人台与 2D 裁片分屏，彩色缝合线对应袖山与袖窿结构"
+            },
+            {
+              "type": "video",
+              "src": "assets/img/weatherWithin/TrenchConstruction.mp4",
+              "poster": "assets/img/weatherWithin/TrenchConstruction.png",
+              "capEn": "Underlying rolled collar, neckline turn, and two-loop waist belt geometry in Maya",
+              "capZh": "Maya 中卷领、领口折边与双环腰带底层结构展示"
+            },
+            {
+              "type": "img",
+              "src": "assets/img/weatherWithin/WardrobeFront.png",
+              "capEn": "Front look-dev of Haneul’s three-layer silhouette in Unreal Engine 5.9",
+              "capZh": "Unreal Engine 5.9 中 Haneul 三层服装正面视效"
+            },
+            {
+              "type": "img",
+              "src": "assets/img/weatherWithin/WardrobeBack.png",
+              "capEn": "Back silhouette showing continuous center seam, hood drape, and belted waist",
+              "capZh": "背面轮廓：贯通后中缝、连帽垂坠与束腰结构"
+            },
+            {
+              "type": "img",
+              "src": "assets/img/weatherWithin/Collar.png",
+              "capEn": "Close-up of rolled collar, turned neckline, and shoulder layer clearance",
+              "capZh": "卷领、翻折领口与肩部层次间隙特写"
+            },
+            {
+              "type": "img",
+              "src": "assets/img/weatherWithin/RainDetail.png",
+              "capEn": "Close-up of translucent rain shell specular response over the woven trench and skinned two-loop waist tie (1.18 cm bind-pose clearance)",
+              "capZh": "透明雨衣叠加风衣面料与双环蒙皮腰带特写（保持 1.18 cm 绑定态净空）"
+            }
+          ],
+          "layout": "wide-2",
+          "tocEn": "Clothing · MD & Maya",
+          "tocZh": "角色服装 · MD & Maya",
+          "cats": [
+            "art3d",
+            "render",
+            "tools"
+          ]
+        }
+      ],
+      "instruments": "Unreal Engine 5.9 · MetaHuman · Autodesk Maya 2026 · Marvelous Designer · Python · C++ · Unreal MCP",
+      "docStack": "UE 5.9 · MetaHuman DNA · Maya 2026 · Marvelous Designer · Python · C++ · PerfToolset",
+      "viewdocUrl": "viewdoc/weatherWithin.html"
+    },
     "theFeeding": {
       "slug": "theFeeding",
       "title": "The Feeding",
@@ -3042,6 +3269,21 @@ window.EXHIBITION_DATA = {
     }
   },
   "STAGE_WORKS": [
+    {
+      "slug": "weatherWithin",
+      "cats": [
+        "art3d",
+        "render",
+        "tools"
+      ],
+      "shape": "wide",
+      "name": "Weather Within",
+      "kind": "Character TA, Garments & Vertical Slice · UE 5.9",
+      "year": "2026",
+      "statusEn": "Work in Progress",
+      "statusZh": "制作中 · WIP",
+      "img": "assets/img/weatherWithin/cover.png"
+    },
     {
       "slug": "theFeeding",
       "cats": [

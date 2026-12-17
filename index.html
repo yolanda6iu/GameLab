@@ -44,7 +44,25 @@
 
     <!-- Playable Material Alchemy Orb (Jade · Brushed Steel · Porcelain) -->
 <div class="exhibition">
-      <!-- 01: The Feeding -->
+      <!-- 01: Weather Within -->
+      <article class="window-piece piece-weather">
+        <div class="aperture-wrap">
+          <div class="aperture-frame" data-window="weatherWithin">
+            <img class="aperture-fallback" src="assets/img/weatherWithin/cover.png" alt="Weather Within">
+          </div>
+        </div>
+        <div class="piece-meta">
+          <div class="piece-num-row">
+            <span class="piece-num">01</span>
+            <span class="wip-badge" data-i18n="wipBadge">Work in Progress</span>
+          </div>
+          <button class="piece-title-btn" data-open="weatherWithin" type="button">Weather Within</button>
+          <div class="piece-medium">Character Technical Art &amp; Vertical Slice · Unreal 5.9 · 2026</div>
+          <p class="piece-note" data-i18n="capWeather">A rainy night walk home in Unreal 5.9 – MetaHuman look-dev, Marvelous Designer to Maya garment tailoring, facial deformation, and four shifting weather spaces.</p>
+        </div>
+      </article>
+
+      <!-- 02: The Feeding -->
       <article class="window-piece piece-feeding">
         <div class="aperture-wrap">
           <div class="aperture-frame" data-window="theFeeding">
@@ -52,14 +70,14 @@
           </div>
         </div>
         <div class="piece-meta">
-          <span class="piece-num">01</span>
+          <span class="piece-num">02</span>
           <button class="piece-title-btn" data-open="theFeeding" type="button">The Feeding</button>
           <div class="piece-medium">Solo Short Film · Unreal Engine · 2025</div>
           <p class="piece-note" data-i18n="capFeeding">A mountain village held in damp fog and ritual firelight – procedural terrain and foliage shaped like a brush for atmosphere.</p>
         </div>
       </article>
 
-      <!-- 02: AI Tiling Material Generator -->
+      <!-- 03: AI Tiling Material Generator -->
       <article class="window-piece piece-sd">
         <div class="aperture-wrap">
           <div class="aperture-frame" data-window="sdMaterialTool">
@@ -67,14 +85,14 @@
           </div>
         </div>
         <div class="piece-meta">
-          <span class="piece-num">02</span>
+          <span class="piece-num">03</span>
           <button class="piece-title-btn" data-open="sdMaterialTool" type="button">AI Tiling Material Generator</button>
           <div class="piece-medium">Artist Tool · Tencent TiMi J3 · 2026</div>
           <p class="piece-note" data-i18n="capSd">Seamless PBR synthesis living directly inside Substance Designer – where a material stays physical, tactile, and editable.</p>
         </div>
       </article>
 
-      <!-- 03: Headspace -->
+      <!-- 04: Headspace -->
       <article class="window-piece piece-headspace">
         <div class="aperture-wrap">
           <div class="aperture-frame" data-window="headspace">
@@ -83,7 +101,7 @@
         </div>
         <div class="piece-meta">
           <div class="piece-num-row">
-            <span class="piece-num">03</span>
+            <span class="piece-num">04</span>
             <span class="wip-badge" data-i18n="wipBadge">Work in Progress</span>
           </div>
           <button class="piece-title-btn" data-open="headspace" type="button">Headspace</button>
@@ -92,7 +110,7 @@
         </div>
       </article>
 
-      <!-- 04: Little World -->
+      <!-- 05: Little World -->
       <article class="window-piece piece-little">
         <div class="aperture-wrap">
           <div class="aperture-frame" data-window="littleWorld">
@@ -100,14 +118,14 @@
           </div>
         </div>
         <div class="piece-meta">
-          <span class="piece-num">04</span>
+          <span class="piece-num">05</span>
           <button class="piece-title-btn" data-open="littleWorld" type="button">Little World</button>
           <div class="piece-medium">VR Experience · Maya &amp; Unreal 5.8 · 2026</div>
           <p class="piece-note" data-i18n="capLittle">Twenty-three singing porcelain dolls sharing one skeletal soul across an eerie VR dark ride.</p>
         </div>
       </article>
 
-      <!-- 05: Rhythm: Echo of the Disciple -->
+      <!-- 06: Rhythm: Echo of the Disciple -->
       <article class="window-piece piece-rhythm">
         <div class="aperture-wrap">
           <div class="aperture-frame" data-window="rhythmEcho">
@@ -115,7 +133,7 @@
           </div>
         </div>
         <div class="piece-meta">
-          <span class="piece-num">05</span>
+          <span class="piece-num">06</span>
           <button class="piece-title-btn" data-open="rhythmEcho" type="button">Rhythm: Echo of the Disciple</button>
           <div class="piece-medium">Reactive Lighting &amp; Rhythm · Unreal 5.6 · 2025</div>
           <p class="piece-note" data-i18n="capRhythm">Dusk shrines that breathe with every drum strike – sound bending sky color and bounce light in real time.</p>
@@ -135,7 +153,7 @@
   <!-- ==================== VIEW 2: WORK SPATIAL EXHIBITION ROOM ==================== -->
   <section id="view-work" class="view">
     <div class="stage-room" id="stage-room">
-      <div class="stage-backdrop"><img id="stage-bg-img" src="assets/img/theFeeding/yt_cover.jpg" alt=""></div>
+      <div class="stage-backdrop"><img id="stage-bg-img" src="assets/img/weatherWithin/cover.png" alt=""></div>
 
       <div class="stage-topbar">
         <div class="stage-filters" id="stage-filters">
@@ -157,12 +175,12 @@
 
       <div class="stage-placard" id="stage-placard">
         <div>
-          <h2 class="placard-title" id="placard-title">The Feeding</h2>
-          <div class="placard-sub" id="placard-sub">Solo Short Film · 2025</div>
+          <h2 class="placard-title" id="placard-title">Weather Within</h2>
+          <div class="placard-sub" id="placard-sub">Character Technical Art &amp; Vertical Slice · UE 5.9 · 2026</div>
         </div>
         <div class="placard-controls" id="arc-controls">
           <button class="stage-arrow" id="stage-prev" type="button" aria-label="Previous work">←</button>
-          <span class="stage-counter" id="stage-counter">01 / 14</span>
+          <span class="stage-counter" id="stage-counter">01 / 15</span>
           <button class="stage-arrow" id="stage-next" type="button" aria-label="Next work">→</button>
           <button class="stage-enter-btn" id="stage-open" type="button" data-i18n="openPiece">Open</button>
         </div>
