@@ -23,24 +23,24 @@ window.EXHIBITION_DATA = {
           "kickerZh": "01 · 角色建模 · 雕刻与发型（MetaHuman & UE 5.9）",
           "titleEn": "MetaHuman Sculpting & Hair Groom Look-Dev",
           "titleZh": "MetaHuman 角色雕刻与头发（Groom）定妆",
-          "artEn": "Haneul begins in MetaHuman with custom facial sculpting, proportion tuning, and strand-based hair groom authored to read naturally under dim rainy night lighting. Establishing the bare character silhouette and hair response first ensures every downstream rig, expression, and collar clearance decision sits on a clean anatomical base.",
-          "artZh": "主角 Haneul 从 MetaHuman 面部雕刻、体态比例调节与发丝级 Groom 造型起步，确保在低照度雨夜光影下保持自然写实的轮廓与发丝高光。先确立素模与头发定妆基准，为后续 Maya 绑定、微表情形变与领口净空提供可靠的解剖结构基础。",
-          "mechEn": "MetaHuman Creator & UE 5.9 (L_01_Street) · Hair_M_BobMessy · Eyebrows_L_Shaded · Eyelashes_L_SlightCurl · SKM_MHC_Researcher_FaceMesh",
-          "mechZh": "MetaHuman Creator 与 UE 5.9（L_01_Street）· Hair_M_BobMessy · Eyebrows_L_Shaded · Eyelashes_L_SlightCurl · SKM_MHC_Researcher_FaceMesh",
+          "artEn": "Haneul begins in MetaHuman with custom facial sculpting, proportion tuning, and a refined close-range strand groom pass. Decoupling Hair from close-range card LOD sync, widening roots to soften part gaps, taming crown speculars, and adding a 3,440-triangle tapered temple underlayer gives the short bob crisp, natural framing against the cheek and neck under dim rainy night lighting.",
+          "artZh": "主角 Haneul 从 MetaHuman 面部雕刻、体态比例调节与近景发丝级 Groom 精修起步：将头发从近距面片 LOD 同步中解耦，加厚发根弱化发缝空隙、压低头顶锐利高光，并在太阳穴两侧补充 3,440 三角面的渐变碎发内衬层，使短发在低照度雨夜光影下自然贴合脸颊与颈侧。",
+          "mechEn": "MetaHuman & UE 5.9 (L_01_Street) · Hair_M_BobMessy (0.0108 cm width, 1.36 root / 0.66 tip, 0.74 shadow) · 3,440-Tri Temple Underlayer (650 cm draw)",
+          "mechZh": "MetaHuman 与 UE 5.9（L_01_Street）· Hair_M_BobMessy（发宽 0.0108 cm / 发根 1.36 / 发梢 0.66 / 阴影密度 0.74）· 3,440 面鬓角碎发内衬",
           "media": [
             {
               "type": "img",
-              "src": "assets/img/weatherWithin/MetaHumanFront.png",
+              "src": "assets/img/weatherWithin/MetaHumanFront_refinedhair.png",
               "fit": "contain",
-              "capEn": "Front view in Unreal Engine 5.9 with base sweater visible and outer layers hidden — facial proportions and hairline with Hair_M_BobMessy groom",
-              "capZh": "UE 5.9 实机正面定妆（隐藏风衣与雨衣，保留毛衣与短发 Groom）：展示面部比例与发际线"
+              "capEn": "Front portrait in UE 5.9 (refined hair pass) — fuller roots, softer crown highlight, and tapered temple strands with Hair_M_BobMessy",
+              "capZh": "UE 5.9 实机正面定妆（精修发型版）：发根更饱满、头顶高光更柔和，鬓角渐变碎发自然贴合脸颊"
             },
             {
               "type": "img",
-              "src": "assets/img/weatherWithin/MetaHumanThreeQuarter.png",
+              "src": "assets/img/weatherWithin/MetaHumanThreeQuarter_refinedhair.png",
               "fit": "contain",
-              "capEn": "Three-quarter view revealing how the short bob frames the cheek and tapers cleanly at the nape",
-              "capZh": "UE 5.9 实机 3/4 侧面定妆：呈现短发 Groom 贴合脸颊与后颈收束层次"
+              "capEn": "Three-quarter portrait (refined hair pass) showing fine tapered ends framing the cheek and nape",
+              "capZh": "UE 5.9 实机 3/4 侧面定妆（精修发型版）：呈现细碎发梢沿脸颊与后颈的自然收束层次"
             }
           ],
           "layout": "wide-2",
@@ -102,8 +102,8 @@ window.EXHIBITION_DATA = {
           "media": [
             {
               "type": "video",
-              "src": "assets/img/weatherWithin/Hero.mp4",
-              "poster": "assets/img/weatherWithin/Observe.png",
+              "src": "assets/img/weatherWithin/Hero_refinedhair.mp4",
+              "poster": "assets/img/weatherWithin/Observe_refinedhair.png",
               "span": 2,
               "capEn": "Four real-time Unreal Engine 5.9 facial beats: Observe, Listen, Exhale, and Reach",
               "capZh": "Unreal Engine 5.9 实时四段面部情绪表演：观察、倾听、呼气与伸手"
@@ -169,8 +169,8 @@ window.EXHIBITION_DATA = {
           "media": [
             {
               "type": "video",
-              "src": "assets/img/weatherWithin/GarmentPipeline.mp4",
-              "poster": "assets/img/weatherWithin/GarmentPipeline.png",
+              "src": "assets/img/weatherWithin/GarmentPipeline_refinedhair.mp4",
+              "poster": "assets/img/weatherWithin/GarmentPipeline_refinedhair.png",
               "span": 2,
               "capEn": "Three-stage turntable comparing Marvelous Designer drape, Maya tailored mesh, and Unreal Engine 5.9",
               "capZh": "三阶段旋转对比：Marvelous Designer 模拟、Maya 精修网格与 Unreal Engine 5.9 实机渲染"
@@ -202,7 +202,7 @@ window.EXHIBITION_DATA = {
             },
             {
               "type": "img",
-              "src": "assets/img/weatherWithin/Collar.png",
+              "src": "assets/img/weatherWithin/Collar_refinedhair.png",
               "capEn": "Close-up of rolled collar, turned neckline, and shoulder layer clearance",
               "capZh": "卷领、翻折领口与肩部层次间隙特写"
             },

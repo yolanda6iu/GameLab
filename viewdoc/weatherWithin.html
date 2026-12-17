@@ -79,10 +79,10 @@
 </section>
 
 <section class="p-sec" id="character-modeling"><h2><span class="n">02</span>Character Modeling · Sculpt &amp; Groom (MetaHuman &amp; UE 5.9)</h2>
-<p>Haneul’s base identity is sculpted in MetaHuman Creator and verified in Unreal Engine 5.9 (<code>L_01_Street</code>, <code>SKM_MHC_Researcher_FaceMesh</code>) with the base sweater visible and both outer layers hidden. Active groom assets include <code>Hair_M_BobMessy</code>, <code>Eyebrows_L_Shaded</code>, and <code>Eyelashes_L_SlightCurl</code>, captured at zero blink curve (2048 × 2560 crops from 3402 × 2656 engine frames).</p>
+<p>Haneul’s base identity is sculpted in MetaHuman Creator and verified in Unreal Engine 5.9 (<code>L_01_Street</code>, <code>SKM_MHC_Researcher_FaceMesh</code>). In the portrait-distance hair detail pass, <code>Hair_M_BobMessy</code> was decoupled from close-range card LOD sync (width <code>0.0108 cm</code>, root scale <code>1.36</code>, tip scale <code>0.66</code>, shadow density <code>0.74</code>, softened crown highlight) and paired with a <strong>3,440-triangle</strong> two-sided temple underlayer (<code>650 cm</code> draw distance, rigid underlayer following the Hair component while the groom retains moving outer strands).</p>
 <div class="gallery g2">
-  <figure class="fig reveal"><img src="../assets/img/weatherWithin/MetaHumanFront.png" alt="MetaHuman Front View with Groom" style="object-fit:contain;background:#141a24;"><figcaption><b>Front portrait (<code>MetaHumanFront.png</code>, 2048 × 2560).</b> Facial proportions and hairline with <code>Hair_M_BobMessy</code> groom active and outer coats hidden.</figcaption></figure>
-  <figure class="fig reveal"><img src="../assets/img/weatherWithin/MetaHumanThreeQuarter.png" alt="MetaHuman Three-Quarter View with Groom" style="object-fit:contain;background:#141a24;"><figcaption><b>Three-quarter portrait (<code>MetaHumanThreeQuarter.png</code>, 2048 × 2560).</b> Turn revealing how the short bob frames the cheek and tapers at the nape.</figcaption></figure>
+  <figure class="fig reveal"><img src="../assets/img/weatherWithin/MetaHumanFront_refinedhair.png" alt="MetaHuman Front View with Refined Groom" style="object-fit:contain;background:#141a24;"><figcaption><b>Front portrait (<code>MetaHumanFront_refinedhair.png</code>).</b> Fuller roots, reduced crown sheen, and tapered temple strands framing the cheek with outer coats hidden.</figcaption></figure>
+  <figure class="fig reveal"><img src="../assets/img/weatherWithin/MetaHumanThreeQuarter_refinedhair.png" alt="MetaHuman Three-Quarter View with Refined Groom" style="object-fit:contain;background:#141a24;"><figcaption><b>Three-quarter portrait (<code>MetaHumanThreeQuarter_refinedhair.png</code>).</b> Fine tapered ends against the cheek and nape under close-range strand rendering.</figcaption></figure>
 </div>
 </section>
 
@@ -99,7 +99,7 @@
 <h3>Facial Animation &amp; 11,977-Vertex Deformation Audit</h3>
 <p>Rather than relying on noisy raw mocap, the 145-frame <strong>Porch Light</strong> sequence (<code>PorchLight_FACE</code>) is authored directly on the MetaHuman control rig, quantitatively audited via <code>FaceExportBA.py</code>, and verified against Unreal Engine 5.9 channel outputs.</p>
 <div class="gallery g2">
-  <figure class="fig reveal"><video src="../assets/img/weatherWithin/Hero.mp4" poster="../assets/img/weatherWithin/Observe.png" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>UE 5.9 emotional beats.</b> Observe, Listen, Exhale, and Reach verified in-engine.</figcaption></figure>
+  <figure class="fig reveal"><video src="../assets/img/weatherWithin/Hero_refinedhair.mp4" poster="../assets/img/weatherWithin/Observe_refinedhair.png" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>UE 5.9 emotional beats (refined hair pass, 420 f / 17.5 s at 24 fps).</b> Observe, Listen, Exhale, and Reach verified in-engine.</figcaption></figure>
   <figure class="fig reveal"><video src="../assets/img/weatherWithin/Face.mp4" poster="../assets/img/weatherWithin/Face.png" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>Head-space deformation heatmap.</b> 0–11 mm displacement across 11,977 LOD 1 head vertices.</figcaption></figure>
 </div>
 <div class="code-list">
@@ -133,9 +133,9 @@ Outcome    : Eliminates sleeve/shoulder penetration inside translucent rain shel
 </div>
 <div class="gallery g2">
   <figure class="fig reveal"><img src="../assets/img/weatherWithin/MDTrenchPatterns.png" alt="Marvelous Designer Trench 2D Patterns and 3D Simulation"><figcaption><b>Marvelous Designer 2D / 3D trench patterns (<code>MDTrenchPatterns.png</code>).</b> Simulated trench base on the dress form alongside the two body panels and two sleeves, with colored sewing marks matching sleeve caps to armholes; collar and waist tie added later in Maya.</figcaption></figure>
-  <figure class="fig reveal"><video src="../assets/img/weatherWithin/GarmentPipeline.mp4" poster="../assets/img/weatherWithin/GarmentPipeline.png" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>Three-stage turntable.</b> Marvelous Designer drape, Maya 2026 tailored mesh, and Unreal Engine 5.9 real-time playback.</figcaption></figure>
+  <figure class="fig reveal"><video src="../assets/img/weatherWithin/GarmentPipeline_refinedhair.mp4" poster="../assets/img/weatherWithin/GarmentPipeline_refinedhair.png" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>Three-stage turntable (refined hair pass).</b> Marvelous Designer drape, Maya 2026 tailored mesh, and Unreal Engine 5.9 real-time playback.</figcaption></figure>
   <figure class="fig reveal"><video src="../assets/img/weatherWithin/TrenchConstruction.mp4" poster="../assets/img/weatherWithin/TrenchConstruction.png" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>Underlying construction.</b> Turned neckline, rolled collar, and two-loop skinned waist belt inspected directly in Maya.</figcaption></figure>
-  <figure class="fig reveal"><img src="../assets/img/weatherWithin/Collar.png" alt="Collar Detail"><figcaption><b>Collar construction.</b> Rolled collar and turned neckline edge thickness.</figcaption></figure>
+  <figure class="fig reveal"><img src="../assets/img/weatherWithin/Collar_refinedhair.png" alt="Collar Detail with Refined Hair"><figcaption><b>Collar &amp; hair clearance.</b> Rolled collar, turned neckline edge thickness, and refined nape strands.</figcaption></figure>
 </div>
 <h3>Quantitative Garment &amp; Clearance Audit</h3>
 <div class="code-list">
