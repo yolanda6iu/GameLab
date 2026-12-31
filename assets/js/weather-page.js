@@ -23,8 +23,8 @@
       sections: [
         {
           id: 'workflow', cats: ['tools'], tight: true,
-          toc: ['Workflow', '工作流'],
-          title: ['From brief to verified asset', '从需求到通过验证的资产'],
+          toc: ['Pipeline: Production Workflow (MCP, Python)', '管线：制作流程（MCP、Python）'],
+          title: ['Pipeline: Production Workflow (MCP, Python)', '管线：制作流程（MCP、Python）'],
           flow: [
             [['Human brief and concept sheet', '需求与概念图'], ['A technical brief, a visual anchor and an acceptance budget.', '技术需求、视觉参考和验收标准。']],
             [['Model router', '模型路由'], ['Each task goes to the model that suits it.', '每项任务交给合适的模型。']],
@@ -34,8 +34,8 @@
         },
         {
           id: 'harness', cats: ['tools'], cols: 3, tight: true,
-          toc: ['Agent harness', 'Agent Harness'],
-          title: ['The agent harness', 'Agent Harness 的构成'],
+          toc: ['Pipeline: Agent Harness (Unreal MCP)', '管线：Agent Harness（Unreal MCP）'],
+          title: ['Pipeline: Agent Harness (Unreal MCP)', '管线：Agent Harness（Unreal MCP）'],
           list: [
             [['AGENTS.md', 'AGENTS.md'],
               ['One vendor-agnostic specification for naming, art direction, Nanite and Lumen use, and what counts as finished. Claude and Codex Astra work from the same copy.',
@@ -50,8 +50,8 @@
         },
         {
           id: 'routing', cats: ['tools'], cols: 4, tight: true,
-          toc: ['Who does what', '分工'],
-          title: ['Human ownership, tiered models', '由人负责，模型分级'],
+          toc: ['Pipeline: Task Ownership and Model Routing', '管线：任务分工与模型路由'],
+          title: ['Pipeline: Task Ownership and Model Routing', '管线：任务分工与模型路由'],
           list: [
             [['Me', '我'], ['Art direction and spec owner. I wrote the briefs, provided the storefront and rainy-night references, set the budgets and gave the final sign-off in the engine.',
               '负责美术方向和技术规格。我撰写需求，提供店面和雨夜参考，设定标准，并在引擎里做最终签收。']],
@@ -67,8 +67,8 @@
         },
         {
           id: 'context', cats: ['tools'],
-          toc: ['Token budget', 'Token 预算'],
-          title: ['Spending tokens on decisions', '把 token 用在决策上'],
+          toc: ['Pipeline: Token and Context Budget', '管线：Token 与上下文预算'],
+          title: ['Pipeline: Token and Context Budget', '管线：Token 与上下文预算'],
           text: ['Local scripts read the recordings and pass on only the question. One agent script builds a complete fixture instead of placing objects one command at a time. Shared project notes let the next agent start where the last one stopped.',
             '本地脚本读取测试记录，只把问题交给模型。Agent 用一个脚本搭好整件陈设，不必逐条下指令摆放。项目笔记共享，下一个 Agent 可以接着上一个的进度做。'],
           metric: ['151,522 → 49', ['Input tokens for one profiling log after a local script reduced it to the frame that needed attention. Attached data only, o200k_base tokenizer.', '一份性能日志经本地脚本精简后的输入 token 数，只保留需要关注的那一帧。仅统计附件数据，使用 o200k_base 分词器。']]
@@ -81,8 +81,8 @@
       sections: [
         {
           id: 'environment', cats: ['art3d', 'stage', 'tools'],
-          toc: ['Storefront and street', '店面与街道'],
-          title: ['Storefront and street, from concept to engine', '从概念图到店面与街道'],
+          toc: ['Environment Art: Storefront and Street Assembly (Unreal MCP, Python)', '环境美术：店面与街道搭建（Unreal MCP、Python）'],
+          title: ['Environment Art: Storefront and Street Assembly (Unreal MCP, Python)', '环境美术：店面与街道搭建（Unreal MCP、Python）'],
           text: ['The concept image fixed the slope, the lit store on the left and the wet road. Python scripts then assembled the store through Unreal MCP, with the cooler, hot food case and storefront as separate parts. I could send one back without disturbing the rest.',
             '概念图确定了坡道、左侧亮着灯的便利店和湿润的路面。随后由 Python 脚本通过 Unreal MCP 搭建店面。饮料柜、热食柜和门面各自独立，退回其中一处不会影响其他部分。'],
           tools: 'Unreal MCP · Python · Maya · Lumen',
@@ -96,8 +96,8 @@
         },
         {
           id: 'environment-art', cats: ['art3d', 'stage', 'render'],
-          toc: ['Environment art', '环境美术'],
-          title: ['Environment art', '环境美术'],
+          toc: ['Environment Art: Street, Plaza and Interior Renders', '环境美术：街道、广场与室内渲染'],
+          title: ['Environment Art: Street, Plaza and Interior Renders', '环境美术：街道、广场与室内渲染'],
           text: ['The walk home without its character, from the wet hillside street to the kitchen at No. 32.', '没有角色的归途：从湿润的坡道，到 32 号住宅的厨房。'],
           media: [
             {image: 'weatherWithin/page/env-street.webp', w: 2560, h: 1440, wide: true,
@@ -114,8 +114,8 @@
         },
         {
           id: 'light', cats: ['render'], half: true,
-          toc: ['Lighting', '灯光'],
-          title: ['Lighting a street at night', '夜晚的街道灯光'],
+          toc: ['Lighting: Night Street and Render Settings (Lumen)', '灯光：夜间街道与渲染设置（Lumen）'],
+          title: ['Lighting: Night Street and Render Settings (Lumen)', '灯光：夜间街道与渲染设置（Lumen）'],
           text: ['I left dark road between the street lamps so each pool of light stays separate. Every reflection on the wet asphalt belongs to a lamp or a window above it. I then tested render settings one at a time on an RTX 4060 laptop.',
             '我在路灯之间保留了暗部，让每一片光各自分明。湿路面上的每处倒影，都能对应到上方的路灯或橱窗。随后在 RTX 4060 笔记本上逐项测试渲染设置。'],
           tools: 'Lumen · Unreal materials · GPU profiling',
@@ -127,12 +127,12 @@
     },
     {
       id: 'haneul',
-      title: ['Character', '角色'],
+      title: ['Character, Rigging and Animation', '角色、绑定与动画'],
       sections: [
         {
           id: 'character', cats: ['art3d'],
-          toc: ['Face and groom', '面部与毛发'],
-          title: ['Face and groom', '面部与毛发'],
+          toc: ['Character: Face and Hair Groom (MetaHuman, Unreal Groom)', '角色：面部与毛发（MetaHuman、Unreal Groom）'],
+          title: ['Character: Face and Hair Groom (MetaHuman, Unreal Groom)', '角色：面部与毛发（MetaHuman、Unreal Groom）'],
           text: ['I made Haneul’s face by hand and kept her short bob soft at portrait distance. Fuller roots close the gaps at the part. A thin layer of geometry sits under the strands at the temples, where the groom looked sparse.',
             'Haneul 的面部由我手工制作。近景里，短发需要保持柔和。我加粗了发根，填补分缝处的空隙，又在发量偏少的鬓角下方垫了一层很薄的模型。'],
           tools: 'MetaHuman · Unreal Groom',
@@ -144,8 +144,8 @@
         },
         {
           id: 'garments', cats: ['art3d', 'render'],
-          toc: ['Garments', '服装'],
-          title: ['Three layers of clothing', '三层服装'],
+          toc: ['Character: Layered Garments (Marvelous Designer, Maya)', '角色：多层服装（Marvelous Designer、Maya）'],
+          title: ['Character: Layered Garments (Marvelous Designer, Maya)', '角色：多层服装（Marvelous Designer、Maya）'],
           text: ['The trench coat began as sewing patterns in Marvelous Designer and was refitted in Maya. A clear raincoat goes over it, so the belt underneath stays in view. A script measures the space between the two layers.',
             '风衣先在 Marvelous Designer 里打版，再到 Maya 里调整版型。外面是一件透明雨衣，里面的腰带始终看得见。两层之间的距离由脚本测量。'],
           tools: 'Marvelous Designer · Maya · Python · Unreal materials',
@@ -161,8 +161,8 @@
         },
         {
           id: 'facial', cats: ['art3d', 'tools'],
-          toc: ['Rigging and facial', '绑定与面部'],
-          title: ['Rigging and facial animation', '绑定与面部动画'],
+          toc: ['Rigging: Facial Rig and Animation (Maya, MetaHuman)', '绑定：面部绑定与动画（Maya、MetaHuman）'],
+          title: ['Rigging: Facial Rig and Animation (Maya, MetaHuman)', '绑定：面部绑定与动画（Maya、MetaHuman）'],
           text: ['MetaHuman gave me a first rig, which I edited in Maya. I keyed the two sides of the face separately. A script then compares the mesh with the controls on and off, so I can see how far the skin moves during each blink.',
             'MetaHuman 提供了初始绑定，我在 Maya 里做了修改。左右脸分开设置关键帧，再由脚本对比控制器开启和关闭时的网格，看清每次眨眼时皮肤移动了多少。'],
           tools: 'Maya 2026 · MetaHuman DNA · Python',
@@ -178,8 +178,8 @@
         },
         {
           id: 'locomotion', cats: ['art3d', 'tools'], half: true,
-          toc: ['Locomotion', '移动动画'],
-          title: ['Locomotion under a coat', '穿着风衣跑起来'],
+          toc: ['Animation: Jog Cycle Arm Swing (Maya, Unreal Python)', '动画：慢跑循环摆臂调整（Maya、Unreal Python）'],
+          title: ['Animation: Jog Cycle Arm Swing (Maya, Unreal Python)', '动画：慢跑循环摆臂调整（Maya、Unreal Python）'],
           text: ['At a jog, the arms swung too wide for a long coat. I reduced the swing at the shoulder and elbow. A Python check then confirmed that the hips, legs and feet had not changed.',
             '慢跑时，手臂摆幅过大，和长风衣不协调。我收小了肩部和肘部的摆动，再用 Python 检查确认髋部、腿部和双脚的动作没有改变。'],
           tools: 'Maya · Unreal Python',
@@ -191,12 +191,12 @@
     },
     {
       id: 'effects',
-      title: ['Weather and Effects', '天气与特效'],
+      title: ['VFX and Simulation', '特效与模拟'],
       sections: [
         {
           id: 'snow', cats: ['vfx', 'render'],
-          toc: ['Rain to snow', '从雨到雪'],
-          title: ['Rain turns to snow', '雨变成雪'],
+          toc: ['VFX: Rain-to-Snow Transition and Footprints (C++)', '特效：雨雪转换与脚印（C++）'],
+          title: ['VFX: Rain-to-Snow Transition and Footprints (C++)', '特效：雨雪转换与脚印（C++）'],
           text: ['The weather changes as Haneul climbs. After each animation update, C++ reads four foot bones (foot_l/r, ball_l/r) and traces the ground under each shoe. Lift, ground distance, horizontal slip and cooldown thresholds adjust with speed and are designed to reject swing phases. Each confirmed step stamps a 24 × 24 texel patch into one lane-wide height map (4096 × 1536, 2 cm per texel, 8-bit, 6 MiB), with a compressed sole and a raised rim. Fixed-camera captures compare the snow surface, footprints and falling snow.',
             '越往坡上走，天气越冷。每次动画更新后，C++ 读取四根脚部骨骼（foot_l/r、ball_l/r），并对每只鞋下方的地面做射线检测。抬脚高度、离地距离、水平滑移和冷却时间的阈值随速度变化，用来排除摆动阶段。确认落地后，在整条巷子共用的高度图（4096 × 1536，每像素 2 厘米，8 位，6 MiB）上写入一块 24 × 24 像素的区域，压出鞋底并隆起边缘。雪面、脚印和落雪用固定机位截图对比。'],
           tools: 'C++ · Unreal materials',
@@ -210,8 +210,8 @@
         },
         {
           id: 'ramyeon', cats: ['tools', 'art3d', 'vfx'],
-          toc: ['Ramyeon', '拉面'],
-          title: ['A bowl of noodles across four programs', '一碗面，四个软件'],
+          toc: ['VFX: Noodle Simulation and VAT (Houdini, Blender)', '特效：面条模拟与 VAT（Houdini、Blender）'],
+          title: ['VFX: Noodle Simulation and VAT (Houdini, Blender)', '特效：面条模拟与 VAT（Houdini、Blender）'],
           text: ['The noodles are simulated in Houdini, prepared in Blender and baked into a vertex animation texture (VAT) that plays back in an Unreal material. Haneul’s hand and the noodle packet share one motion track, which poses the hand in Maya and moves the packet in Unreal.',
             '面条先在 Houdini 里解算，经 Blender 处理后烘焙成顶点动画贴图（VAT），由 Unreal 材质播放。Haneul 的手和面袋共用一条运动轨迹，在 Maya 里驱动手部姿势，在 Unreal 里带动面袋。'],
           tools: 'Houdini · Blender · Maya · Unreal · Python',
@@ -229,8 +229,8 @@
     },
     {
       id: 'stops', cats: ['design', 'stage', 'art3d'], three: true,
-      toc: ['Along the Way Home', '回家路上'],
-      title: ['Along the Way Home', '回家路上'],
+      toc: ['Level Design: Optional Street Stops', '关卡设计：街道可选站点'],
+      title: ['Level Design: Optional Street Stops', '关卡设计：街道可选站点'],
       text: ['The stops on the street are optional and based on real places in Korea. The walk ends in Haneul’s bedroom.', '街上的每一站都可以路过不进，设计参考了韩国的真实场所。这段路的终点是 Haneul 的卧室。'],
       media: [
         {gif: 'dalbit/08-store/Night_Shift.gif', poster: 'dalbit/08-store/Night_Shift.jpg', w: 480, h: 270,

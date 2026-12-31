@@ -10,9 +10,9 @@
 
   const TEXT = {
     en: {
-      parts: ['The Night Job', 'Listening for Trouble'],
-      toc: [['ns-part-1', 'The Night Job', [['ns-play', 'Four walls, one flashlight'], ['ns-levels', 'One new rule a night'], ['ns-eng', 'Under the desk']]], ['ns-part-2', 'Listening for Trouble', [['ns-sound', 'Which wall was that?'], ['ns-midi', 'Composed as MIDI']]], ['ns-tools', 'Art Swap', [['ns-how', 'How a slot works']]]],
-      playTitle: 'Four Walls, One Flashlight', playKicker: 'GAME DESIGN · CORE LOOP',
+      parts: ['Game Design and Gameplay', 'Audio'],
+      toc: [['ns-part-1', 'Game Design and Gameplay', [['ns-play', 'Game Design: Four-Station Core Loop'], ['ns-levels', 'Level Design: Five-Shift Progression'], ['ns-eng', 'Gameplay: Threat Timers and CSV Tuning (Unity C#)']]], ['ns-part-2', 'Audio', [['ns-sound', 'Audio: Spatial Sound Cues and SFX Map'], ['ns-midi', 'Audio: Layered SFX Composition (MIDI)']]], ['ns-tools', 'Tools: Art Swap Plugin (Unity Editor)', [['ns-how', 'Tools: Slot Setup and Model Replacement']]]],
+      playTitle: 'Game Design: Four-Station Core Loop',
       playLede: 'You never leave the desk. You turn left, right or behind you, and every turn is a choice about what to stop watching.',
       lead: ['What You Stop Watching, Moves', 'A corrupted toy changes pose only while you face another wall. Look back and it has tilted its head. Look away again and its eyes are red. Miss the last warning and it runs off the belt and into your office.'],
       walls: [
@@ -22,7 +22,7 @@
         ['warehouse', 'Behind You', 'Hold the Light', 'The warehouse door opens by itself on later nights. Something stitched together from all three toys comes closer in the dark. Hold the beam on it and it backs away.']
       ],
       phone: ['Home Calls at the Worst Time', 'Your partner and daughter ring in the middle of a shift. While you talk, every threat moves 1.5× faster. Answering costs you attention, and hanging up costs you your family.'],
-      levelsTitle: 'One Week, One New Rule a Night', levelsKicker: 'GAME DESIGN · LEVEL PROGRESSION',
+      levelsTitle: 'Level Design: Five-Shift Progression',
       levelsLede: 'The week is five shifts. Day 1 teaches every station in daylight with nothing hunting you. Each night after that adds one new threat, runs a little longer and puts another family call in the way.',
       shiftNew: 'New this shift', shiftCall: 'Family', shiftLen: 'Real-time length',
       shifts: [
@@ -34,13 +34,13 @@
       ],
       carryTitle: 'What carries over',
       carry: 'Pay, reports and family choices carry over until Friday. Every shift pays $20, and the week ends at the dining table: whether the paycheck covers the $120 household bill, and how the family feels after your calls, decide which ending you get.',
-      engTitle: 'Under the Desk', engKicker: 'GAMEPLAY ENGINEERING · UNITY C#',
+      engTitle: 'Gameplay: Threat Timers and CSV Tuning (Unity C#)',
       eng: [
         ['The look-away rule', 'Four pose stages on a timer that runs only while the player faces another wall or has the console open. Watching the window is always safe, so the fear comes from choosing to turn.'],
         ['Tuned from a spreadsheet', '216 values and 132 text entries load from CSV files. The designer can rebalance a night or rewrite a prompt without opening a script.'],
         ['One factory scene, four nights', 'Nights 2 to 5 reuse one factory scene. Each threat switches on from a “first night” value in the tuning spreadsheet, so moving a mechanic to another night is a one-cell change. Progress is saved at the start of every night, which unlocks a level select that replays any night with the pay and calls you had when it began.']
       ],
-      soundTitle: 'Which Wall Was That?', soundKicker: 'SOUND DESIGN · INTERACTIVE SFX MAP',
+      soundTitle: 'Audio: Spatial Sound Cues and SFX Map',
       soundLede: 'You can face only one wall, so your ears have to watch the other three. Every sound plays from the wall it belongs to, and the player turns toward a problem before seeing it. Headphones on.',
       mode: { day: 'Orientation · Day', night: 'Night Shift' },
       modeLede: {
@@ -59,11 +59,11 @@
         ['Escalate it', 'The power alarm repeats every 4 s under 20%. Warehouse footsteps rise from half to full volume.'],
         ['Make room for it', 'During family calls the factory drops to 35%, quiet enough for a voice, loud enough to worry you.']
       ],
-      midiTitle: 'Composed as MIDI', midiKicker: 'AUDIO PRODUCTION · MIDI COMPOSITION · CLICK A SOUND',
+      midiTitle: 'Audio: Layered SFX Composition (MIDI)', midiKicker: 'Click a Sound',
       midiLede: 'Each layer of a sound sits on its own sampler pad, and MIDI notes decide when it hits, how hard and at what pitch. A hit can be re-timed or swapped and the whole effect bounced again in seconds.',
       play: '▶ Play', lanes: n => `${n} lane${n > 1 ? 's' : ''}`, notes: n => `${n} note${n > 1 ? 's' : ''}`, melody: 'Blackout melody',
       stats: [['42', 'sound effects'], ['169', 'mixed stems'], ['79', 'MIDI lanes'], ['660', 'notes']],
-      toolTitle: 'Art Swap', toolKicker: 'TOOLS · UNITY EDITOR PLUGIN',
+      toolTitle: 'Tools: Art Swap Plugin (Unity Editor)',
       toolLede: 'On a five-person team, gameplay cannot wait for final models. Art Swap gives every prop a named slot that starts with a placeholder. When the artist drops an FBX with the same name into one folder, a single menu click swaps it in across the scene, and one more click swaps it back.',
       before: 'One-level prototype', after: 'Final five-night build', drag: 'Drag to compare · same seat, same camera',
       views: { front: 'Front desk', right: 'Gear wall', left: 'Generator' },
@@ -74,7 +74,7 @@
       ],
       toolFacts: [['50', 'art slots in the factory scene'], ['1', 'click each way'], ['0', 'scene references to re-link']],
       cmdLabel: 'Menu command', compareNote: 'Both shots are taken from the player’s seat in the game’s own scenes: the one-level prototype the team playtested, and the final five-night build after the art arrived.',
-      howTitle: 'How a slot works',
+      howTitle: 'Tools: Slot Setup and Model Replacement',
       how: [
         ['Give every prop a slot', 'Each prop sits in a named slot that starts with a placeholder, so the room is playable from the first day of production.'],
         ['Drop in the art', 'The artist exports the finished model under the same name into one folder. Nothing in the scene has to be re-linked.'],
@@ -83,9 +83,9 @@
       credits: 'Made With', creditText: 'Luna Lin (producer), Jack Fisher (designer), Lauren Maring (artist) and Erica Lin (QA). Voices: Luna Lin, Jack Fisher, Cris Cerda and MaryAnne Murray. The trailer is all in-engine footage, and its score is built only from the game’s own sound stems.'
     },
     zh: {
-      parts: ['夜班', '听见危险'],
-      toc: [['ns-part-1', '夜班', [['ns-play', '四面墙，一支手电'], ['ns-levels', '每晚一条新规则'], ['ns-eng', '桌面之下']]], ['ns-part-2', '听见危险', [['ns-sound', '声音来自哪面墙？'], ['ns-midi', '用 MIDI 编排']]], ['ns-tools', '美术替换', [['ns-how', '插槽如何运作']]]],
-      playTitle: '四面墙，一支手电', playKicker: '游戏设计 · 核心循环',
+      parts: ['游戏设计与玩法', '音频'],
+      toc: [['ns-part-1', '游戏设计与玩法', [['ns-play', '游戏设计：四工位核心循环'], ['ns-levels', '关卡设计：五个班次的推进'], ['ns-eng', '玩法：威胁计时与 CSV 调参（Unity C#）']]], ['ns-part-2', '音频', [['ns-sound', '音频：空间音效提示与音效地图'], ['ns-midi', '音频：分层音效编排（MIDI）']]], ['ns-tools', '工具：Art Swap 美术替换插件（Unity Editor）', [['ns-how', '工具：插槽设置与模型替换']]]],
+      playTitle: '游戏设计：四工位核心循环',
       playLede: '你始终坐在桌前，只能左转、右转或回头。每一次转身，都是在决定放弃盯住什么。',
       lead: ['你不看的东西，会动', '异常玩偶只在你面向别处时改变姿势。回头，它歪了脑袋；再回头，它的眼睛已经发红。错过最后一次警告，它就会跳下传送带，钻进你的办公室。'],
       walls: [
@@ -95,7 +95,7 @@
         ['warehouse', '身后', '用光盯住它', '到了后几夜，仓库门会自己打开。一个由三种玩偶拼成的东西在黑暗里逐步靠近。用光束照住它，它才会后退。']
       ],
       phone: ['家里总在最糟的时候来电', '伴侣和女儿会在值班途中打来电话。通话期间，所有威胁的速度变为 1.5 倍。接听要分心，挂断则会失去家人。'],
-      levelsTitle: '一周五个班次，每晚一条新规则', levelsKicker: '游戏设计 · 关卡推进',
+      levelsTitle: '关卡设计：五个班次的推进',
       levelsLede: '一周共五个班次。第一天在白天教会玩家每一个工位，没有任何威胁。此后每一夜都加入一个新威胁，时长更长一点，并多一通家里的电话。',
       shiftNew: '本班新增', shiftCall: '家人来电', shiftLen: '实际时长',
       shifts: [
@@ -107,13 +107,13 @@
       ],
       carryTitle: '会延续的东西',
       carry: '工资、报告与家庭选择会一直延续到周五。每个班次工资 20 美元，一周在餐桌前结束：薪水能否付清 120 美元的家庭账单，以及家人在一通通电话之后的感受，共同决定你得到哪种结局。',
-      engTitle: '桌面之下', engKicker: '玩法工程 · Unity C#',
+      engTitle: '玩法：威胁计时与 CSV 调参（Unity C#）',
       eng: [
         ['“移开视线”规则', '四个姿势阶段由计时器推进，而计时器只在玩家面向别处或打开控制台时运行。盯着窗口永远安全，恐惧来自你主动转身的那一刻。'],
         ['用表格调平衡', '216 个数值与 132 条文本都从 CSV 读取。设计师不必打开脚本，就能重新平衡一夜的难度或改写一句提示。'],
         ['一个工厂场景，四个夜晚', '第 2 到第 5 夜共用同一个工厂场景。每个威胁从调参表里的“首次出现夜晚”开启，把某个机制挪到另一夜只需改一个单元格。每一夜开始时都会存档，并解锁关卡选择，可以带着当晚开始时的工资与通话记录重玩任意一夜。']
       ],
-      soundTitle: '声音来自哪面墙？', soundKicker: '声音设计 · 可交互音效地图',
+      soundTitle: '音频：空间音效提示与音效地图',
       soundLede: '你只能面对一面墙，另外三面要靠耳朵来看守。每个声音都从它所属的墙面发出，让玩家在看见问题之前就先转过身去。建议佩戴耳机。',
       mode: { day: '入职培训 · 白天', night: '夜班' },
       modeLede: {
@@ -132,11 +132,11 @@
         ['逐级加压', '电量低于 20% 时警报每 4 秒响一次；仓库脚步声从一半音量升到最大。'],
         ['让出空间', '家人来电时，工厂声压低到 35%：足够听清人声，也足够让你不安。']
       ],
-      midiTitle: '用 MIDI 编排音效', midiKicker: '音频制作 · MIDI 编排 · 点击任意音效',
+      midiTitle: '音频：分层音效编排（MIDI）', midiKicker: '点击任意音效',
       midiLede: '声音的每一层都放在独立的采样打击垫上，由 MIDI 音符决定何时触发、力度多大、音高多少。任何一击都能重新定时或替换，几秒内就能重新导出。',
       play: '▶ 播放', lanes: n => `${n} 条音轨`, notes: n => `${n} 个音符`, melody: '停电旋律',
       stats: [['42', '个音效'], ['169', '条混音分轨'], ['79', '条 MIDI 音轨'], ['660', '个音符']],
-      toolTitle: 'Art Swap 美术替换', toolKicker: '工具 · Unity 编辑器插件',
+      toolTitle: '工具：Art Swap 美术替换插件（Unity Editor）',
       toolLede: '五个人的团队里，玩法不能等最终模型。Art Swap 为每件道具设置一个带名字的插槽，先放占位模型。美术把同名 FBX 放进指定文件夹，点一次菜单，整个场景就换上新模型；再点一次，即可换回。',
       before: '单关原型', after: '五夜最终版', drag: '拖动对比 · 同一座位，同一机位',
       views: { front: '正面工作台', right: '齿轮墙', left: '发电机' },
@@ -147,7 +147,7 @@
       ],
       toolFacts: [['50', '个场景美术插槽'], ['1', '次点击即可切换'], ['0', '处引用需要重新连接']],
       cmdLabel: '菜单命令', compareNote: '两张图都取自游戏场景中的玩家座位：一张是团队试玩用的单关原型，一张是美术到位后的五夜最终版。',
-      howTitle: '插槽如何运作',
+      howTitle: '工具：插槽设置与模型替换',
       how: [
         ['每件道具一个插槽', '每件道具都放在一个有名字的插槽里，先用占位模型，所以从制作第一天起房间就能试玩。'],
         ['放入美术资源', '美术把完成的模型以同样的名字导出到同一个文件夹。场景里的任何引用都不需要重新连接。'],
@@ -313,7 +313,7 @@
   const head = (title, kicker, id = '') => `
     <div class="monograph-section-head"${id ? ` id="${id}"` : ''}>
       <h2 class="monograph-section-title">${title}</h2>
-      <span class="monograph-section-kicker">${kicker}</span>
+      ${kicker ? `<span class="monograph-section-kicker">${kicker}</span>` : ''}
     </div>`;
 
   // Same markup as the shared part heading in exhibition.js

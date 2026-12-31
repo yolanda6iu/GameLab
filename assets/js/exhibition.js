@@ -1397,7 +1397,7 @@
       const sfx = p.audioShowcase.sfx || [];
       audioHtml = `
         <div class="monograph-section-head">
-          <h2 class="monograph-section-title">${lang === 'zh' ? '原创配乐与战斗音效试听' : 'Original Score & Sound Effects'}</h2>
+          <h2 class="monograph-section-title">${lang === 'zh' ? p.audioShowcase.tocZh : p.audioShowcase.tocEn}</h2>
           <span class="monograph-section-kicker">${lang === 'zh' ? `${tracks.length} 首配乐 · ${sfx.length} 组音效 · 点击即时播放` : `${tracks.length} Tracks · ${sfx.length} SFX · Click to Listen`}</span>
         </div>
         <div class="audio-showcase">
@@ -1474,7 +1474,7 @@
       const f0 = p.materialShelf.families[firstKey];
       matShelfHtml = `
         <div class="monograph-section-head">
-          <h2 class="monograph-section-title">${lang === 'zh' ? '十六套实时材质标本馆' : '16-Shader Material Library'}</h2>
+          <h2 class="monograph-section-title">${lang === 'zh' ? p.materialShelf.tocZh : p.materialShelf.tocEn}</h2>
           <span class="monograph-section-kicker">${lang === 'zh' ? '5 大母材质族 · 点击切换着色逻辑' : '5 Master Families · Select to Inspect Shader'}</span>
         </div>
         <div class="material-shelf">
@@ -1577,7 +1577,7 @@
           <section class="study-block proj-anchor" id="${secId}">
             <div class="study-wide-head">
               <div>
-                <div class="study-kicker">${kicker}</div>
+                ${kicker ? `<div class="study-kicker">${kicker}</div>` : ''}
                 <h3 class="study-title">${title}</h3>
               </div>
               <div>
@@ -1597,7 +1597,7 @@
           <div class="study-row ${revCls}">
             <div class="${wrapClass}">${mediaHtml}</div>
             <div class="study-text">
-              <div class="study-kicker">${kicker}</div>
+              ${kicker ? `<div class="study-kicker">${kicker}</div>` : ''}
               <h3 class="study-title">${title}</h3>
               <p class="study-art">${art}</p>
               <div class="study-mech">${mech}</div>
