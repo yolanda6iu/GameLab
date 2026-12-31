@@ -29,11 +29,45 @@ window.EXHIBITION_DATA = {
       "finalImg": "assets/img/theFeeding/yt_cover.jpg",
       "videoType": "youtube",
       "videoUrl": "https://www.youtube-nocookie.com/embed/_LaT0FU4JkQ?rel=0",
-      "studiesHeadEn": "End-to-End Solo Pipeline · Terrain, PCG, Character & Cinematics",
-      "studiesHeadZh": "独立全流程管线 · 地形、PCG、角色、布料与成片",
+      "parts": [
+        {
+          "titleEn": "Folklore First",
+          "titleZh": "从传说开始",
+          "sections": [
+            "sec-study-6"
+          ]
+        },
+        {
+          "titleEn": "Raising the Mountain",
+          "titleZh": "起一座山",
+          "sections": [
+            "sec-study-2",
+            "sec-study-1"
+          ]
+        },
+        {
+          "titleEn": "The Priestess",
+          "titleZh": "祭司",
+          "sections": [
+            "sec-study-5",
+            "sec-study-4"
+          ]
+        },
+        {
+          "titleEn": "Fog, Moonlight and a Single Hearth",
+          "titleZh": "湿雾、月光与一簇孤火",
+          "sections": [
+            "sec-materials",
+            "sec-study-3",
+            "sec-study-0"
+          ]
+        }
+      ],
       "visionEn": "Inspired by the folklore and silverwork of China’s Miao people, The Feeding follows a mountain priestess who lures curious travelers upward with rumors of a forbidden resurrection ritual. Built solo in Unreal Engine 5.6, every shader, cliff, and cloth fold serves one rule: let fog, moonlight, and a single hearth carry the dread.",
       "visionZh": "灵感源自中国苗族神话与银饰工艺，《The Feeding》讲述深山女祭司以“起死回生”的禁忌传言诱惑旅人上山的故事。全片由我在 Unreal Engine 5.6 中独立完成——从 Gaea 山体、PCG 悬崖青苔、十六套材质到 MetaHuman 面捕与 Marvelous 布料解算，所有技术只服务于一件事：让湿雾、月光与一簇孤火承担整部片子的寒意。",
       "materialShelf": {
+        "tocEn": "Sixteen materials",
+        "tocZh": "十六套材质",
         "spheres": [
           {
             "id": "m01",
@@ -137,8 +171,8 @@ window.EXHIBITION_DATA = {
       },
       "studies": [
         {
-          "kickerEn": "01 · LIGHTING · CINEMATOGRAPHY",
-          "kickerZh": "01 · 灯光 · 摄影与色彩",
+          "kickerEn": "LIGHTING · CINEMATOGRAPHY",
+          "kickerZh": "灯光 · 摄影与色彩",
           "titleEn": "From Misty Dawn to Burning Village Under Locked Exposure",
           "titleZh": "锁定曝光下从暮雾山村到焚村长夜的八场光影调度",
           "artEn": "The same stilt-house village had to read as serene at dusk, eerie under moonlight, and terrifying in firelight. Every material was calibrated on a neutral sphere first and Cine Camera exposure was locked per sequence inside Sequencer and Movie Render Queue – so real surface response, never auto-exposure drift, carried the story.",
@@ -186,15 +220,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-3",
-          "tocEn": "Lighting & Cinematography",
-          "tocZh": "灯光与色彩弧线",
+          "tocEn": "From dusk to fire",
+          "tocZh": "从暮色到火光",
           "cats": [
             "render"
           ]
         },
         {
-          "kickerEn": "02 · ENVIRONMENT ART · PCG & FOLIAGE",
-          "kickerZh": "02 · 环境美术 · PCG 与植被",
+          "kickerEn": "ENVIRONMENT ART · PCG & FOLIAGE",
+          "kickerZh": "环境美术 · PCG 与植被",
           "titleEn": "Moss That Only Grows Where Sunlight Reaches",
           "titleZh": "只长在阳光照得到之处的苔藓",
           "artEn": "Heightfields alone soften overhangs, so I built two dedicated PCG graphs in Unreal 5.6. PCG_Cliff wraps modular rock meshes along spline contours via Blueprints to carve sheer karst walls; the second PCG Moss system samples a directional light vector against surface normals so damp moss only colonizes faces real sunlight can reach.",
@@ -237,15 +271,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-3",
-          "tocEn": "Environment · PCG & Foliage",
-          "tocZh": "环境美术 · PCG 植被",
+          "tocEn": "Moss that follows the sun",
+          "tocZh": "追着阳光的苔藓",
           "cats": [
             "art3d"
           ]
         },
         {
-          "kickerEn": "03 · ENVIRONMENT ART · TERRAIN (GAEA)",
-          "kickerZh": "03 · 环境美术 · 地形（Gaea）",
+          "kickerEn": "ENVIRONMENT ART · TERRAIN (GAEA)",
+          "kickerZh": "环境美术 · 地形（Gaea）",
           "titleEn": "Sculpting Western Hunan Ridges Node by Node",
           "titleZh": "用侵蚀与水流节点塑形湘西喀斯特山脉",
           "artEn": "Rather than sculpting mountains by hand, I authored the valley’s geological history inside Gaea – layering tectonic karst peaks, hydraulic erosion, and debris flow masks so ridge silhouettes read naturally in deep mist before exporting heightfields and splat masks into Unreal 5.6.",
@@ -274,18 +308,18 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-3",
-          "tocEn": "Environment · Terrain (Gaea)",
-          "tocZh": "环境美术 · 地形",
+          "tocEn": "Ridges in Gaea",
+          "tocZh": "用 Gaea 塑山",
           "cats": [
             "art3d"
           ]
         },
         {
           "layout": "wide-3",
-          "tocEn": "3D Modeling & Look-Dev",
-          "tocZh": "3D 建模与视觉开发",
-          "kickerEn": "04 · 3D MODELING · LOOK-DEV",
-          "kickerZh": "04 · 3D 建模 · 视觉开发",
+          "tocEn": "Stone, gold and silk",
+          "tocZh": "石、金与绸",
+          "kickerEn": "3D MODELING · LOOK-DEV",
+          "kickerZh": "3D 建模 · 视觉开发",
           "titleEn": "Weathered Cliffs, Carved Deity & Candlelit Priestess",
           "titleZh": "潮湿崖壁、古庙神像与烛火中的祭司",
           "artEn": "Before animating a single camera move, I tested how damp Western Hunan stone, gilded wood, and painted silk hold up against volumetric mountain fog. Every silhouette needed to read clearly in low light without looking muddy.",
@@ -318,8 +352,8 @@ window.EXHIBITION_DATA = {
           ]
         },
         {
-          "kickerEn": "05 · CHARACTER FX · CLOTH SIMULATION",
-          "kickerZh": "05 · 角色特效 · 布料解算",
+          "kickerEn": "CHARACTER FX · CLOTH SIMULATION",
+          "kickerZh": "角色特效 · 布料解算",
           "titleEn": "Patterning Heavy Ritual Cloth Without Hand Clipping",
           "titleZh": "多层厚重披风打版、修版解算与无穿模缓存",
           "artEn": "Her layered hooded cloak had to feel heavy with mountain dampness yet survive sweeping ritual gestures. I drafted the 2D sewing patterns in Marvelous Designer, adjusted sleeve drapes and collision thickness against the animated MetaHuman body to eliminate hand poke-through, and baked the final cloth motion as Alembic geometry caches.",
@@ -348,15 +382,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-3",
-          "tocEn": "Cloth Simulation",
-          "tocZh": "布料解算",
+          "tocEn": "The ritual cloak",
+          "tocZh": "仪式披风",
           "cats": [
             "art3d"
           ]
         },
         {
-          "kickerEn": "06 · CHARACTER ART · RIGGING & RETARGETING",
-          "kickerZh": "06 · 角色美术 · 绑定与重定向",
+          "kickerEn": "CHARACTER ART · RIGGING & RETARGETING",
+          "kickerZh": "角色美术 · 绑定与重定向",
           "titleEn": "An Elder’s Stoop That Survives Retargeting",
           "titleZh": "经得起重定向的老者身形",
           "artEn": "The elderly priestess was sculpted in MetaHuman Creator with weathered eye tension and a subtle forward stoop. Because stock retargeters broke her shoulders and pelvis on Mixamo clips, I authored a custom T-pose & pelvis-offset IK Retargeter in Unreal 5.6, layered with Live Link Face performance capture for intimate close-ups.",
@@ -391,15 +425,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "split-rev",
-          "tocEn": "Character Art & Rigging",
-          "tocZh": "角色与绑定重定向",
+          "tocEn": "An elder's stoop",
+          "tocZh": "老者的身形",
           "cats": [
             "art3d"
           ]
         },
         {
-          "kickerEn": "07 · PRE-PRODUCTION · RESEARCH & STORYBOARDS",
-          "kickerZh": "07 · 前期制作 · 调研与分镜",
+          "kickerEn": "PRE-PRODUCTION · RESEARCH & STORYBOARDS",
+          "kickerZh": "前期制作 · 调研与分镜",
           "titleEn": "Grounding Folklore in Silverwork, Stilt Houses & Shot Beats",
           "titleZh": "扎根苗族银饰、吊脚楼建筑与分镜叙事节奏",
           "artEn": "Before opening Gaea or Unreal, I gathered visual references on Western Hunan stilt-house joinery and Miao silver headdresses, translating them into hand-drawn storyboards that locked every camera reveal and lighting beat.",
@@ -436,8 +470,8 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-2",
-          "tocEn": "Pre-Production & Storyboards",
-          "tocZh": "前期调研与分镜",
+          "tocEn": "Silverwork, stilt houses, storyboards",
+          "tocZh": "银饰、吊脚楼与分镜",
           "cats": [
             "stage"
           ]
@@ -461,14 +495,44 @@ window.EXHIBITION_DATA = {
       "videoUrl": "assets/img/headspace/l05_finale.mp4",
       "videoPoster": "assets/img/headspace/hs_hero_duet.jpg",
       "videoHasAudio": false,
-      "studiesHeadEn": "Shaders, Houdini Destruction, Level 5 & Studio Tooling",
-      "studiesHeadZh": "着色器、Houdini 破碎、第五关导演系统与团队工具链",
+      "parts": [
+        {
+          "titleEn": "Memories Falling Apart",
+          "titleZh": "崩落的记忆",
+          "sections": [
+            "sec-study-5",
+            "sec-study-0",
+            "sec-study-3"
+          ]
+        },
+        {
+          "titleEn": "A River of Tears",
+          "titleZh": "泪河",
+          "sections": [
+            "sec-study-1"
+          ]
+        },
+        {
+          "titleEn": "Dressing Mia and Alex",
+          "titleZh": "为 Mia 与 Alex 着装",
+          "sections": [
+            "sec-study-4"
+          ]
+        },
+        {
+          "titleEn": "Tools for Fourteen People",
+          "titleZh": "给十四个人的工具",
+          "sections": [
+            "sec-study-2"
+          ]
+        }
+      ],
       "visionEn": "A 14-person Unreal Engine 5.8 narrative studio game (USC CTIN 594) following Mia inside her fracturing inner world – from the tear path flowing out of her eye to a giant guitar bridge and a collapsing spiral piano. As Technical Artist & Tool Engineer, I own Level 5 from prototype to build, connect all levels through C++ level streaming, write daily Python/C++ editor tools, and craft real-time Substrate shaders and Houdini destruction that directors can cue live.",
       "visionZh": "USC CTIN 594 十四人工作室研发的 Unreal Engine 5.8 叙事游戏，讲述主角 Mia 穿行于自身崩裂内心世界的旅程——从眼眶流出的泪河、巨型吉他弦桥，到轰然崩塌的螺旋钢琴。作为团队技术美术与工具工程师，我从原型到打包全权负责第五关、以 C++ 串联全流程关卡流式加载、开发团队日常使用的 Python/C++ 编辑器插件，并打造可由导演实时调度的 Substrate 材质与 Houdini 破碎系统。",
       "studies": [
         {
-          "kickerEn": "01 · VFX · DESTRUCTION (HOUDINI)",
-          "kickerZh": "01 · 特效 · 破碎（Houdini）",
+          "kickerEn": "VFX · DESTRUCTION (HOUDINI)",
+          "kickerZh": "特效 · 破碎（Houdini）",
           "titleEn": "Memories That Break on Cue",
           "titleZh": "按节拍碎裂的记忆",
           "artEn": "Each act ends with a memory breaking apart, and each break has to land on a story beat. The LED wall that spells MIA cracks outward from a single impact into 64 glass shards; the piano bursts as 78 whole keys that slow and hang in the air instead of falling. Both are authored in Houdini and played back in Unreal as baked animation, so the timing belongs to the director, not to a runtime simulation.",
@@ -498,17 +562,17 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-3",
-          "tocEn": "VFX · Houdini Fracture",
-          "tocZh": "VFX · 破碎与坍塌",
+          "tocEn": "Breaking on cue",
+          "tocZh": "按节拍碎裂",
           "cats": [
             "vfx"
           ]
         },
         {
-          "kickerEn": "02 · SHADERS · SUBSTRATE MATERIALS",
-          "kickerZh": "02 · 着色器 · Substrate 材质",
-          "titleEn": "A River of Tears, Drawn With One Spline",
-          "titleZh": "一条样条画出的泪河",
+          "kickerEn": "SHADERS · SUBSTRATE MATERIALS",
+          "kickerZh": "着色器 · Substrate 材质",
+          "titleEn": "One Spline, One River",
+          "titleZh": "一条样条，一条河",
           "artEn": "The path out of Mia’s eye had to run downhill, bead on the steep cheek, fall away as a waterfall and ripple under every footstep, all without a fluid simulation. A level designer edits one spline and clicks once; the tool carves the channel and writes flow, depth and shore data into the mesh, and a translucent Substrate material turns that data into water that reddens as it deepens.",
           "artZh": "从 Mia 眼中流出的泪径要顺坡而下，在陡峭的脸颊上凝成水珠，在边缘坠成瀑布，并在每一步脚下泛起涟漪，而且不依赖流体模拟。关卡设计师只需编辑一条样条并点击一次：工具会刻出河道，把流向、深度与岸线数据写进网格，再由半透明 Substrate 材质把这些数据变成越深越红的泪水。",
           "mechEn": "Python & Geometry Script Spline Tool · Flow / Depth / Shore Data in UV0–UV3 · Substrate Slab with Colored Transmittance · Two-Phase Flow Map · Footstep Ripples via MPC",
@@ -543,15 +607,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "split",
-          "tocEn": "Shaders · Tear-Path",
-          "tocZh": "着色器 · 泪痕路径",
+          "tocEn": "One spline, one river",
+          "tocZh": "一条样条，一条河",
           "cats": [
             "render"
           ]
         },
         {
-          "kickerEn": "03 · TECHNICAL ART · PROFILING & TOOLS",
-          "kickerZh": "03 · 技术美术 · 性能与工具",
+          "kickerEn": "TECHNICAL ART · PROFILING & TOOLS",
+          "kickerZh": "技术美术 · 性能与工具",
           "titleEn": "Keeping a 14-Person Unreal 5.8 Build Shippable",
           "titleZh": "让十四人 Unreal 5.8 工程随时可打包交付",
           "artEn": "I wrote four internal Unreal tools – Perf Checker, QA Start Points, Level Flow (C++), and Headspace Tools (Python) – each with written team docs. One-click asset audits flag heavy textures, materials, and draw-call spikes across device tiers so the team clears bottlenecks in planned batch passes.",
@@ -582,15 +646,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-3",
-          "tocEn": "Tech Art · Profiling & Audit",
-          "tocZh": "技术美术 · 性能巡检",
+          "tocEn": "Keeping the build shippable",
+          "tocZh": "随时可交付的工程",
           "cats": [
             "tools"
           ]
         },
         {
-          "kickerEn": "04 · ANIMATION · MOCAP PIPELINE",
-          "kickerZh": "04 · 动画 · 动捕管线",
+          "kickerEn": "ANIMATION · MOCAP PIPELINE",
+          "kickerZh": "动画 · 动捕管线",
           "titleEn": "Blocking Seven Memories From Phone Video",
           "titleZh": "用手机视频先排出七段记忆",
           "artEn": "Because Level 5 timing couldn’t wait for the mocap studio, I built a MediaPipe pose-tracking pipeline that turns iPhone rehearsal clips into Unreal mannequin animation – allowing the seven shadow memories to be blocked weeks early, then swapped cleanly when suit capture arrived.",
@@ -626,8 +690,8 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "split-rev",
-          "tocEn": "Animation · Phone-Video Mocap",
-          "tocZh": "动画 · 手机视频动捕",
+          "tocEn": "Seven memories from a phone",
+          "tocZh": "手机里的七段记忆",
           "cats": [
             "art3d",
             "tools"
@@ -635,12 +699,12 @@ window.EXHIBITION_DATA = {
         },
         {
           "layout": "wide-3",
-          "tocEn": "Character Art & Cloth",
-          "tocZh": "角色服装与布料",
-          "kickerEn": "05 · CHARACTER ART · CLOTH (MARVELOUS DESIGNER)",
-          "kickerZh": "05 · 角色美术 · 布料（Marvelous Designer）",
-          "titleEn": "Dressing Mia and Alex: Marvelous Designer to MetaHuman",
-          "titleZh": "为 Mia 与 Alex 着装：从 Marvelous Designer 到 MetaHuman",
+          "tocEn": "Outfits and fitting",
+          "tocZh": "服装与试穿",
+          "kickerEn": "CHARACTER ART · CLOTH (MARVELOUS DESIGNER)",
+          "kickerZh": "角色美术 · 布料（Marvelous Designer）",
+          "titleEn": "Marvelous Designer to MetaHuman",
+          "titleZh": "从 Marvelous Designer 到 MetaHuman",
           "artEn": "Mia the guitarist wears denim bib overalls over a ribbed henley; Alex the pianist a shirt with rolled sleeves, a knit vest and pleated trousers. Both outfits are patterned, sewn and simulated in Marvelous Designer, so collars, cuffs and hems belong to the garment, then detailed in Blender and fitted to the MetaHumans in Unreal. Playing the piano is Alex’s key animation, so his outfit was reviewed seated and reaching.",
           "artZh": "吉他手 Mia 穿牛仔背带裤配罗纹亨利衫；钢琴手 Alex 穿挽袖衬衫、针织背心与打褶长裤。两套服装都在 Marvelous Designer 中打版、缝合并完成布料解算，衣领、袖口与下摆都是衣服本身的一部分；随后在 Blender 中补充细节，再适配到 Unreal 里的 MetaHuman 上。弹琴是 Alex 最关键的动画，所以他的服装专门在坐姿与伸手姿态下检查。",
           "mechEn": "Marvelous Designer Patterns & Cloth Simulation · Blender Detailing & Accessories · MetaHuman Fitting in UE 5.8 · Reusable Body Mask · One Master Character (BP_MC_Mia) via IK Retargeter",
@@ -672,8 +736,8 @@ window.EXHIBITION_DATA = {
           ]
         },
         {
-          "kickerEn": "06 · LEVEL ART · STAGING & CINEMATICS",
-          "kickerZh": "06 · 关卡美术 · 调度与镜头",
+          "kickerEn": "LEVEL ART · STAGING & CINEMATICS",
+          "kickerZh": "关卡美术 · 调度与镜头",
           "titleEn": "From Giant Guitar Strings to a Spiral Piano",
           "titleZh": "从巨型吉他弦到螺旋琴键",
           "artEn": "Level 5 pivots the story from Act 2 into Act 3. Mia walks giant guitar strings while memories of Alex play on TV screens; a single Blueprint Fall Director drives her body, camera, lighting, and audio from the same clock as the strings strain, snap, and drop her into a darker spiral piano below.",
@@ -704,8 +768,8 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-3",
-          "tocEn": "Environment · Level 05",
-          "tocZh": "场景 · 第五关机关",
+          "tocEn": "Guitar strings to spiral piano",
+          "tocZh": "从吉他弦到螺旋琴键",
           "cats": [
             "render"
           ]
@@ -753,14 +817,44 @@ window.EXHIBITION_DATA = {
       "videoUrl": "assets/img/littleWorld/littleworld_ending_web.mp4",
       "videoPoster": "assets/img/littleWorld/cover-2026.webp",
       "videoHasAudio": true,
-      "studiesHeadEn": "VR Hands, HLSL Singing Faces, Shared Rigging & VR Lighting",
-      "studiesHeadZh": "VR 双手、HLSL 歌唱表情、共享骨架与 VR 暗黑骑乘布光",
+      "parts": [
+        {
+          "titleEn": "Your Hands",
+          "titleZh": "你的双手",
+          "sections": [
+            "sec-study-0"
+          ]
+        },
+        {
+          "titleEn": "The Singing Cast",
+          "titleZh": "会唱歌的瓷偶",
+          "sections": [
+            "sec-study-2",
+            "sec-study-1"
+          ]
+        },
+        {
+          "titleEn": "The Ride",
+          "titleZh": "暗黑骑乘",
+          "sections": [
+            "sec-study-4",
+            "sec-study-3"
+          ]
+        },
+        {
+          "titleEn": "Steady in the Headset",
+          "titleZh": "头显里的稳定",
+          "sections": [
+            "sec-study-5"
+          ]
+        }
+      ],
       "visionEn": "A two-person VR dark-ride experience (USC CTIN 534, Unreal Engine 5.8 + Quest Pro via Link) where you paddle through candlelit canals and sing with twenty-three porcelain dolls – until the river drops away, you wake up inside a doll, and hear your own recorded voice sing back from the approaching boat. I owned all art and technical art: sculpting and retopologizing the tracked first-person hands in Maya, rigging the shared 23-doll cast, authoring 116 material instances, diegetic VR song UI, MetaHuman visitor, and GPU frame-budget optimization.",
       "visionZh": "USC CTIN 534 双人合作 VR 暗黑游船体验（Unreal Engine 5.8 + Quest Pro）：你划船驶入烛光运河，与二十三个瓷偶对唱——直到河道骤然坠落，你在其中一个瓷偶体内醒来，听见载着“片刻前的自己”的小船驶来并回放你刚才录下的歌声，最终成为游乐设施的一部分。我负责全部美术与技术美术：在 Maya 中亲手雕刻并重拓扑第一人称追踪双手、搭建 23 个瓷偶共享骨架、116 个材质实例、船头情景式歌唱 UI、访客 MetaHuman 与 VR 帧率优化。",
       "studies": [
         {
-          "kickerEn": "01 · CHARACTER TECH ART · VR HANDS (MAYA → UNREAL)",
-          "kickerZh": "01 · 角色技术美术 · VR 双手（Maya → Unreal）",
+          "kickerEn": "CHARACTER TECH ART · VR HANDS (MAYA → UNREAL)",
+          "kickerZh": "角色技术美术 · VR 双手（Maya → Unreal）",
           "titleEn": "The Most-Watched Asset in the Game, in Nine Steps",
           "titleZh": "全场被注视最久的资产：九个步骤",
           "artEn": "Your hands never leave the frame on a VR boat ride, which makes them the most-watched asset in the game. I sculpted them from scratch to 244k triangles for natural knuckle landmarks and delicate wrist planes, then retopologized by hand in Maya to 12.7k, packing edge loops around every knuckle and the wrist so gripping an oar or pointing never collapses the silhouette. A normal bake carries the fine creases and tendon shading onto the light mesh at no extra draw-call or vertex cost. The rig spreads forearm roll across lowerarm_r, two twist joints and a wrist helper, so skin turns gradually from elbow to wrist instead of pinching like a candy wrapper, with every vertex capped at four influences for VR. Eight keyed poses blend continuously as your real hand opens, grips, pinches or points under Quest Pro tracking, and three named sockets (Grip, Palm, Index-Tip), sized to a 2.2 cm oar handle, let gameplay attach props with no offset guesswork. Then the ride turns: you wake inside a doll, and the same 25-joint skeleton is suddenly wearing glazed porcelain, ball-jointed fingers and a costume cuff.",
@@ -833,15 +927,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-3",
-          "tocEn": "VR Hands · Sculpt to Tracked Poses",
-          "tocZh": "VR 双手 · 从雕刻到追踪姿态",
+          "tocEn": "Nine steps to a tracked hand",
+          "tocZh": "九步做出追踪双手",
           "cats": [
             "art3d"
           ]
         },
         {
-          "kickerEn": "02 · ANIMATION · FACIAL SHADER (HLSL)",
-          "kickerZh": "02 · 动画 · 面部着色器（HLSL）",
+          "kickerEn": "ANIMATION · FACIAL SHADER (HLSL)",
+          "kickerZh": "动画 · 面部着色器（HLSL）",
           "titleEn": "Painted Faces That Learn to Sing",
           "titleZh": "学会歌唱的手绘面孔",
           "artEn": "Blend-shape lip-sync on twenty-three dolls would have meant another rig layer, so the faces are painted instead: four base faces, each with three sung vowels and a pinpoint stare saved for the moment the ride turns. In Unreal the mouths become a material layer that covers the painted smile and opens with the song, driven by a few scalar parameters the singing logic already animates.",
@@ -865,16 +959,16 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "compare",
-          "tocEn": "Animation · Singing Faces",
-          "tocZh": "面部动画与着色器",
+          "tocEn": "Painted faces",
+          "tocZh": "手绘面孔",
           "cats": [
             "render",
             "art3d"
           ]
         },
         {
-          "kickerEn": "03 · CHARACTER ART · SHARED RIG (MAYA)",
-          "kickerZh": "03 · 角色美术 · 共享骨骼绑定（Maya）",
+          "kickerEn": "CHARACTER ART · SHARED RIG (MAYA)",
+          "kickerZh": "角色美术 · 共享骨骼绑定（Maya）",
           "titleEn": "Twenty-Three Dolls, One Skeleton",
           "titleZh": "二十三个瓷偶，一副骨架",
           "artEn": "Every doll wears its own costume, wig and headwear over one base body, and all twenty-three share a single 13-joint skeleton, so any clip plays on any doll. When the cast was redesigned late into porcelain, with sculpted heads, painted faces and fingered hands, the new surfaces were skinned to the same joints and the level and its fourteen clips kept working untouched.",
@@ -911,15 +1005,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "split",
-          "tocEn": "3D Character & Rigging",
-          "tocZh": "角色与共享骨骼绑定",
+          "tocEn": "Twenty-three dolls, one skeleton",
+          "tocZh": "二十三个瓷偶，一副骨架",
           "cats": [
             "art3d"
           ]
         },
         {
-          "kickerEn": "04 · LIGHTING · ATMOSPHERE & VFX",
-          "kickerZh": "04 · 灯光 · 氛围与特效",
+          "kickerEn": "LIGHTING · ATMOSPHERE & VFX",
+          "kickerZh": "灯光 · 氛围与特效",
           "titleEn": "Lit Like a Real Theme-Park Dark Ride",
           "titleZh": "按真实暗黑骑乘布景打光与 Niagara 特效",
           "artEn": "The showroom is lit the way a real dark ride is: colored key lights on the stage flats, gels on the sets and a small under-light for every pedestal, so each doll stays readable against black inside a VR frame budget. The Niagara systems share four small FX materials; the stylized water runs in the final ride, and the flame study shown here comes from the VFX test level.",
@@ -954,8 +1048,8 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-2",
-          "tocEn": "Lighting & VFX",
-          "tocZh": "灯光氛围与特效",
+          "tocEn": "Light and water",
+          "tocZh": "灯光与水",
           "cats": [
             "render",
             "vfx"
@@ -963,10 +1057,10 @@ window.EXHIBITION_DATA = {
         },
         {
           "layout": "wide-3",
-          "tocEn": "3D Modeling · Props & Boat",
-          "tocZh": "3D 建模 · 游船与道具",
-          "kickerEn": "05 · 3D MODELING · PROPS & SETS (MAYA)",
-          "kickerZh": "05 · 3D 建模 · 道具与布景（Maya）",
+          "tocEn": "Boat, lanterns, clockwork",
+          "tocZh": "游船、灯笼与发条",
+          "kickerEn": "3D MODELING · PROPS & SETS (MAYA)",
+          "kickerZh": "3D 建模 · 道具与布景（Maya）",
           "titleEn": "Building the Ride Boat, Paper Lanterns & Clockwork Props",
           "titleZh": "打造暗黑游船、灯笼与发条舞台道具",
           "artEn": "A great dark ride feels handcrafted down to the rivets on the boat bow and the paper lanterns swaying overhead. Every prop was modeled to stay crisp up close in VR while animating on simple, hypnotic clockwork loops.",
@@ -999,8 +1093,8 @@ window.EXHIBITION_DATA = {
           ]
         },
         {
-          "kickerEn": "06 · OPTIMIZATION · VR PERFORMANCE & ASSET PIPELINE",
-          "kickerZh": "06 · 优化 · VR 性能与资产管线",
+          "kickerEn": "OPTIMIZATION · VR PERFORMANCE & ASSET PIPELINE",
+          "kickerZh": "优化 · VR 性能与资产管线",
           "titleEn": "A Frame Rate That Holds in the Headset",
           "titleZh": "在头显里稳得住的帧率",
           "artEn": "Tethered VR forgives nothing, so the last pass was about cost. I profiled GPU captures and turned off global Substrate on the unlit water to keep the headset smooth, and built a JSON-sidecar export pipeline that carries 163 assets from Maya into Unreal. The visitor you glimpse in mirrors and replays is a MetaHuman I designed for the ride.",
@@ -1017,8 +1111,8 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-1",
-          "tocEn": "VR Performance & Pipeline",
-          "tocZh": "VR 性能与管线",
+          "tocEn": "Frame budget and pipeline",
+          "tocZh": "帧预算与管线",
           "cats": [
             "tools"
           ]
@@ -1082,8 +1176,8 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-2",
-          "tocEn": "Shaders · Audio-Reactive Sky",
-          "tocZh": "着色器 · 声光天空",
+          "tocEn": "A clock you can hear",
+          "tocZh": "听得见的时钟",
           "cats": [
             "render"
           ]
@@ -1113,12 +1207,6 @@ window.EXHIBITION_DATA = {
             },
             {
               "type": "img",
-              "src": "assets/img/rhythmEcho/orb.jpg",
-              "capEn": "Audio-reactive shrine orb shifting hue and bounce intensity on beat",
-              "capZh": "随节拍改变色相与漫反射强度的音频响应灵珠"
-            },
-            {
-              "type": "img",
               "src": "assets/img/rhythmEcho/stage_tree.jpg",
               "capEn": "World Tree sanctuary staging with progress-gated altar lighting",
               "capZh": "带进度联动祭台灯光的世界树圣殿调度"
@@ -1130,9 +1218,9 @@ window.EXHIBITION_DATA = {
               "capZh": "实机乐器试炼之间：暖色交互信标与冷色石材的清晰对照"
             }
           ],
-          "layout": "wide-3",
-          "tocEn": "Lighting · Visual Guidance",
-          "tocZh": "灯光与视觉引导",
+          "layout": "wide-2",
+          "tocEn": "Light as a voice",
+          "tocZh": "让光开口",
           "cats": [
             "render"
           ]
@@ -1167,8 +1255,8 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-3",
-          "tocEn": "Look-Dev · Folk Relics",
-          "tocZh": "视觉开发 · 古乐器道具",
+          "tocEn": "Three relics",
+          "tocZh": "三件圣物",
           "cats": [
             "render",
             "art3d"
@@ -1176,8 +1264,8 @@ window.EXHIBITION_DATA = {
         },
         {
           "layout": "wide-2",
-          "tocEn": "Environment · Shrine Vistas",
-          "tocZh": "环境美术 · 神龛探索",
+          "tocEn": "Follow the light",
+          "tocZh": "循光而行",
           "kickerEn": "04 · ENVIRONMENT ART · LEVEL VISTAS",
           "kickerZh": "04 · 环境美术 · 关卡远景",
           "titleEn": "Guiding Players Across Foggy Ridges Without a Single HUD Arrow",
@@ -1190,14 +1278,14 @@ window.EXHIBITION_DATA = {
             {
               "type": "image",
               "src": "assets/img/rhythmEcho/itch_2.jpg",
-              "capEn": "Resonant shrine vista across the dusk valley",
-              "capZh": "暮色山谷中彼此呼应的神龛远景"
+              "capEn": "The golden ring gate at dusk, with a glowing moon and sun in its tree",
+              "capZh": "暮色中的金色圆环之门，树形纹样间亮着月与日"
             },
             {
               "type": "image",
               "src": "assets/img/rhythmEcho/itch_3.jpg",
-              "capEn": "Following harmonic light cues up the ridge",
-              "capZh": "循着和声光影线索登上山脊"
+              "capEn": "The altar with all three instruments in front, between two golden gateways",
+              "capZh": "祭坛前陈列着三件乐器，两侧立着金色牌坊"
             }
           ],
           "cats": [
@@ -1217,8 +1305,38 @@ window.EXHIBITION_DATA = {
       "roleZh": "2D 美术、Python 数值建模与网页开发",
       "medium": "Cooperative Tabletop Card Game · 4 Players · 8 Rounds · Figma & Python",
       "finalImg": "assets/img/lastCall/cover-2026.webp",
-      "studiesHeadEn": "Character Design, Card & Board Art, Balance Math & Online Table",
-      "studiesHeadZh": "角色设计、卡牌与版图美术、数值推演与线上牌桌",
+      "parts": [
+        {
+          "titleEn": "The Regulars",
+          "titleZh": "常客与员工",
+          "sections": [
+            "sec-study-0",
+            "sec-study-1"
+          ]
+        },
+        {
+          "titleEn": "On the Table",
+          "titleZh": "桌面之上",
+          "sections": [
+            "sec-study-2",
+            "sec-study-3"
+          ]
+        },
+        {
+          "titleEn": "Balancing the Night",
+          "titleZh": "平衡这一夜",
+          "sections": [
+            "sec-study-4"
+          ]
+        },
+        {
+          "titleEn": "Pull Up a Chair",
+          "titleZh": "请入座",
+          "sections": [
+            "sec-study-5"
+          ]
+        }
+      ],
       "visionEn": "Last Call is a 4-player cooperative action-queue tabletop game (25–30 min, 8 rounds) about running a busy bar for one night: earn $26+ Revenue ($28+ to become famous) while keeping room Pressure below 8 and ensuring no customer ends the night at Intoxication 4. Beyond designing the full 2D illustration system, cards, board, and double-sided backs in Figma, I stepped in with Python mathematical modeling to rebalance the entire numerical economy – and built a serverless web companion (online four-player tables and a mobile round timer) so live tables run timed and silent planning phases seamlessly.",
       "visionZh": "《Last Call》是一款 4 人合作行动队列桌游（8 回合，25–30 分钟）：玩家扮演调酒师、服务员、保安与经理，合力经营一夜喧闹酒吧——既要赚够 $26 营收（$28+ 成为网红名店），又必须将全场压力（Pressure）控制在 8 以下且收官时无人醉酒至 4 级。作为团队美术，我在 Figma 中完成了整套 2D 角色、卡牌、最终版图与双面牌背视觉体系；同时主动用 Python 建立数学模型重写了全盘数值平衡，并上线了无需服务器的网页伴随应用（四人线上牌桌与手机回合计时器）。",
       "externalLinks": [
@@ -1230,8 +1348,8 @@ window.EXHIBITION_DATA = {
       ],
       "studies": [
         {
-          "kickerEn": "01 · CHARACTER DESIGN · STAFF & CUSTOMERS",
-          "kickerZh": "01 · 角色设计 · 员工与顾客",
+          "kickerEn": "CHARACTER DESIGN · STAFF & CUSTOMERS",
+          "kickerZh": "角色设计 · 员工与顾客",
           "titleEn": "Four Staff, Ten Customers, One Folded-Paper Style",
           "titleZh": "四位员工、十位顾客，同一种折纸风格",
           "artEn": "The bar is staffed and filled by fourteen people folded out of the same paper: one origami style of smooth low-poly facets and folded-paper shading. Four playable staff – Bartender, Server, Bouncer and Manager – front the individual A/B action-queue player mats. The customers grew from 6 to 10 distinct patrons in v1022: The Regular, Karaoke Star, First Date, Off-Duty Chef, Sports Fan, Tourist, The Lightweight, The Night Owl, The Big Spender and The Designated Driver.",
@@ -1248,15 +1366,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-1",
-          "tocEn": "Character Design",
-          "tocZh": "角色设计",
+          "tocEn": "Fourteen paper people",
+          "tocZh": "十四个折纸人物",
           "cats": [
             "art2d"
           ]
         },
         {
-          "kickerEn": "02 · ILLUSTRATION · PROPS & EVENT ICONS",
-          "kickerZh": "02 · 插画 · 道具与事件图标",
+          "kickerEn": "ILLUSTRATION · PROPS & EVENT ICONS",
+          "kickerZh": "插画 · 道具与事件图标",
           "titleEn": "Twenty-Six Spot Illustrations for Actions and Night Events",
           "titleZh": "26 幅行动与夜间事件小插画",
           "artEn": "Every action earns its own small still life on warm cream – Beer, Wine, Cocktail, Drink + Food, Cover Charge, Break It Up, Happy Hour, Comp a Round and more. When the night turns on the players, the palette turns with it: the 14 Night Events drop into deep midnight navy, so a room crisis can never be mistaken for a player action. Big Tipper, Argument, Last Call Rush, I Can Drive, Karaoke Encore, Surprise Inspection, Celebrity Visit and Game Night Final are among them.",
@@ -1273,15 +1391,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-1",
-          "tocEn": "Props & Event Icons",
-          "tocZh": "道具与事件图标",
+          "tocEn": "Twenty-six small scenes",
+          "tocZh": "二十六幅小插画",
           "cats": [
             "art2d"
           ]
         },
         {
-          "kickerEn": "03 · GRAPHIC DESIGN · CARD LAYOUT (FRONT & BACK)",
-          "kickerZh": "03 · 平面设计 · 卡牌版式（正面与背面）",
+          "kickerEn": "GRAPHIC DESIGN · CARD LAYOUT (FRONT & BACK)",
+          "kickerZh": "平面设计 · 卡牌版式（正面与背面）",
           "titleEn": "Six Decks You Can Read From Across the Table",
           "titleZh": "隔着牌桌也能读懂的六套牌",
           "artEn": "Terracotta (Bartender), teal (Server), ochre (Bouncer) and indigo (Manager) let players read who queued what across the table in half a second. Each customer card carries a 0→4 color-ramped Intoxication tracker designed for laminated dry-erase play. The backs use a concentric Art Deco diamond lattice across all six decks, so face-down draw piles, locked plans and discarded cards stay visually cohesive and unmistakable during 60-second timed planning.",
@@ -1319,15 +1437,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-2",
-          "tocEn": "Card Layout · Front & Back",
-          "tocZh": "卡牌版式 · 正面与背面",
+          "tocEn": "Six decks",
+          "tocZh": "六套牌",
           "cats": [
             "art2d"
           ]
         },
         {
-          "kickerEn": "04 · GRAPHIC DESIGN · BOARD & PLAYER MATS",
-          "kickerZh": "04 · 平面设计 · 版图与玩家桌垫",
+          "kickerEn": "GRAPHIC DESIGN · BOARD & PLAYER MATS",
+          "kickerZh": "平面设计 · 版图与玩家桌垫",
           "titleEn": "One Laminated Board for the Whole Bar",
           "titleZh": "一张过塑大版图，装下整间酒吧",
           "artEn": "A standalone laminated tabletop board consolidates the 6-seat Bar Floor, the unified Pressure track (0–8 with a Silent Planning warning at 5+), the $0–$30 Revenue track ($26 Goal / $28 Famous) and dedicated Night Events and Customers card zones. The four player mats carry the staff portraits, which remained unchanged from the v1015 print through the v1022 final edition.",
@@ -1351,15 +1469,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-2",
-          "tocEn": "Board & Player Mats",
-          "tocZh": "版图与玩家桌垫",
+          "tocEn": "The bar on one board",
+          "tocZh": "一张版图装下酒吧",
           "cats": [
             "art2d"
           ]
         },
         {
-          "kickerEn": "05 · GAME DESIGN · SYSTEMS & BALANCING",
-          "kickerZh": "05 · 游戏设计 · 系统与数值平衡",
+          "kickerEn": "GAME DESIGN · SYSTEMS & BALANCING",
+          "kickerZh": "游戏设计 · 系统与数值平衡",
           "titleEn": "Rebuilding the 8-Round Economy From Playtest Math",
           "titleZh": "以 Python 数学建模重构 8 回合经济与双页规则书",
           "artEn": "Early playtests exposed an unsolvable $48 target and redundant Chaos/Safety tracks. I wrote a Python balance model across the 32-action budget, step-by-step Pressure ceiling, and state-weighted card utility – converging everything into a single 0–8 Pressure track, a $26+ Revenue goal ($28+ Famous), and the final two-page printed rulebook covering setup, intoxication rules, and the 8-round Plan+A / Play B rhythm.",
@@ -1383,15 +1501,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-2",
-          "tocEn": "Game Systems & Rules",
-          "tocZh": "系统设计与数值平衡",
+          "tocEn": "Eight rounds of math",
+          "tocZh": "八回合的数学",
           "cats": [
             "design"
           ]
         },
         {
-          "kickerEn": "06 · TOOLS · WEB COMPANION APP",
-          "kickerZh": "06 · 工具 · 网页伴随应用",
+          "kickerEn": "TOOLS · WEB COMPANION APP",
+          "kickerZh": "工具 · 网页伴随应用",
           "titleEn": "A Table You Can Join With Four Letters",
           "titleZh": "四个字母就能入座的牌桌",
           "artEn": "To let remote players try the full card game, and to run the timed planning phases at a physical table without extra hardware, I built and deployed a two-part web app. The online table seats four players by a 4-letter room code, each on their own device, with the real Figma board and card art and the rules resolved automatically; the companion timer runs rounds 1–8 on a phone, including the 60-second planning window and the 30-second Silent Planning lock-in at Pressure 5+. There is no game server: the host’s device runs the rules and the other devices sync through a public message relay.",
@@ -1415,8 +1533,8 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "compare",
-          "tocEn": "Web Tooling · Lobby & Timer",
-          "tocZh": "网页工具 · 大厅与计时器",
+          "tocEn": "Four letters to join",
+          "tocZh": "四个字母入座",
           "cats": [
             "design"
           ]
@@ -1437,8 +1555,42 @@ window.EXHIBITION_DATA = {
       "videoUrl": "assets/img/noWayOut/light_alarm_walk.mp4",
       "videoPoster": "assets/img/noWayOut/thumbnail.webp",
       "videoHasAudio": false,
-      "studiesHeadEn": "Real-World Reconstruction, Lighting Plans, Foliage, Props & Rigging",
-      "studiesHeadZh": "实景测绘还原、逐层布光方案、植被开发、道具与绑定",
+      "parts": [
+        {
+          "titleEn": "Rebuilding a Real Building",
+          "titleZh": "重建一栋真实的楼",
+          "sections": [
+            "sec-study-7",
+            "sec-study-4",
+            "sec-study-5",
+            "sec-study-6"
+          ]
+        },
+        {
+          "titleEn": "Light, Then Fire",
+          "titleZh": "先有光，再起火",
+          "sections": [
+            "sec-study-1",
+            "sec-study-0",
+            "sec-inspector"
+          ]
+        },
+        {
+          "titleEn": "The Professor on Patrol",
+          "titleZh": "巡逻的教授",
+          "sections": [
+            "sec-study-2",
+            "sec-study-3"
+          ]
+        },
+        {
+          "titleEn": "Finding the Exit",
+          "titleZh": "寻找出口",
+          "sections": [
+            "sec-study-8"
+          ]
+        }
+      ],
       "visionEn": "A two-person USC CTIN 534 first-person campus mystery and escape game set inside USC’s SCI building after 19:02. Returning for your unfinished Up the River board game, you alternate between safe-room evidence inspection and tense corridor escapes – restoring the elevator and reconstructing memories while unreliable stairs loop and the fire alarm pulses. I owned all art and technical art: modular campus modeling, lighting, color script, multi-layer fire & smoke VFX, Maya character rigging/animation, and an AI-assisted Blender prop pipeline.",
       "visionZh": "USC CTIN 534 双人第一人称校园悬疑逃生游戏，故事发生在 19:02 下课后的真实教学楼内。你返回教室寻找未完成的《Up the River》桌游原型，在安全室搜证与危机四伏的走廊逃生之间来回切换——在不断重置的火警与循环楼梯中修复电梯并拼凑当晚真相。我负责全部美术与技术美术：模块化教学楼建模、灯光与色彩脚本、多层火焰烟雾特效、Maya 角色绑定动画，以及 AI 辅助的 Blender 道具管线。",
       "layerInspector": {
@@ -1548,16 +1700,16 @@ window.EXHIBITION_DATA = {
             "tech": "Ground Scorch Decals · Environmental Storytelling"
           }
         ],
-        "tocEn": "VFX · Fire Breakdown",
-        "tocZh": "特效 · 火焰分层",
+        "tocEn": "Fire in eight layers",
+        "tocZh": "八层火焰",
         "cats": [
           "vfx"
         ]
       },
       "studies": [
         {
-          "kickerEn": "01 · LIGHTING · POST-PROCESS & FIRE STATES",
-          "kickerZh": "01 · 灯光 · 后期与火警状态",
+          "kickerEn": "LIGHTING · POST-PROCESS & FIRE STATES",
+          "kickerZh": "灯光 · 后期与火警状态",
           "titleEn": "From Neutral Base Lighting to Urgent Firelight",
           "titleZh": "从冷静的夜间教室到充满压迫感的火场大厅",
           "artEn": "Each room translates the lighting plans directly into playable contrast – calm fluorescent warmth in L114, claustrophobic pools down B1, and a burning lobby where post-process grading and bloom shift cold academic architecture into urgent psychological threat.",
@@ -1591,15 +1743,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "compare",
-          "tocEn": "Lighting · Fire & Post-Process",
-          "tocZh": "灯光与后期 · 火警氛围",
+          "tocEn": "From calm to alarm",
+          "tocZh": "从平静到警报",
           "cats": [
             "render"
           ]
         },
         {
-          "kickerEn": "02 · LIGHTING · PLANS & COLOR SCRIPT",
-          "kickerZh": "02 · 灯光 · 平面图与色彩脚本",
+          "kickerEn": "LIGHTING · PLANS & COLOR SCRIPT",
+          "kickerZh": "灯光 · 平面图与色彩脚本",
           "titleEn": "A Lighting Plan Before a Single Light",
           "titleZh": "先有布光图，再放第一盏灯",
           "artEn": "Before placing lights blindly across four floors, I drafted architectural lighting plans for B1, Ground Floor (L1), and L2 – budgeting room practicals, hall fills, hanging lanterns, showcase accents, firelights, and pulsing alarm strobes alongside a building-wide color script that separates calm study rooms from danger corridors without HUD arrows.",
@@ -1637,15 +1789,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-2",
-          "tocEn": "Lighting · Plans & Color Script",
-          "tocZh": "灯光设计 · 平面图与色本",
+          "tocEn": "The lighting plan",
+          "tocZh": "布光图",
           "cats": [
             "render"
           ]
         },
         {
-          "kickerEn": "03 · RIGGING · CHARACTER (MAYA)",
-          "kickerZh": "03 · 绑定 · 角色（Maya）",
+          "kickerEn": "RIGGING · CHARACTER (MAYA)",
+          "kickerZh": "绑定 · 角色（Maya）",
           "titleEn": "Rigging the Professor in Maya",
           "titleZh": "在 Maya 中为教授绑定",
           "artEn": "The professor’s base mesh and animation clips (idle, walk, run, item hold and a roaming patrol) are a licensed asset. I built his control rig in Maya with IK/FK limbs, foot roll and 36 face controls, and verified joint deformation through range-of-motion tests.",
@@ -1669,15 +1821,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "compare",
-          "tocEn": "Rigging · Character",
-          "tocZh": "角色绑定",
+          "tocEn": "The rig",
+          "tocZh": "绑定",
           "cats": [
             "art3d"
           ]
         },
         {
-          "kickerEn": "04 · ANIMATION · WALK CYCLE (MAYA → UNITY)",
-          "kickerZh": "04 · 动画 · 行走循环（Maya → Unity）",
+          "kickerEn": "ANIMATION · WALK CYCLE (MAYA → UNITY)",
+          "kickerZh": "动画 · 行走循环（Maya → Unity）",
           "titleEn": "Reworking the Professor’s Walk for the Patrol",
           "titleZh": "为巡逻重做教授的行走",
           "artEn": "The original walk has the professor’s hands clasped under his chin. For the patrol, I wanted relaxed arms and more movement through the torso, so I revised the cycle on the Maya rig, kept the source leg timing, and reimported it into Unity ahead of the state-machine hookup.",
@@ -1701,18 +1853,18 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "compare",
-          "tocEn": "Animation · Walk Cycle",
-          "tocZh": "动画 · 行走循环",
+          "tocEn": "The walk",
+          "tocZh": "行走",
           "cats": [
             "art3d"
           ]
         },
         {
           "layout": "wide-3",
-          "tocEn": "Environment · Interior Rooms",
-          "tocZh": "环境美术 · 核心空间",
-          "kickerEn": "05 · ENVIRONMENT ART · INTERIORS",
-          "kickerZh": "05 · 环境美术 · 室内空间",
+          "tocEn": "Rooms students know",
+          "tocZh": "学生认得的房间",
+          "kickerEn": "ENVIRONMENT ART · INTERIORS",
+          "kickerZh": "环境美术 · 室内空间",
           "titleEn": "Lecture Hall 101, The Fishbowl & Game Lab 305",
           "titleZh": "101 阶梯教室、玻璃鱼缸会议室与 305 游戏实验室",
           "artEn": "USC Games students immediately recognize the quirks of the SCI building – the tiered lecture seating, the glass-walled fishbowl where pitches happen, and the glowing monitors of Lab 305. Recreating those lived-in rooms grounds the evacuation tension in a real place.",
@@ -1744,8 +1896,8 @@ window.EXHIBITION_DATA = {
           ]
         },
         {
-          "kickerEn": "06 · ENVIRONMENT ART · FOLIAGE & EXTERIOR",
-          "kickerZh": "06 · 环境美术 · 植被与中庭",
+          "kickerEn": "ENVIRONMENT ART · FOLIAGE & EXTERIOR",
+          "kickerZh": "环境美术 · 植被与中庭",
           "titleEn": "Magnolias Framed by Arched Windows",
           "titleZh": "拱窗里的玉兰树",
           "artEn": "For the exterior courtyard and magnolia trees framed through SCI’s arched windows, I authored custom leaf cluster cards, iterated branch and canopy density for clean night silhouettes, and balanced dusk sky ambient against warm interior spill.",
@@ -1780,15 +1932,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "split",
-          "tocEn": "Environment · Foliage & Court",
-          "tocZh": "环境美术 · 植被与中庭",
+          "tocEn": "Magnolias and courtyard",
+          "tocZh": "玉兰与中庭",
           "cats": [
             "art3d"
           ]
         },
         {
-          "kickerEn": "07 · 3D MODELING · PROPS (MAYA & BLENDER)",
-          "kickerZh": "07 · 3D 建模 · 道具（Maya 与 Blender）",
+          "kickerEn": "3D MODELING · PROPS (MAYA & BLENDER)",
+          "kickerZh": "3D 建模 · 道具（Maya 与 Blender）",
           "titleEn": "Dressing Four Floors as One Artist",
           "titleZh": "一个人布置四层楼",
           "artEn": "To dress four playable campus floors as a solo artist, I modeled hero architectural and interactive props in Maya (arcade cabinets, mixing consoles, curved lobby sofas, VR showcases, fountains) and paired them with an AI-assisted Blender cleanup workflow for secondary clutter.",
@@ -1826,15 +1978,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-2",
-          "tocEn": "3D Modeling · Hero Props",
-          "tocZh": "3D 建模 · 道具与布景",
+          "tocEn": "Dressing four floors",
+          "tocZh": "布置四层楼",
           "cats": [
             "art3d"
           ]
         },
         {
-          "kickerEn": "08 · PRE-PRODUCTION · SITE SURVEY & RECONSTRUCTION",
-          "kickerZh": "08 · 前期制作 · 实地勘景与还原",
+          "kickerEn": "PRE-PRODUCTION · SITE SURVEY & RECONSTRUCTION",
+          "kickerZh": "前期制作 · 实地勘景与还原",
           "titleEn": "Rebuilding USC’s SCI Building From Site Photos",
           "titleZh": "从实景照片出发，1:1 还原教学楼空间尺度",
           "artEn": "Because players recognize a real campus building instantly, every proportion, ceiling grid, carpet tile, door frame, and corridor sightline was photographed on site and reconstructed in Maya and Unity – grounding the psychological horror in a place that feels unmistakably familiar.",
@@ -1872,20 +2024,20 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "compare",
-          "tocEn": "Environment · Real vs. Game",
-          "tocZh": "环境美术 · 实景还原",
+          "tocEn": "From site photos",
+          "tocZh": "从实景照片出发",
           "cats": [
             "art3d"
           ]
         },
         {
           "layout": "wide-3",
-          "tocEn": "UI / HUD & Escape Systems",
-          "tocZh": "UI 与逃生交互系统",
-          "kickerEn": "09 · UI · HUD & MAPS",
-          "kickerZh": "09 · 界面 · HUD 与地图",
-          "titleEn": "Finding the Exit When Smoke Fills the Stairwell",
-          "titleZh": "浓烟灌满楼梯间时，如何找到出口",
+          "tocEn": "Maps, clues and alarms",
+          "tocZh": "地图、线索与警报",
+          "kickerEn": "UI · HUD & MAPS",
+          "kickerZh": "界面 · HUD 与地图",
+          "titleEn": "When Smoke Fills the Stairwell",
+          "titleZh": "当浓烟灌满楼梯间",
           "artEn": "When smoke fills the stairwell, players need instant spatial orientation. I paired clean architectural floor maps and tactile evidence cards with an urgent L2 alarm state so every clue pushes players naturally toward the exit.",
           "artZh": "浓烟弥漫时，玩家必须在几秒内判断楼层方位。简洁的建筑疏散图、触感分明的线索卡片与二楼火警警示界面协同配合，让解谜与逃生节奏一气呵成。",
           "mechEn": "Unity UI Screens · Interactive Floor Map · Evidence Inspection · Level 2 Alarm State",
@@ -1932,6 +2084,8 @@ window.EXHIBITION_DATA = {
       "studiesHeadEn": "State-Driven Audio & Narrative Context",
       "studiesHeadZh": "状态驱动音频与叙事节奏",
       "audioShowcase": {
+        "tocEn": "Listen",
+        "tocZh": "试听",
         "tracks": [
           {
             "src": "assets/audio/gravitas_003_main_menu.mp3",
@@ -2061,19 +2215,19 @@ window.EXHIBITION_DATA = {
             {
               "type": "image",
               "src": "assets/img/gravitas/gameplay_02.jpg",
-              "capEn": "Mid-wave escalation – percussion layers enter as enemy density rises",
-              "capZh": "中段波次升温——随敌群密度提高，打击乐声部层层切入"
+              "capEn": "The wizard speaks between battles, scored by the Magic Book cue",
+              "capZh": "战斗之间的法师对话，配乐为 Magic Book"
             },
             {
               "type": "img",
               "src": "assets/img/gravitas/gameplay_03.jpg",
-              "capEn": "Late-game dense waves balancing Combat IV with layered melee, magic, and dragon-fire cues",
-              "capZh": "后期高密度战局：在 Combat IV 中保持近战、魔法与龙息音效的清晰分层"
+              "capEn": "The tarot draw, scored by the Tarot cue: upright cards bring blessings, reversed cards bring challenges",
+              "capZh": "塔罗抽牌场景，配乐为 Tarot：正位带来祝福，逆位带来挑战"
             }
           ],
           "layout": "wide-3",
-          "tocEn": "Audio · Adaptive Combat States",
-          "tocZh": "音频 · 动态战局配乐",
+          "tocEn": "A score that escalates",
+          "tocZh": "随战局升级",
           "cats": [
             "stage"
           ]
@@ -2117,25 +2271,25 @@ window.EXHIBITION_DATA = {
             {
               "type": "img",
               "src": "assets/img/theVillage/village_01.jpg",
-              "capEn": "Ensemble silhouette readability under warm theatrical wash",
-              "capZh": "暖色舞台面光下的群像服装轮廓与层次"
+              "capEn": "Zhou Ning: patterned jacket with a stand collar and knotted closures",
+              "capZh": "周宁：立领盘扣暗纹外套"
             },
             {
               "type": "img",
               "src": "assets/img/theVillage/village_02.jpg",
-              "capEn": "Period palette & natural fabric layering tuned for auditorium distance",
-              "capZh": "面向剧场观演距离调校的年代色板与面料叠穿"
+              "capEn": "Grandma Qian: loose floral blouse, hair tied back",
+              "capZh": "钱老奶奶：宽松碎花上衣，头发向后束起"
             },
             {
               "type": "img",
               "src": "assets/img/theVillage/village_03.jpg",
-              "capEn": "Character aging makeup designed to read crisply under dramatic key lights",
-              "capZh": "在强戏剧主光下依然清晰成立的角色年代妆容"
+              "capEn": "Zhao Liming: pale school shirt and two long braids",
+              "capZh": "赵丽明：浅色校服衬衫，两条长辫"
             }
           ],
           "layout": "wide-2",
-          "tocEn": "Costume Design & Look-Dev",
-          "tocZh": "服装设计与舞台光效",
+          "tocEn": "Made for stage light",
+          "tocZh": "为舞台光而做",
           "cats": [
             "stage"
           ]
@@ -2153,37 +2307,37 @@ window.EXHIBITION_DATA = {
             {
               "type": "img",
               "src": "assets/img/theVillage/village_04.jpg",
-              "capEn": "Multi-act costume continuity tracking decades of village history",
-              "capZh": "跨越年代的跨幕次服装连戏与质感演变"
+              "capEn": "Madam Wang: dark stand-collar top with wooden bead bracelets",
+              "capZh": "王夫人：深色立领上衣，配木珠手串"
             },
             {
               "type": "img",
               "src": "assets/img/theVillage/village_05.jpg",
-              "capEn": "Color-coded character groupings aiding readability in dense ensemble scenes",
-              "capZh": "密集群戏中通过色彩分组提升人物关系可读性"
+              "capEn": "General Wu: heavy cape with a fur collar over a uniform",
+              "capZh": "吴将军：制服外披毛领厚斗篷"
             },
             {
               "type": "img",
               "src": "assets/img/theVillage/village_06.jpg",
-              "capEn": "Finale curtain staging across the full 51-person cast",
-              "capZh": "51 人全员登台的终幕造型呈现"
+              "capEn": "Zhu Jiantai: school shirt embroidered with a student number",
+              "capZh": "朱建台：绣有学号的校服衬衫"
             },
             {
               "type": "img",
               "src": "assets/img/theVillage/village_07.jpg",
-              "capEn": "Backstage & on-stage close-up of period costume textures",
-              "capZh": "年代戏服面料细节与舞台实景呈现"
+              "capEn": "Leng Ruyun: patterned qipao with an ornate knotted closure",
+              "capZh": "冷如云：暗纹旗袍，配花式盘扣"
             },
             {
               "type": "image",
               "src": "assets/img/theVillage/village_08.jpg",
-              "capEn": "Ensemble curtain scene uniting three decades of palette evolution",
-              "capZh": "群像终幕：串联三十年时代色板演变的舞台调度"
+              "capEn": "Chen Xiu’e: plain dark cotton top and a side braid",
+              "capZh": "陈秀娥：素色深布衫，侧编长辫"
             }
           ],
           "layout": "wide-3",
-          "tocEn": "Production · 51-Cast Shifts",
-          "tocZh": "制片统筹 · 51 人变装",
+          "tocEn": "Fifty-one people, many decades",
+          "tocZh": "五十一人，数十年",
           "cats": [
             "stage"
           ]
@@ -2209,8 +2363,8 @@ window.EXHIBITION_DATA = {
       "studies": [
         {
           "layout": "wide-3",
-          "tocEn": "3D Modeling · Props & Temple",
-          "tocZh": "3D 建模 · 道具与建筑",
+          "tocEn": "Drawers, boat, pavilion",
+          "tocZh": "药匣、渡船与茶亭",
           "kickerEn": "01 · 3D MODELING · PROPS & ARCHITECTURE",
           "kickerZh": "01 · 3D 建模 · 道具与建筑",
           "titleEn": "Apothecary Herb Drawers, Ferry Boat & Stilt Pavilion",
@@ -2273,8 +2427,8 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-3",
-          "tocEn": "Environment & Lighting",
-          "tocZh": "环境美术与灯火氛围",
+          "tocEn": "By lantern light",
+          "tocZh": "孤灯之下",
           "cats": [
             "render"
           ]
@@ -2303,8 +2457,8 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "compare",
-          "tocEn": "Narrative Systems & Endings",
-          "tocZh": "叙事系统与分支结局",
+          "tocEn": "What the soup remembers",
+          "tocZh": "汤里的记忆",
           "cats": [
             "design"
           ]
@@ -2321,14 +2475,37 @@ window.EXHIBITION_DATA = {
       "roleZh": "主程序、关卡设计与技术美术",
       "medium": "3D Platformer · Global Game Jam 2025 (48h) · Unity URP",
       "finalImg": "assets/img/bubbleFactory/cover-2026.webp",
-      "studiesHeadEn": "URP Shaders, Gameplay Systems & 48-Hour Design",
-      "studiesHeadZh": "URP 着色器、玩法系统与 48 小时设计",
+      "parts": [
+        {
+          "titleEn": "A World Made of Gum",
+          "titleZh": "泡泡糖世界",
+          "sections": [
+            "sec-study-0",
+            "sec-study-1"
+          ]
+        },
+        {
+          "titleEn": "Chew to Move",
+          "titleZh": "嚼一嚼，动起来",
+          "sections": [
+            "sec-study-2",
+            "sec-study-3"
+          ]
+        },
+        {
+          "titleEn": "Through the Factory",
+          "titleZh": "穿过工厂",
+          "sections": [
+            "sec-study-4"
+          ]
+        }
+      ],
       "visionEn": "A candy-pink 3D platformer built in 48 hours for Global Game Jam 2025 (theme: Bubble). Playing a bubble-gum-loving character crossing a whimsical factory, players chew different gums to float, bounce, and traverse hazards – supported by custom translucent bubble and shimmering gum-lake shaders in Unity URP.",
       "visionZh": "2025 Global Game Jam（主题：Bubble）48 小时完成的糖果色 3D 平台跳跃游戏。玩家扮演热爱泡泡糖的小角色，在奇幻工厂中通过咀嚼不同口味的泡泡糖实现漂浮、弹跳与越障；我在 Unity URP 中独立完成了核心玩法、关卡设计与标志性的半透明泡泡与泡泡糖湖材质。",
       "studies": [
         {
-          "kickerEn": "01 · SHADERS · TRANSLUCENT BUBBLE & SHIELD (SHADER GRAPH)",
-          "kickerZh": "01 · 着色器 · 半透明泡泡与护盾（Shader Graph）",
+          "kickerEn": "SHADERS · TRANSLUCENT BUBBLE & SHIELD (SHADER GRAPH)",
+          "kickerZh": "着色器 · 半透明泡泡与护盾（Shader Graph）",
           "titleEn": "Translucent Bubbles & the Bubble Shield",
           "titleZh": "虹彩通透泡泡与泡泡护盾",
           "artEn": "Under a 48-hour jam clock, readability and jump feel had to be the same job: a bubble has to tell you in half a second whether it bounces, floats or pops. It is a stylized translucent Shader Graph material – a Fresnel rim, transparency blending and normal distortion fake reflection and refraction, and environment reflections add the soap-film sheen. Drifting bubbles and the player’s shield share it, so the pickup and the power-up it grants speak one visual language. Overlapping translucent surfaces flicker or darken if they write depth, so the bubbles render in the transparent queue with ZWrite off and premultiplied alpha, which keeps the blending clean and the highlights bright.",
@@ -2345,15 +2522,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-1",
-          "tocEn": "Shaders · Bubble & Shield",
-          "tocZh": "着色器 · 半透明泡泡与护盾（Shader Graph）",
+          "tocEn": "Bubbles and shield",
+          "tocZh": "泡泡与护盾",
           "cats": [
             "render"
           ]
         },
         {
-          "kickerEn": "02 · LOOK-DEV · GUM LAKE & CANDY SKY",
-          "kickerZh": "02 · 视觉开发 · 泡泡糖湖与糖果天空",
+          "kickerEn": "LOOK-DEV · GUM LAKE & CANDY SKY",
+          "kickerZh": "视觉开发 · 泡泡糖湖与糖果天空",
           "titleEn": "A Small Material Set That Builds the World",
           "titleZh": "用一小组材质撑起整个世界",
           "artEn": "There was no time to model and texture a detailed environment, so a few strong materials establish the pink factory over simple prototype geometry. The gum lake is a normal-mapped, specular water material retinted and re-tuned into glossy pink bubble gum that reads as sticky and soft; starting from an existing reflective, wavy surface and tuning it to the art direction saved hours. An emissive pink sky material and a stylized skybox set the warm, sugary palette, and every material stays in the same pink and coral family so the scene holds together even with placeholder geometry.",
@@ -2375,15 +2552,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-2",
-          "tocEn": "Look-Dev · Gum Lake & Candy Sky",
-          "tocZh": "视觉开发 · 泡泡糖湖与糖果天空",
+          "tocEn": "Gum lake, candy sky",
+          "tocZh": "糖湖与糖果天空",
           "cats": [
             "render"
           ]
         },
         {
-          "kickerEn": "03 · GAMEPLAY FEEDBACK · HDR INTERACTION HIGHLIGHTS",
-          "kickerZh": "03 · 玩法反馈 · HDR 交互高亮",
+          "kickerEn": "GAMEPLAY FEEDBACK · HDR INTERACTION HIGHLIGHTS",
+          "kickerZh": "玩法反馈 · HDR 交互高亮",
           "titleEn": "Showing Players What They Can Chew",
           "titleZh": "让玩家知道什么可以嚼",
           "artEn": "In a busy, uniformly pink level the gum pickups blended into the scene. Two HDR emissive materials solve it without extra UI: Highlight, in white, and Collect, in pink, are pushed past 1.0 so they bloom. GumInteraction.cs swaps in the highlight material when the camera looks at a gum, so players know what they can chew, and the collect material blooms on pickup.",
@@ -2399,16 +2576,16 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-1",
-          "tocEn": "Gameplay Feedback · HDR Highlights",
-          "tocZh": "玩法反馈 · HDR 交互高亮",
+          "tocEn": "What can I chew?",
+          "tocZh": "什么可以嚼？",
           "cats": [
             "render",
             "design"
           ]
         },
         {
-          "kickerEn": "04 · GAMEPLAY ENGINEERING · POWER-UP SYSTEM (UNITY C#)",
-          "kickerZh": "04 · 玩法工程 · 道具系统（Unity C#）",
+          "kickerEn": "GAMEPLAY ENGINEERING · POWER-UP SYSTEM (UNITY C#)",
+          "kickerZh": "玩法工程 · 道具系统（Unity C#）",
           "titleEn": "One Abstract Gum, Many Power-Ups",
           "titleZh": "一个抽象泡泡糖类，多种能力",
           "artEn": "As lead developer I led programming across a three-person code team to ship a playable build in 48 hours. Every gum inherits from one abstract GumBase class and only implements ActivateEffect(), so adding a new power-up mid-jam was one small class: JumpGum unlocks the jump, TimeShieldGum grants a bubble shield on a 5-second timer. Around it sit shields with hit counts and timers, cannons, and drifting bubbles that ease between two points, respawn at random intervals and carry distance-attenuated audio.",
@@ -2430,15 +2607,15 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-2",
-          "tocEn": "Gameplay Engineering · Power-Up System",
-          "tocZh": "玩法工程 · 道具系统（Unity C#）",
+          "tocEn": "One gum, many powers",
+          "tocZh": "一种糖，多种能力",
           "cats": [
             "design"
           ]
         },
         {
-          "kickerEn": "05 · GAME DESIGN · NARRATIVE & LEVEL FLOW",
-          "kickerZh": "05 · 游戏设计 · 叙事与关卡流程",
+          "kickerEn": "GAME DESIGN · NARRATIVE & LEVEL FLOW",
+          "kickerZh": "游戏设计 · 叙事与关卡流程",
           "titleEn": "A Gum-Chewer's Route Through the Factory",
           "titleZh": "嚼着泡泡糖穿过工厂",
           "artEn": "Bubble Factory answers the Global Game Jam 2025 theme, Bubble, with a bubble-gum-loving character crossing a candy-pink factory: chew different gums to unlock jumps and bubble shields, dodge cannon fire, and cross a glossy gum lake. As one of the designers I wrote the narrative and worldbuilding and laid out the level, planning both as Figma flow diagrams so that progression and story beats line up.",
@@ -2454,8 +2631,8 @@ window.EXHIBITION_DATA = {
             }
           ],
           "layout": "wide-1",
-          "tocEn": "Game Design · Narrative & Level Flow",
-          "tocZh": "游戏设计 · 叙事与关卡流程",
+          "tocEn": "Story and route",
+          "tocZh": "故事与路线",
           "cats": [
             "design"
           ]
@@ -2481,17 +2658,35 @@ window.EXHIBITION_DATA = {
       "finalImg": "assets/img/siamBu/cover.jpg",
       "videoType": "youtube",
       "videoId": "JWYqKDQIlnA",
-      "studiesHeadEn": "Directing Process & Chronological Documentary Arc",
-      "studiesHeadZh": "导演创作流程与四幕纪实叙事拆解",
+      "parts": [
+        {
+          "titleEn": "Before the Camera",
+          "titleZh": "开机之前",
+          "sections": [
+            "sec-study-0",
+            "sec-storyboard"
+          ]
+        },
+        {
+          "titleEn": "A Story in Four Acts",
+          "titleZh": "四幕故事",
+          "sections": [
+            "sec-study-1",
+            "sec-study-2",
+            "sec-study-3",
+            "sec-study-4"
+          ]
+        }
+      ],
       "visionEn": "Why this film matters: in Singapore, the slang label ‘Siam Bu’ routinely reduces Thai disco entertainers to a punchline or a moral stereotype, erasing the real women behind the stage. Directed for NUS NM3230 (Digital Storytelling), SIAMBU profiles Khun Mew (25) – a half-Thai, half-Singaporean Chinese former singer and mother – giving her daylight, stillness, and authorship to confront real public prejudice and reclaim her story beyond a label.",
       "visionZh": "为什么选择这个选题：在新加坡的日常语境里，“Siam Bu（泰妹）”这个标签常常将泰式迪厅演艺女性简化为猎奇谈资与道德污名，抹去了舞台背后真实的个体处境。这部在新加坡国立大学 NM3230 课程执导的 4 分 51 秒纪录短片，记录了 25 岁泰华混血前驻唱歌手、如今的母亲 Khun Mew——把镜头从夜场偏见拉回明亮的居家日光，让她掌握讲述自己的主动权，回应真实社会歧视，呈现标签之外完整的人。",
       "studies": [
         {
           "layout": "wide-2",
-          "tocEn": "Pre-Production · Research & Cinematography",
-          "tocZh": "前期调研 · 从偏见到镜头语言",
-          "kickerEn": "01 · PRE-PRODUCTION · RESEARCH & SHOT LANGUAGE",
-          "kickerZh": "01 · 前期制作 · 调研与镜头语言",
+          "tocEn": "From prejudice to shot language",
+          "tocZh": "从偏见到镜头语言",
+          "kickerEn": "PRE-PRODUCTION · RESEARCH & SHOT LANGUAGE",
+          "kickerZh": "前期制作 · 调研与镜头语言",
           "titleEn": "How Forum Research Dictated Every Lens, Light & Camera Angle",
           "titleZh": "先看清偏见怎么被制造，再决定用怎样的镜头去回应",
           "artEn": "Before drafting a single interview question, I gathered Singapore forum threads and social comments around the Hokkien-Thai slang 'Siam Bu' (Siam สยาม = Thai; Bu 母 = female) – a term routinely flattened online into 'prostitute' or 'easy money'. That research directly shaped our visual counter-strategy: instead of shooting Mew under lurid nightlife lighting that would unconsciously reinforce tabloid stereotypes, we placed her at home on her brown sofa holding a pillow in soft, flat afternoon daylight. Every camera decision was built around dignity and emotional safety: a steady eye-level Front Camera for moments when she defines herself on her own terms, paired with an intimate 45° Side Camera that catches quiet reflection when she speaks about her grandmother's cancer or reads harsh online comments aloud.",
@@ -2518,10 +2713,10 @@ window.EXHIBITION_DATA = {
         },
         {
           "layout": "compare",
-          "tocEn": "Act I · Introduction & Etymology",
-          "tocZh": "第一幕 · 开场介绍与词源解构",
-          "kickerEn": "02 · DIRECTING · ACT I: INTRODUCTION & BREAKING THE LABEL",
-          "kickerZh": "02 · 导演 · 第一幕：开场建立日常与拆解「Siam Bu」标签",
+          "tocEn": "I. The corridor",
+          "tocZh": "I. 长廊",
+          "kickerEn": "DIRECTING · ACT I: INTRODUCTION & BREAKING THE LABEL",
+          "kickerZh": "导演 · 第一幕：开场建立日常与拆解「Siam Bu」标签",
           "titleEn": "Opening on an Ordinary HDB Corridor Before Naming the Stereotype",
           "titleZh": "从普通的组屋长廊开场，再用词源动画正面拆解偏见",
           "artEn": "The film opens not in a nightclub, but down a sunlit Singapore HDB corridor as the title 'SIAMBU' appears – grounding Mew in everyday neighborhood life before the audience hears her past. Her very first line draws a firm boundary: 'Prostitution and Thai disco entertainers are totally different.' Introducing herself as half-Thai, Singapore Chinese, and a former Thai disco singer, she unpacks how 'Siam' + 'Bu' literally just means 'Thai girl', yet carries an offensive double meaning in Singapore. Over upbeat Thai pop ('Your Heart For My Number' by Yinglee) and stage B-roll, she reclaims her own title: 'Call me a singer, a dancer, an entertainer.'",
@@ -2548,10 +2743,10 @@ window.EXHIBITION_DATA = {
         },
         {
           "layout": "compare",
-          "tocEn": "Act II · Nightlife & Leaving",
-          "tocZh": "第二幕 · 踏入夜场与离开转折",
-          "kickerEn": "03 · DIRECTING · ACT II: HOW SHE STARTED & LEAVING THE INDUSTRY",
-          "kickerZh": "03 · 导演 · 第二幕：十七岁的抉择、三年困局与疫情停摆",
+          "tocEn": "II. The neon",
+          "tocZh": "II. 霓虹",
+          "kickerEn": "DIRECTING · ACT II: HOW SHE STARTED & LEAVING THE INDUSTRY",
+          "kickerZh": "导演 · 第二幕：十七岁的抉择、三年困局与疫情停摆",
           "titleEn": "From a Family Medical Crisis at 17 to the Blur of Neon & Golden Mile",
           "titleZh": "十七岁为外婆筹款入行，到霓虹眩晕与黄金坊停摆",
           "artEn": "When Mew says customers can simply enjoy how she sings, the upbeat Thai pop fades to a complete pause – signaling the emotional shift into Arthur Vyncke's 'Until We Meet Again'. Flipping through her childhood photo album, she shares why she entered the industry at 17: her grandmother in Thailand was diagnosed with Stage 4 cancer and the family needed money immediately. A friend messaged about an audition, and because she loved singing, she took the leap. Three years later she wanted out, describing the routine as 'like taking drugs' – a line we underscored with shaky, out-of-focus street neon and a brief fading police siren – until COVID-19 shuttered Golden Mile Complex and finally forced the door closed.",
@@ -2578,10 +2773,10 @@ window.EXHIBITION_DATA = {
         },
         {
           "layout": "wide-3",
-          "tocEn": "Act III · Responding to Comments",
-          "tocZh": "第三幕 · 直面网络偏见评论",
-          "kickerEn": "04 · DIRECTING · ACT III: RESPONDING TO ONLINE COMMENTS",
-          "kickerZh": "04 · 导演 · 第三幕：当面拆阅三条真实网友评论",
+          "tocEn": "III. Three folded papers",
+          "tocZh": "III. 三张纸条",
+          "kickerEn": "DIRECTING · ACT III: RESPONDING TO ONLINE COMMENTS",
+          "kickerZh": "导演 · 第三幕：当面拆阅三条真实网友评论",
           "titleEn": "Three Folded Papers: From 'Easy Money' to 'Luan (Messy)'",
           "titleZh": "三张折叠纸条：从「赚快钱」到「感情混乱」的层层递进",
           "artEn": "To let Mew confront public judgment directly rather than in the abstract, we opened Act III with typing sounds, message pop-ups, and a montage of real forum comments before handing her three folded papers on camera – sequenced deliberately from cynical to empathetic to deeply personal. First, 'I kinda wanna try doing this, omg, easy money' – she answers calmly that without discipline you trade 'your time, your health, your pride and ego'. Second, 'Everyone just trying to survive and make a living' – she breaks into a warm laugh ('Oh I love this guy'). Third, the hardest blow: 'Don't look for girls from siam diu… one word, luan (messy).' We hold on her pause as the music shifts into Johnny Easton's soft piano, and she speaks about her husband – who already knew her past from an earlier MOSG interview and chose trust.",
@@ -2614,10 +2809,10 @@ window.EXHIBITION_DATA = {
         },
         {
           "layout": "wide-3",
-          "tocEn": "Act IV · Current Life & Closing",
-          "tocZh": "第四幕 · 当下生活、家庭与收尾",
-          "kickerEn": "05 · DIRECTING & EDIT · ACT IV: CURRENT LIFE, FAMILY & THREE-SONG RESOLUTION",
-          "kickerZh": "05 · 导演与剪辑 · 第四幕：当下日常、家庭餐桌与首尾呼应",
+          "tocEn": "IV. Sunrise",
+          "tocZh": "IV. 晨光",
+          "kickerEn": "DIRECTING & EDIT · ACT IV: CURRENT LIFE, FAMILY & THREE-SONG RESOLUTION",
+          "kickerZh": "导演与剪辑 · 第四幕：当下日常、家庭餐桌与首尾呼应",
           "titleEn": "Thai Custard Buns, Baby Rompers & a Sunrise Corridor",
           "titleZh": "泰式奶黄包、童装设计与晨光里的组屋长廊",
           "artEn": "Act IV opens up physically and emotionally: wider daylight framing, warm kitchen light, and the sound of her young son playing. Mew smiles as she describes stepping off the exhausting 'survival-mode' TikTok influencer treadmill into a 'healthy, long-lasting routine' – baking Thai custard buns (@maelookanom) for fun, designing her own bun-patterned baby zip romper pajamas, and sharing quiet meals with her mother at the kitchen table. In the closing beat, morning birdsong rises as she stands in the same HDB corridor looking out toward the sunrise sky, delivering the film's quiet thesis: 'It's still a job – whatever pays the bill, puts food on the table, and keeps the roof over your head.'",
@@ -2651,8 +2846,8 @@ window.EXHIBITION_DATA = {
       ],
       "docStack": "Documentary Direction · Preliminary Stigma Research · Dual-Camera & Interview Design · Premiere Pro · Adobe Audition",
       "storyboardDeck": {
-        "tocEn": "Pre-Production · 56-Panel Storyboards",
-        "tocZh": "前期制作 · 56 格手绘分镜",
+        "tocEn": "Fifty-six drawn panels",
+        "tocZh": "五十六格手绘",
         "titleEn": "Original Hand-Drawn Pencil Storyboards (8 Pages · 56 Panels)",
         "titleZh": "导演手绘铅笔分镜稿（全 8 页 · 56 格）",
         "kickerEn": "PRE-PRODUCTION · STORYBOARDS · FLIP PAGES OR CLICK TO ENLARGE",

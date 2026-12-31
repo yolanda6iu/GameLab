@@ -1557,59 +1557,63 @@
       return `<div class="study-media${spanCls} ${item.fit === 'contain' ? 'is-contain' : ''}" data-zoom-img="${asset(item.src)}" data-zoom-cap="${cap.replace(/"/g, '&quot;')}" style="cursor:var(--cur-zoom);"><img src="${asset(item.src)}" alt="${cap.replace(/"/g, '&quot;')}" loading="lazy"${mediaStyle(item)}>${item.capEn || item.capZh ? `<div class="study-media-cap">${cap}</div>` : ''}</div>`;
     };
 
-    const studiesHtml = (p.studies && p.studies.length) ? `
+    /* Section markup by id, so projects with parts can place sections in reading order while ids stay put */
+    const blocks = {};
+    const studyBlocks = (p.studies || []).map((st, idx) => {
+      const mediaHtml = st.media.map(item => renderMediaItem(item, st)).join('');
+      const layout = st.layout || (idx % 2 === 1 ? 'split-rev' : 'split');
+      const secId = `sec-study-${idx}`;
+      const kicker = lang === 'zh' ? st.kickerZh : st.kickerEn;
+      const title = lang === 'zh' ? st.titleZh : st.titleEn;
+      const art = lang === 'zh' ? st.artZh : st.artEn;
+      const mech = lang === 'zh' ? st.mechZh : st.mechEn;
+
+      if (layout === 'wide-3' || layout === 'wide-2' || layout === 'wide-1' || layout === 'compare') {
+        const galCls = layout === 'wide-3' ? 'study-gallery-3'
+          : layout === 'wide-2' ? 'study-gallery-2'
+          : layout === 'compare' ? 'study-gallery-compare'
+          : 'study-gallery-1';
+        return `
+          <section class="study-block proj-anchor" id="${secId}">
+            <div class="study-wide-head">
+              <div>
+                <div class="study-kicker">${kicker}</div>
+                <h3 class="study-title">${title}</h3>
+              </div>
+              <div>
+                <p class="study-art">${art}</p>
+                <div class="study-mech">${mech}</div>
+              </div>
+            </div>
+            <div class="${galCls}">${mediaHtml}</div>
+          </section>
+        `;
+      }
+
+      const wrapClass = st.media.length >= 4 ? 'study-media-pair is-quad' : (st.media.length > 1 ? 'study-media-pair' : '');
+      const revCls = layout === 'split-rev' ? 'reverse' : '';
+      return `
+        <section class="study-block proj-anchor" id="${secId}">
+          <div class="study-row ${revCls}">
+            <div class="${wrapClass}">${mediaHtml}</div>
+            <div class="study-text">
+              <div class="study-kicker">${kicker}</div>
+              <h3 class="study-title">${title}</h3>
+              <p class="study-art">${art}</p>
+              <div class="study-mech">${mech}</div>
+            </div>
+          </div>
+        </section>
+      `;
+    });
+
+    const studiesHtml = (studyBlocks.length && !p.parts) ? `
       <div class="monograph-section-head">
         <h2 class="monograph-section-title">${lang === 'zh' ? (p.studiesHeadZh || '创作过程与工艺拆解') : (p.studiesHeadEn || 'Process & Craft Studies')}</h2>
         <span class="monograph-section-kicker">${lang === 'zh' ? '点击任意图片全屏检视' : 'Click Any Image to Enlarge'}</span>
       </div>
       <div class="monograph-studies" style="margin-top:28px;">
-        ${p.studies.map((st, idx) => {
-          const mediaHtml = st.media.map(item => renderMediaItem(item, st)).join('');
-          const layout = st.layout || (idx % 2 === 1 ? 'split-rev' : 'split');
-          const secId = `sec-study-${idx}`;
-          const kicker = lang === 'zh' ? st.kickerZh : st.kickerEn;
-          const title = lang === 'zh' ? st.titleZh : st.titleEn;
-          const art = lang === 'zh' ? st.artZh : st.artEn;
-          const mech = lang === 'zh' ? st.mechZh : st.mechEn;
-
-          if (layout === 'wide-3' || layout === 'wide-2' || layout === 'wide-1' || layout === 'compare') {
-            const galCls = layout === 'wide-3' ? 'study-gallery-3'
-              : layout === 'wide-2' ? 'study-gallery-2'
-              : layout === 'compare' ? 'study-gallery-compare'
-              : 'study-gallery-1';
-            return `
-              <section class="study-block proj-anchor" id="${secId}">
-                <div class="study-wide-head">
-                  <div>
-                    <div class="study-kicker">${kicker}</div>
-                    <h3 class="study-title">${title}</h3>
-                  </div>
-                  <div>
-                    <p class="study-art">${art}</p>
-                    <div class="study-mech">${mech}</div>
-                  </div>
-                </div>
-                <div class="${galCls}">${mediaHtml}</div>
-              </section>
-            `;
-          }
-
-          const wrapClass = st.media.length >= 4 ? 'study-media-pair is-quad' : (st.media.length > 1 ? 'study-media-pair' : '');
-          const revCls = layout === 'split-rev' ? 'reverse' : '';
-          return `
-            <section class="study-block proj-anchor" id="${secId}">
-              <div class="study-row ${revCls}">
-                <div class="${wrapClass}">${mediaHtml}</div>
-                <div class="study-text">
-                  <div class="study-kicker">${kicker}</div>
-                  <h3 class="study-title">${title}</h3>
-                  <p class="study-art">${art}</p>
-                  <div class="study-mech">${mech}</div>
-                </div>
-              </div>
-            </section>
-          `;
-        }).join('')}
+        ${studyBlocks.join('')}
       </div>
     ` : '';
 
@@ -1617,9 +1621,9 @@
 
     /* Build dynamic sticky left sidebar TOC */
     const tocItems = [{ id: 'sec-overview', label: lang === 'zh' ? '作品概览' : 'Overview' }];
-    if (p.audioShowcase) tocItems.push({ id: 'sec-audio', cats: p.audioShowcase.cats, label: lang === 'zh' ? '原创配乐与音效' : 'Score & SFX' });
+    if (p.audioShowcase) tocItems.push({ id: 'sec-audio', cats: p.audioShowcase.cats, label: lang === 'zh' ? (p.audioShowcase.tocZh || '原创配乐与音效') : (p.audioShowcase.tocEn || 'Score & SFX') });
     if (p.layerInspector) tocItems.push({ id: 'sec-inspector', cats: p.layerInspector.cats, label: lang === 'zh' ? (p.layerInspector.tocZh || p.layerInspector.titleZh) : (p.layerInspector.tocEn || p.layerInspector.titleEn) });
-    if (p.materialShelf) tocItems.push({ id: 'sec-materials', cats: p.materialShelf.cats, label: lang === 'zh' ? '16 套实时材质' : '16-Shader Library' });
+    if (p.materialShelf) tocItems.push({ id: 'sec-materials', cats: p.materialShelf.cats, label: lang === 'zh' ? (p.materialShelf.tocZh || '16 套实时材质') : (p.materialShelf.tocEn || '16-Shader Library') });
     if (p.module) {
       const modToc = window[p.module] && typeof window[p.module].toc === 'function' ? window[p.module].toc(lang) : null;
       if (modToc && modToc.length) modToc.forEach(it => tocItems.push(it));          // one entry per track inside the module
@@ -1636,7 +1640,15 @@
       });
     }
 
-    const isRelated = it => Boolean(focusCat) && (it.cats || []).includes(focusCat);
+    /* Projects with parts: one numbered menu entry per part, its sections nested beneath */
+    const partId = i => `sec-part-${i + 1}`;
+    const tocTree = !p.parts ? tocItems : [tocItems[0], ...p.parts.map((part, i) => {
+      const sub = part.sections.map(id => tocItems.find(it => it.id === id)).filter(Boolean);
+      return { id: partId(i), label: lang === 'zh' ? part.titleZh : part.titleEn, sub };
+    })];
+    const chapterIds = tocTree.flatMap(it => [it.id, ...(it.sub || []).map(s => s.id)]);
+
+    const isRelated = it => Boolean(focusCat) && ((it.cats || []).includes(focusCat) || (it.sub || []).some(isRelated));
     const focusLabel = focusCat ? (I18N[lang]['f' + focusCat.charAt(0).toUpperCase() + focusCat.slice(1)] || focusCat) : '';
     const useToc = tocItems.length >= 2;
     container.classList.toggle('has-toc', useToc);
@@ -1645,6 +1657,19 @@
     const wrappedLayer = layerHtml ? `<section class="proj-anchor" id="sec-inspector">${layerHtml}</section>` : '';
     const wrappedMat = matShelfHtml ? `<section class="proj-anchor" id="sec-materials">${matShelfHtml}</section>` : '';
 
+    if (p.parts) {
+      Object.assign(blocks, { 'sec-audio': wrappedAudio, 'sec-inspector': wrappedLayer, 'sec-materials': wrappedMat, 'sec-storyboard': storyboardHtml });
+      studyBlocks.forEach((html, idx) => { blocks[`sec-study-${idx}`] = html; });
+    }
+    const partsHtml = (p.parts || []).map((part, i) => `
+      <section class="proj-part proj-anchor" id="${partId(i)}">
+        <div class="proj-part-head">
+          <h2 class="proj-part-title">${lang === 'zh' ? part.titleZh : part.titleEn}</h2>
+          ${i === 0 ? `<span class="monograph-section-kicker">${lang === 'zh' ? '点击任意图片全屏检视' : 'Click Any Image to Enlarge'}</span>` : ''}
+        </div>
+        ${part.sections.map(id => blocks[id] || '').join('')}
+      </section>`).join('');
+
     const bodyContentHtml = `
       <section class="proj-anchor" id="sec-overview">
         <div class="editorial-grid">
@@ -1652,12 +1677,13 @@
           <div class="ed-prose">${idea}</div>
         </div>
       </section>
+      ${p.parts ? partsHtml : `
       ${wrappedAudio}
       ${wrappedLayer}
       ${wrappedMat}
       ${moduleHtml}
       ${storyboardHtml}
-      ${studiesHtml}
+      ${studiesHtml}`}
       <div class="instruments-bar" style="margin-top:64px;">
         <span class="instruments-label">${instLbl}</span>
         <span class="instruments-list">${p.docStack}</span>
@@ -1667,17 +1693,20 @@
       </div>
     `;
 
+    const tocLink = (it, active, num) => `
+              <a class="proj-toc-link ${active ? 'active' : ''} ${isRelated(it) ? 'related' : ''}" href="#${it.id}" data-toc-target="${it.id}">
+                ${num ? `<span class="proj-toc-num">${num}</span>` : ''}
+                <span>${it.label}</span>
+              </a>`;
     const tocSidebarHtml = useToc ? `
       <aside class="proj-toc" aria-label="Section navigation">
         <div class="proj-toc-head">${lang === 'zh' ? '目录导航' : 'Contents'}</div>
         ${focusCat ? `<div class="proj-toc-focus"><span>${lang === 'zh' ? '相关章节' : 'Related to'}</span> ${focusLabel}</div>` : ''}
         <ul class="proj-toc-list">
-          ${tocItems.map((it, idx) => `
-            <li>
-              <a class="proj-toc-link ${idx === 0 ? 'active' : ''} ${isRelated(it) ? 'related' : ''}" href="#${it.id}" data-toc-target="${it.id}">
-                <span class="proj-toc-num">${String(idx + 1).padStart(2, '0')}</span>
-                <span>${it.label}</span>
-              </a>
+          ${tocTree.map((it, idx) => `
+            <li${it.sub ? ' class="proj-toc-part"' : ''}>
+              ${tocLink(it, idx === 0, String(idx + 1).padStart(2, '0'))}
+              ${it.sub ? `<ul class="proj-toc-sub">${it.sub.map(s => `<li>${tocLink(s)}</li>`).join('')}</ul>` : ''}
             </li>
           `).join('')}
         </ul>
@@ -1728,7 +1757,7 @@
       });
       // Multiple chapters can be visible. Track the last heading past the reading
       // line rather than the order in which sections entered the viewport.
-      const chapters = tocItems.map(it => document.getElementById(it.id)).filter(Boolean);
+      const chapters = chapterIds.map(id => document.getElementById(id)).filter(Boolean);
       const menu = container.querySelector('.db-jump');
       let frame = 0, current;
       const markChapter = () => {

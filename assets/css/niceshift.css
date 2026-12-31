@@ -5,7 +5,9 @@
   color: var(--ink-soft); padding: 9px 18px; cursor: var(--cur-pointer); transition: background 0.25s, color 0.25s;
 }
 .ns-jump button:hover { background: var(--ink); color: #fff; }
-.monograph-section-head[id^="ns-"] { scroll-margin-top: 72px; }
+.monograph-section-head[id^="ns-"], .proj-part-head[id^="ns-"], .ns-how { scroll-margin-top: 96px; }
+.proj-part-head[id^="ns-"] { margin: clamp(76px, 9vw, 128px) 0 clamp(32px, 4vw, 52px); }
+.proj-part-head[id^="ns-"] + .monograph-section-head { margin-top: 0; padding-top: 0; border-top: 0; }
 .ns-lede {
   font-family: var(--font-display); font-size: clamp(19px, 2vw, 24px); line-height: 1.5;
   color: var(--ink); max-width: 62ch; margin-bottom: 36px;
