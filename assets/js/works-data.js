@@ -14,8 +14,8 @@ window.EXHIBITION_DATA = {
       "heroStillOnly": true,
       "finalImg": "assets/img/dalbit/00-teaser/Teaser.jpg",
       "windowImg": "assets/img/dalbit/cover-2026.webp",
-      "visionEn": "A solo Unreal Engine 5.9 vertical slice about AI harness engineering in real-time production. It combines human direction, multi-model routing, the native Unreal Engine 5.9 MCP and deterministic Python verification. In the game, Haneul finishes a night shift and walks home through a Korean hillside neighborhood as the rain turns to snow. I set the art direction and made her face, rig and clothing by hand.",
-      "visionZh": "用虚幻引擎 5.9 独立完成的垂直切片，探索如何把 AI Harness Engineering 用到实时制作中：由人把控方向，按任务分配模型，通过 UE 5.9 原生 MCP 操作引擎，再用确定性的 Python 脚本验证。故事里，Haneul 下了夜班，沿着韩国的坡道街区走回家，雨渐渐变成了雪。美术方向由我把控，她的面部、绑定和服装由我手工制作。",
+      "visionEn": "A solo Unreal Engine 5.9 slice set on a rainy Korean hillside walk as rain turns to snow. Built with a structured AI harness—native Unreal MCP, tiered models, and deterministic Python verification—alongside hand-authored character assets, C++ snow deformation, and Houdini VAT.",
+      "visionZh": "一部设定在韩国夜雨坡道上的 UE 5.9 单人垂直切片，归途之中，雨渐渐化作雪。项目以自建的 AI 工程框架驱动——结合 UE 5.9 原生 MCP、分级多模型协作与确定性 Python 校验，串联起手制角色服装、C++ 雪地脚印形变与 Houdini VAT 等实时管线。",
       "docStack": "Unreal Engine 5.9 · Unreal MCP · Claude Opus 5.6 · Claude Fable 5.2 · Codex Astra · Python · C++ · Maya 2026 · MetaHuman · Marvelous Designer · Houdini · Blender"
     },
     "theFeeding": {

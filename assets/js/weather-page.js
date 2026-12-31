@@ -8,8 +8,8 @@
     module: 'WeatherPage',
     statusEn: 'Work in Progress',
     statusZh: '制作中 · WIP',
-    visionEn: 'A solo Unreal Engine 5.9 vertical slice about AI harness engineering in real-time production. It combines human direction, multi-model routing, the native Unreal Engine 5.9 MCP and deterministic Python verification. In the game, Haneul finishes a night shift and walks home through a Korean hillside neighborhood as the rain turns to snow. I set the art direction and made her face, rig and clothing by hand.',
-    visionZh: '用虚幻引擎 5.9 独立完成的垂直切片，探索如何把 AI Harness Engineering 用到实时制作中：由人把控方向，按任务分配模型，通过 UE 5.9 原生 MCP 操作引擎，再用确定性的 Python 脚本验证。故事里，Haneul 下了夜班，沿着韩国的坡道街区走回家，雨渐渐变成了雪。美术方向由我把控，她的面部、绑定和服装由我手工制作。',
+    visionEn: 'A solo Unreal Engine 5.9 slice set on a rainy Korean hillside walk as rain turns to snow. Built with a structured AI harness—native Unreal MCP, tiered models, and deterministic Python verification—alongside hand-authored character assets, C++ snow deformation, and Houdini VAT.',
+    visionZh: '一部设定在韩国夜雨坡道上的 UE 5.9 单人垂直切片，归途之中，雨渐渐化作雪。项目以自建的 AI 工程框架驱动——结合 UE 5.9 原生 MCP、分级多模型协作与确定性 Python 校验，串联起手制角色服装、C++ 雪地脚印形变与 Houdini VAT 等实时管线。',
     docStack: 'Unreal Engine 5.9 · Unreal MCP · Claude Opus 5.6 · Claude Fable 5.2 · Codex Astra · Python · C++ · Maya 2026 · MetaHuman · Marvelous Designer · Houdini · Blender'
   });
 
@@ -80,7 +80,7 @@
       tools: 'Unreal MCP · Python · Maya · Lumen',
       metric: ['871', ['Product facings placed on the store shelves by script.', '由脚本摆上货架的商品陈列面。']],
       media: [
-        {image: 'weatherWithin/page/concept-street.webp', w: 1039, h: 478,
+        {image: 'weatherWithin/page/concept-street.webp', w: 1039, h: 478, pos: '100% 50%',
           alt: ['Concept image of a rainy uphill street with a lit convenience store on the left and callouts for the awning, road marking and streetlight.', '雨夜上坡街道概念图，左侧是亮着灯的便利店，标注了雨棚、路面文字和路灯。'], cap: ['The 2D concept reference.', '二维概念参考。']},
         {image: 'dalbit/04-lighting/Uphill.png', w: 1920, h: 1080,
           alt: ['A bright green storefront to the left of Haneul casts a cool reflection across the uphill road.', '左侧明亮的绿色店招在上坡路面投下冷色倒影。'], cap: ['The street in Unreal.', 'Unreal 中的街道。']}
@@ -95,8 +95,8 @@
       tools: 'MetaHuman · Unreal Groom',
       metric: ['3,440', ['Triangles in the temple underlayer, both sides together. It casts no shadow and is culled past 6.5 meters.', '两侧鬓角垫层的三角面总数。垫层不投射阴影，超过 6.5 米不再绘制。']],
       media: [
-        {image: 'weatherWithin/page/front.webp', w: 1000, h: 1000, crop: true, alt: ['Front portrait of Haneul with a short dark bob and a cream sweater.', 'Haneul 正面肖像，深色短发，米色毛衣。'], cap: ['Front view, with fuller roots at the part.', '正面，分缝处的发根更饱满。']},
-        {image: 'weatherWithin/page/three-quarter.webp', w: 1000, h: 1000, crop: true, alt: ['Three-quarter portrait showing tapered hair at the cheek and nape.', 'Haneul 四分之三侧面，发尾在脸颊和后颈处收细。'], cap: ['Three-quarter view, with tapered ends at the cheek.', '四分之三侧面，发尾在脸颊处收细。']}
+        {image: 'weatherWithin/page/front.webp', w: 1000, h: 1000, crop: true, square: true, alt: ['Front portrait of Haneul with a short dark bob and a cream sweater.', 'Haneul 正面肖像，深色短发，米色毛衣。'], cap: ['Front view, with fuller roots at the part.', '正面，分缝处的发根更饱满。']},
+        {image: 'weatherWithin/page/three-quarter.webp', w: 1000, h: 1000, crop: true, square: true, alt: ['Three-quarter portrait showing tapered hair at the cheek and nape.', 'Haneul 四分之三侧面，发尾在脸颊和后颈处收细。'], cap: ['Three-quarter view, with tapered ends at the cheek.', '四分之三侧面，发尾在脸颊处收细。']}
       ]
     },
     {
@@ -195,11 +195,11 @@
           alt: ['A mechanical arm pours a drink at the bar and presents the glass for pickup.', '酒吧里的机械臂倒好饮品，把杯子送到顾客面前。'], cap: ['Bar. Two robot arms mix and serve the drink.', '酒吧。两条机械臂负责调酒和递杯。']},
         {video: 'dalbit/06-atm/receipt.mp4', poster: 'dalbit/06-atm/receipt.jpg', w: 1920, h: 1080,
           alt: ['A hand takes a printed receipt from the ATM.', '手指从取款机出纸口抽走收据。'], cap: ['ATM. Haneul draws the receipt out to the side.', '取款机。Haneul 从侧面抽走收据。']},
-        {video: 'dalbit/11-four-cuts/Wall.mp4', poster: 'dalbit/11-four-cuts/Wall.jpg', w: 1920, h: 816, flash: true,
-          alt: ['A shutter flash reveals photo strips of different visitors pinned to a red wall.', '快门闪光照亮红墙上不同访客的四格照片。'], cap: ['Photo booth. A script pinned up 300 prints of AI-generated visitors.', '照相亭。脚本贴出了 300 张由 AI 生成的访客照片。']},
+        {video: 'weatherWithin/page/photo-wall.mp4', poster: 'dalbit/11-four-cuts/Wall.jpg', w: 1920, h: 816,
+          alt: ['Photo strips of different visitors pinned to a red wall.', '红墙上贴着不同访客的四格照片。'], cap: ['Photo booth. A script pinned up 300 prints of AI-generated visitors.', '照相亭。脚本贴出了 300 张由 AI 生成的访客照片。']},
         {gif: 'dalbit/10-karaoke/microphone.gif', poster: 'dalbit/10-karaoke/microphone.jpg', w: 480, h: 270,
           alt: ['A handheld microphone catches changing light in a Korean karaoke room.', '练歌房里，手持麦克风映出变化的灯光。'], cap: ['Karaoke. The room lights follow the song.', '练歌房。灯光跟着歌曲变化。']},
-        {video: 'dalbit/14-home/Home.mp4', poster: 'dalbit/14-home/Home.jpg', w: 1920, h: 816,
+        {video: 'dalbit/14-home/Home.mp4', poster: 'dalbit/14-home/Home.jpg', w: 1920, h: 816, pos: '30% 50%',
           alt: ['The snowy approach to No. 32 cuts to a warm bedroom and a bedside lamp.', '镜头从通往 32 号住宅的雪路切到温暖的卧室和床头灯。'], cap: ['Home. The porch light matches the bedside lamp.', '家。门廊灯和床头灯是同一种颜色。']}
       ]
     }
@@ -242,12 +242,15 @@
   }
 
   function figure(m, zh, observer) {
-    const box = el('figure', 'ww-figure' + (m.wide ? ' ww-wide' : '') + (m.crop ? ' ww-crop' : ''));
+    const box = el('figure', 'ww-figure' + (m.wide ? ' ww-wide' : '') + (m.crop ? ' ww-crop' : '') + (m.square ? ' ww-square' : ''));
     const alt = pick(m.alt, zh);
     let node;
     if (m.video) {
       node = el('video');
-      Object.assign(node, {controls: true, muted: true, playsInline: true, preload: 'none', poster: base + m.poster, src: base + m.video});
+      // Plays like a silent GIF. The file is fetched when the clip first comes into view.
+      Object.assign(node, {muted: true, defaultMuted: true, loop: true, playsInline: true, disablePictureInPicture: true, preload: 'none', poster: base + m.poster});
+      node.dataset.src = base + m.video;
+      node.setAttribute('role', 'img');
       node.setAttribute('aria-label', alt);
       observer.observe(node);
     } else {
@@ -256,13 +259,9 @@
       node.alt = alt;
       node.src = base + (m.image || (reduced.matches ? m.poster : m.gif));
     }
-    node.style.aspectRatio = m.w + ' / ' + m.h;
+    if (m.pos) node.style.objectPosition = m.pos;
     box.append(node);
-    if (m.cap || m.flash) {
-      const cap = el('figcaption', '', m.cap ? pick(m.cap, zh) : '');
-      if (m.flash) cap.append(' ', el('strong', '', zh ? '闪光警告。' : 'Flash warning.'));
-      box.append(cap);
-    }
+    if (m.cap) box.append(el('figcaption', '', pick(m.cap, zh)));
     return box;
   }
 
@@ -270,8 +269,13 @@
     cleanup();
     const zh = lang === 'zh';
     const stop = new AbortController();
-    // Clips pause once they leave the screen.
-    const observer = new IntersectionObserver(items => items.forEach(i => { if (!i.isIntersecting) i.target.pause(); }));
+    // Clips play while on screen and pause once they leave it. With reduced motion they stay on the still.
+    const observer = new IntersectionObserver(items => items.forEach(({isIntersecting, target: v}) => {
+      if (!isIntersecting) return v.pause();
+      if (reduced.matches) return;
+      if (!v.src) v.src = v.dataset.src;
+      v.play().catch(() => {});
+    }), {threshold: 0.2});
     document.documentElement.lang = root.lang = zh ? 'zh-CN' : 'en';
     film(zh, stop.signal);
 
@@ -310,7 +314,7 @@
     }
     const target = document.getElementById(location.hash.slice(1));
     if (target && root.contains(target)) requestAnimationFrame(() => target.scrollIntoView({behavior: 'instant'}));
-    cleanup = () => { stop.abort(); observer.disconnect(); };
+    cleanup = () => { stop.abort(); observer.disconnect(); root.querySelectorAll('.ww-figure video').forEach(v => v.pause()); };
   }
 
   window.WeatherPage = {mount, toc: lang => sections.map(s => ({id: s.id, cats: s.cats, label: pick(s.toc, lang === 'zh')}))};
