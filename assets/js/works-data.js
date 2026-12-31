@@ -8,13 +8,15 @@ window.EXHIBITION_DATA = {
       "roleZh": "技术美术 · AI 工具与实时渲染",
       "medium": "Solo project · One playable level",
       "mediumZh": "独立制作 · 单关卡可玩作品",
-      "module": "Dalbit",
+      "statusEn": "Work in Progress",
+      "statusZh": "制作中 · WIP",
+      "module": "WeatherPage",
       "heroStillOnly": true,
       "finalImg": "assets/img/dalbit/00-teaser/Teaser.jpg",
       "windowImg": "assets/img/dalbit/cover-2026.webp",
-      "visionEn": "Rain turns to snow on a walk home through a Korean neighborhood. I built the street in Unreal Engine 5.9 and wrote the C++ that turns each footfall into a print. For gestures as small as pulling a card away from a reader, I paired an AI assistant with Python tools to trace the animation back to Maya and test the revision in Unreal.",
-      "visionZh": "在韩国街区的回家路上，雨渐渐变成了雪。我用虚幻引擎 5.9 搭建了这条街，用 C++ 让落脚的位置留下一串脚印。小到刷卡后收手的一瞬，我也用 Python 和 AI 助手追溯源动画，再回到引擎里逐帧验证修改。",
-      "docStack": "Unreal Engine 5.9 · Maya 2026 · MetaHuman · Marvelous Designer · C++ · Python · MCP"
+      "visionEn": "A solo Unreal Engine 5.9 vertical slice about AI harness engineering in real-time production. It combines human direction, multi-model routing, the native Unreal Engine 5.9 MCP and deterministic Python verification. In the game, Haneul finishes a night shift and walks home through a Korean hillside neighborhood as the rain turns to snow. I set the art direction and made her face, rig and clothing by hand.",
+      "visionZh": "用虚幻引擎 5.9 独立完成的垂直切片，探索如何把 AI Harness Engineering 用到实时制作中：由人把控方向，按任务分配模型，通过 UE 5.9 原生 MCP 操作引擎，再用确定性的 Python 脚本验证。故事里，Haneul 下了夜班，沿着韩国的坡道街区走回家，雨渐渐变成了雪。美术方向由我把控，她的面部、绑定和服装由我手工制作。",
+      "docStack": "Unreal Engine 5.9 · Unreal MCP · Claude Opus 5.6 · Claude Fable 5.2 · Codex Astra · Python · C++ · Maya 2026 · MetaHuman · Marvelous Designer · Houdini · Blender"
     },
     "theFeeding": {
       "slug": "theFeeding",
@@ -2728,12 +2730,14 @@ window.EXHIBITION_DATA = {
       "kind": "AI Tools, Weather & Lighting · UE 5.9",
       "kindZh": "AI 工具、天气与灯光 · UE 5.9",
       "year": "2026",
+      "statusEn": "Work in Progress",
+      "statusZh": "制作中 · WIP",
       "img": "assets/img/dalbit/cover-2026.webp",
       "focus": {
-        "tools": "01-ai-workflow",
-        "render": "04-lighting",
-        "vfx": "02-snow",
-        "art3d": "12-face"
+        "tools": "workflow",
+        "render": "light",
+        "vfx": "snow",
+        "art3d": "character"
       }
     },
     {
