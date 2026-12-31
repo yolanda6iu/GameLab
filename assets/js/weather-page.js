@@ -37,8 +37,8 @@
           ['One vendor-agnostic specification for naming, art direction, Nanite and Lumen use, and what counts as finished. Claude and Codex Astra work from the same copy.',
             '一份不绑定厂商的规范，写明命名、美术方向、Nanite 与 Lumen 的使用和验收标准。Claude 和 Codex Astra 共用同一份。']],
         [['Native Unreal Engine 5.9 MCP', '虚幻引擎 5.9 原生 MCP'],
-          ['Agents query and edit the open level through Unreal’s own MCP server, one prepared script at a time, so every scene change can be read and repeated.',
-            'Agent 通过虚幻引擎自带的 MCP 服务查询和修改打开的关卡，每次执行一个准备好的脚本，场景改动可以阅读，也可以重复。']],
+          ['Agents query and edit the open level through Unreal’s own MCP server, one prepared script at a time. Validation is artist-defined and AI-executed: agents launch PIE with StartPIE and hold camera pose, FOV and character state fixed for before-and-after comparisons. A separate Standalone route at 1080p covers 16 fixed stations: 11,000 warm-up frames per run, then 120 frames to settle and 300 to record at each station.',
+            'Agent 通过虚幻引擎自带的 MCP 服务查询和修改打开的关卡，每次执行一个准备好的脚本。验证标准由我制定，由 AI 执行：Agent 用 StartPIE 启动 PIE，固定镜头位姿、FOV 和角色状态，再做前后画面对比。另有一条 1080p Standalone 固定路线，共 16 个站点：每轮先预热 11,000 帧，每站稳定 120 帧，再采集 300 帧。']],
         [['Deterministic guardrails', '确定性护栏'],
           ['Unreal and Maya scripts hold audited passes to hard art and tech budgets: coat seams, belt clearance, facial deformation and arm swing.',
             '用 Unreal 和 Maya 脚本检查硬性的美术与技术标准，包括风衣后缝、腰带间隙、面部形变和摆臂幅度。']]
@@ -148,12 +148,16 @@
       id: 'snow', cats: ['vfx', 'render'],
       toc: ['Rain to snow', '从雨到雪'],
       title: ['Rain turns to snow', '雨变成雪'],
-      text: ['The weather changes as Haneul climbs. Each step presses a print with a raised rim into the snow. The whole lane shares one height map, so her trail continues across the joins in the road.',
-        '越往坡上走，天气越冷。每一步都会在雪里压出脚印，边缘微微隆起。整条巷子共用一张高度图，脚印跨过路面接缝时也不会断开。'],
+      text: ['The weather changes as Haneul climbs. After each animation update, C++ reads four foot bones (foot_l/r, ball_l/r) and traces the ground under each shoe. Lift, ground distance, horizontal slip and cooldown thresholds adjust with speed and are designed to reject swing phases. Each confirmed step stamps a 24 × 24 texel patch into one lane-wide height map (4096 × 1536, 2 cm per texel, 8-bit, 6 MiB), with a compressed sole and a raised rim. Fixed-camera captures compare the snow surface, footprints and falling snow.',
+        '越往坡上走，天气越冷。每次动画更新后，C++ 读取四根脚部骨骼（foot_l/r、ball_l/r），并对每只鞋下方的地面做射线检测。抬脚高度、离地距离、水平滑移和冷却时间的阈值随速度变化，用来排除摆动阶段。确认落地后，在整条巷子共用的高度图（4096 × 1536，每像素 2 厘米，8 位，6 MiB）上写入一块 24 × 24 像素的区域，压出鞋底并隆起边缘。雪面、脚印和落雪用固定机位截图对比。'],
       tools: 'C++ · Unreal materials',
       metric: ['576 bytes', ['Height data uploaded for each footprint, a 24 × 24 patch.', '每个脚印上传的高度数据，即一块 24 × 24 的区域。']],
-      media: [{video: 'dalbit/02-snow/crossing.mp4', poster: 'dalbit/02-snow/crossing.jpg', w: 1920, h: 1080,
-        alt: ['Haneul walks uphill from wet asphalt into snow, leaving a trail of footprints.', 'Haneul 从湿润的柏油路走上雪坡，留下一串脚印。']}]
+      media: [
+        {video: 'dalbit/02-snow/crossing.mp4', poster: 'dalbit/02-snow/crossing.jpg', w: 1920, h: 1080,
+          alt: ['Haneul walks uphill from wet asphalt into snow, leaving a trail of footprints.', 'Haneul 从湿润的柏油路走上雪坡，留下一串脚印。'], cap: ['The snow crossing.', '走进雪中。']},
+        {image: 'weatherWithin/page/snow-layers.jpg', w: 1920, h: 1080,
+          alt: ['The same snowy lane in four labeled frames: snow surface, footprints, falling snow, and combined.', '同一条雪巷的四格对比：雪面、脚印、飘雪与合成效果。'], cap: ['Snow layers: surface, footprints, falling snow, and combined.', '雪的分层：雪面、脚印、飘雪，以及合成效果。']}
+      ]
     },
     {
       id: 'light', cats: ['render'], half: true,
@@ -175,9 +179,9 @@
       tools: 'Houdini · Blender · Maya · Unreal · Python',
       metric: ['36', ['Simulated strands played back from the VAT, with no simulation running in the game.', '根面条由 VAT 播放，游戏运行时无需解算。']],
       media: [
-        {video: 'dalbit/09-ramen/Counter.mp4', poster: 'dalbit/09-ramen/Shell.jpg', w: 1280, h: 544,
-          alt: ['Haneul taps her card, fills the bowl, cracks an egg with both hands and lifts the noodles.', 'Haneul 刷卡后往碗里注水，双手打入一颗蛋，再用筷子挑起面条。'],
-          cap: ['Paying, filling the bowl and adding an egg.', '刷卡、注水、打蛋。']},
+        {image: 'weatherWithin/page/noodle-vat.png', w: 1920, h: 1080,
+          alt: ['The noodle vertex animation texture beside three side views of the simulated strands: dry block, cooked and lifted.', '左侧为面条的顶点动画贴图，右侧为解算面条的三个侧视图：干面饼、煮好、被筷子挑起。'],
+          cap: ['Diagram generated from the saved VAT texture and Houdini simulation data. Not an engine capture.', '根据保存的 VAT 贴图和 Houdini 解算数据生成的示意图，并非引擎截图。']},
         {video: 'dalbit/09-ramen/Seated.mp4', poster: 'dalbit/09-ramen/Seated.jpg', w: 1920, h: 1080,
           alt: ['Seated by a rain-streaked window, Haneul lifts noodles from her bowl and takes a bite.', 'Haneul 坐在挂满雨滴的窗边，夹起面条吃了一口。'],
           cap: ['The first bite, by the window.', '坐在窗边吃第一口。']}
@@ -193,14 +197,8 @@
           alt: ['A clerk in a green vest moves a yellow cup toward an open bag.', '穿绿马甲的店员把黄色杯装商品移向撑开的购物袋。'], cap: ['Convenience store. The clerk’s grip suits each item.', '便利店。店员按商品的形状换用不同的抓握方式。']},
         {video: 'dalbit/07-afterglow/Afterglow.mp4', poster: 'dalbit/07-afterglow/Afterglow.jpg', w: 1920, h: 1080,
           alt: ['A mechanical arm pours a drink at the bar and presents the glass for pickup.', '酒吧里的机械臂倒好饮品，把杯子送到顾客面前。'], cap: ['Bar. Two robot arms mix and serve the drink.', '酒吧。两条机械臂负责调酒和递杯。']},
-        {video: 'dalbit/06-atm/receipt.mp4', poster: 'dalbit/06-atm/receipt.jpg', w: 1920, h: 1080,
-          alt: ['A hand takes a printed receipt from the ATM.', '手指从取款机出纸口抽走收据。'], cap: ['ATM. Haneul draws the receipt out to the side.', '取款机。Haneul 从侧面抽走收据。']},
-        {video: 'weatherWithin/page/photo-wall.mp4', poster: 'dalbit/11-four-cuts/Wall.jpg', w: 1920, h: 816,
-          alt: ['Photo strips of different visitors pinned to a red wall.', '红墙上贴着不同访客的四格照片。'], cap: ['Photo booth. A script pinned up 300 prints of AI-generated visitors.', '照相亭。脚本贴出了 300 张由 AI 生成的访客照片。']},
-        {gif: 'dalbit/10-karaoke/microphone.gif', poster: 'dalbit/10-karaoke/microphone.jpg', w: 480, h: 270,
-          alt: ['A handheld microphone catches changing light in a Korean karaoke room.', '练歌房里，手持麦克风映出变化的灯光。'], cap: ['Karaoke. The room lights follow the song.', '练歌房。灯光跟着歌曲变化。']},
-        {video: 'dalbit/14-home/Home.mp4', poster: 'dalbit/14-home/Home.jpg', w: 1920, h: 816, pos: '30% 50%',
-          alt: ['The snowy approach to No. 32 cuts to a warm bedroom and a bedside lamp.', '镜头从通往 32 号住宅的雪路切到温暖的卧室和床头灯。'], cap: ['Home. The porch light matches the bedside lamp.', '家。门廊灯和床头灯是同一种颜色。']}
+        {video: 'weatherWithin/page/photo-booth.mp4', poster: 'weatherWithin/page/photo-booth.jpg', w: 1280, h: 720,
+          alt: ['Haneul turns to the photo booth camera and poses with both fists under her chin.', 'Haneul 转向照相亭的镜头，双拳托着下巴摆好姿势。'], cap: ['Photo booth. Haneul poses for a portrait.', '照相亭。Haneul 摆好姿势拍照。']}
       ]
     }
   ];

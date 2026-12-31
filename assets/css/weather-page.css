@@ -34,6 +34,6 @@
 .ww-wide{grid-column:1/-1}
 .ww-crop img{object-fit:cover;object-position:50% 25%}
 .ww-square img{aspect-ratio:1}
-@media(max-width:1000px){.ww-list-3{grid-template-columns:minmax(0,1fr)}.ww-list-4{grid-template-columns:repeat(2,minmax(0,1fr))}.ww-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.ww-media-3{grid-template-columns:repeat(2,minmax(0,1fr))}.ww-half{grid-template-columns:1fr}}
+@media(max-width:1000px){.ww-list-3{grid-template-columns:minmax(0,1fr)}.ww-list-4{grid-template-columns:repeat(2,minmax(0,1fr))}.ww-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.ww-half{grid-template-columns:1fr}}
 @media(max-width:720px){.ww-metric,.ww-head,.ww-flow,.ww-list,.ww-list-4,.ww-media-2,.ww-media-3{grid-template-columns:minmax(0,1fr)}.ww-flow li::after{display:none}.ww-metric strong{white-space:normal}}
 .ww-block:first-child{padding-top:28px;border-top:1px solid var(--hairline)}
