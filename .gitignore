@@ -6,6 +6,8 @@ _preview/
 
 # raw screen recordings (web versions live in assets/img/<project>)
 assets/video/
+# Local review master. The matching web export is 00-teaser/Teaser.mp4.
+/assets/img/dalbit/00-teaser/Dalbit-After-Rain-Final.mp4
 
 # preview images saved by Claude
 Claude outputs/

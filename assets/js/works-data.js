@@ -4,228 +4,17 @@ window.EXHIBITION_DATA = {
       "slug": "weatherWithin",
       "title": "Weather Within",
       "year": "2026",
-      "statusEn": "Work in Progress",
-      "statusZh": "制作中 · WIP",
-      "roleEn": "Solo Technical Artist · Unreal Engine 5.9 Vertical Slice",
-      "roleZh": "独立技术美术 · Unreal Engine 5.9 垂直切片",
-      "medium": "Solo Project · AI-Integrated UE 5.9 Pipeline · MetaHuman · Maya · Marvelous Designer",
-      "passLabel": "Rain Condensation & Optical Refraction",
-      "finalImg": "assets/img/weatherWithin/cover.png",
-      "windowImg": "assets/img/weatherWithin/cover.png",
+      "roleEn": "Technical Artist · AI Tools & Real-Time Rendering",
+      "roleZh": "技术美术 · AI 工具与实时渲染",
+      "medium": "Solo project · One playable level",
+      "mediumZh": "独立制作 · 单关卡可玩作品",
+      "module": "Dalbit",
       "heroStillOnly": true,
-      "studiesHeadEn": "Character Modeling, Rigging, Animation & Clothing Pipeline",
-      "studiesHeadZh": "角色建模、绑定动画与服装全流程管线",
-      "visionEn": "A solo Unreal Engine 5.9 narrative vertical slice following a night-shift botanical researcher walking home through rain into her glass conservatory and two weather-bound memories. Built solo to demonstrate how AI can be integrated into production to increase efficiency without sacrificing craft: ~85% manual Technical Art (character look-dev, Maya rigging, facial/body animation, layered tailoring, shaders, profiling) paired with ~15% public editor-side AI and automation (Unreal Canvas lighting exploration, Unreal MCP FabToolset & PerfToolset, GaiA/Kimodo locomotion blocking, and UE 5.9 Python scripts — zero runtime AI dependency). Currently presenting the complete character production pipeline, with environment and weather shader chapters added as milestones complete.",
-      "visionZh": "由我独立制作的 Unreal Engine 5.9 叙事垂直切片，讲述夜班植物标本修复师穿过雨夜山坡街道回到玻璃温室，并在两段与天气相连的记忆间穿行的故事。项目在保持手工技术美术精度的前提下，将公开的编辑器侧 AI 工具融入生产管线以提升单人研发效率：约 85% 核心手工 TA 工艺（角色视效、Maya 绑定、面部与肢体动画、层次化服装制作、着色器与性能调优）结合约 15% 编辑器侧 AI 与脚本辅助（Unreal Canvas 氛围打光、Unreal MCP FabToolset/PerfToolset、GaiA/Kimodo 动作阻断与 UE 5.9 Python 自动化，运行时零 AI 依赖）。当前呈现完整角色生产管线，后续将随进度持续扩展场景与天气着色器章节。",
-      "studies": [
-        {
-          "kickerEn": "01 · CHARACTER MODELING · SCULPT & GROOM (METAHUMAN & UE 5.9)",
-          "kickerZh": "01 · 角色建模 · 雕刻与发型（MetaHuman & UE 5.9）",
-          "titleEn": "MetaHuman Sculpting & Hair Groom Look-Dev",
-          "titleZh": "MetaHuman 角色雕刻与头发（Groom）定妆",
-          "artEn": "Haneul begins in MetaHuman with custom facial sculpting, proportion tuning, and a refined close-range strand groom pass. Decoupling Hair from close-range card LOD sync, widening roots to soften part gaps, taming crown speculars, and adding a 3,440-triangle tapered temple underlayer gives the short bob crisp, natural framing against the cheek and neck under dim rainy night lighting.",
-          "artZh": "主角 Haneul 从 MetaHuman 面部雕刻、体态比例调节与近景发丝级 Groom 精修起步：将头发从近距面片 LOD 同步中解耦，加厚发根弱化发缝空隙、压低头顶锐利高光，并在太阳穴两侧补充 3,440 三角面的渐变碎发内衬层，使短发在低照度雨夜光影下自然贴合脸颊与颈侧。",
-          "mechEn": "MetaHuman & UE 5.9 (L_01_Street) · Hair_M_BobMessy (0.0108 cm width, 1.36 root / 0.66 tip, 0.74 shadow) · 3,440-Tri Temple Underlayer (650 cm draw)",
-          "mechZh": "MetaHuman 与 UE 5.9（L_01_Street）· Hair_M_BobMessy（发宽 0.0108 cm / 发根 1.36 / 发梢 0.66 / 阴影密度 0.74）· 3,440 面鬓角碎发内衬",
-          "media": [
-            {
-              "type": "img",
-              "src": "assets/img/weatherWithin/MetaHumanFront_refinedhair.png",
-              "fit": "contain",
-              "capEn": "Front portrait in UE 5.9 (refined hair pass) — fuller roots, softer crown highlight, and tapered temple strands with Hair_M_BobMessy",
-              "capZh": "UE 5.9 实机正面定妆（精修发型版）：发根更饱满、头顶高光更柔和，鬓角渐变碎发自然贴合脸颊"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/weatherWithin/MetaHumanThreeQuarter_refinedhair.png",
-              "fit": "contain",
-              "capEn": "Three-quarter portrait (refined hair pass) showing fine tapered ends framing the cheek and nape",
-              "capZh": "UE 5.9 实机 3/4 侧面定妆（精修发型版）：呈现细碎发梢沿脸颊与后颈的自然收束层次"
-            }
-          ],
-          "layout": "wide-2",
-          "tocEn": "Character · MetaHuman",
-          "tocZh": "角色建模 · MetaHuman",
-          "cats": [
-            "art3d",
-            "render"
-          ]
-        },
-        {
-          "kickerEn": "02 · RIGGING · SKELETON & RETARGETING (MAYA)",
-          "kickerZh": "02 · 绑定 · 骨骼与重定向（Maya）",
-          "titleEn": "MetaHuman Rigging & Retargeting in Maya 2026",
-          "titleZh": "Maya 2026 骨骼绑定调整与重定向",
-          "artEn": "Both the body skeleton and MetaHuman Face DNA are assembled inside Maya 2026 (SK_Researcher_Fitting.fbx and Researcher_PerformanceBR_Hair.ma) for direct control-rig tuning and motion retargeting. Keeping rigging, retargeting, and Python verification scripts in one Maya workspace allows body and facial performances to be refined before exporting back to Unreal Engine 5.9.",
-          "artZh": "将 MetaHuman 身体骨架与 Face DNA 同步导入 Maya 2026（SK_Researcher_Fitting.fbx 与 Researcher_PerformanceBR_Hair.ma），在统一的绑定环境中完成控制器调整、动作重定向与 Python 校验脚本，确保肢体与面部动作在回导 Unreal Engine 5.9 前即达到干净可控的状态。",
-          "mechEn": "MetaHuman Face DNA → Maya 2026 · Body Skeleton & Control Rig Retargeting · PerformanceBR.py Assembly · UE 5.9 Export Pipeline",
-          "mechZh": "MetaHuman Face DNA → Maya 2026 · 身体骨架与控制器重定向 · PerformanceBR.py 场景装配 · UE 5.9 回导管线",
-          "media": [
-            {
-              "type": "img",
-              "src": "assets/img/weatherWithin/MayaBodyRig.png",
-              "fit": "contain",
-              "capEn": "Haneul testing a puddle at frame 350 — X-Ray Joints and control curves showing weight shift and forward reach (facial & secondary joints hidden for clarity)",
-              "capZh": "第 350 帧试探水洼姿态：X-Ray 全身骨骼与控制器曲线清晰呈现重心转移与前探步幅"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/weatherWithin/MayaJointHierarchy.png",
-              "capEn": "Outliner paired with two views of the bus braking gesture at frame 270 — tracing left clavicle to wrist and orientation constraints against the shaded arm",
-              "capZh": "第 270 帧公交刹车姿态：Outliner 骨骼层级、左锁骨至手腕的旋转约束与双视口动作对照"
-            },
-            {
-              "type": "video",
-              "src": "assets/img/weatherWithin/FaceControls.mp4",
-              "poster": "assets/img/weatherWithin/FaceControls.png",
-              "capEn": "Maya 2026 MetaHuman facial control rig driving 14 paired L/R channels",
-              "capZh": "Maya 2026 MetaHuman 面部控制器驱动 14 个左右对称通道"
-            }
-          ],
-          "layout": "wide-3",
-          "tocEn": "Rigging · Maya",
-          "tocZh": "绑定 · Maya",
-          "cats": [
-            "art3d",
-            "tools"
-          ]
-        },
-        {
-          "kickerEn": "03 · FACIAL ANIMATION · PERFORMANCE & DEFORMATION (METAHUMAN & MAYA)",
-          "kickerZh": "03 · 面部动画 · 表情与形变验证（MetaHuman & Maya）",
-          "titleEn": "Porch Light Facial Animation & 11,977-Vertex Deformation",
-          "titleZh": "Porch Light 面部动画与 11,977 顶点形变热力图",
-          "artEn": "For restrained, quiet acting without exaggerated keyframe distortion, the 145-frame Porch Light sequence drives 7 paired L/R channels (14 channels, 116 authored keys). Head-space displacement is measured across all 11,977 LOD 1 head vertices (peaking at 10.85 mm on blink and 4.30 mm on lower-face motion), then verified in Unreal Engine 5.9 across four emotional beats: Observe, Listen, Exhale, and Reach.",
-          "artZh": "为呈现克制细腻的微表情，145 帧的 Porch Light 表演在 Maya 中手调 7 对左右通道（共 14 通道、116 个关键帧），并在头部空间量化全部 11,977 个 LOD 1 头部顶点的形变位移（眨眼峰值 10.85 mm，下半脸峰值 4.30 mm），随后在 Unreal Engine 5.9 中完成 Observe、Listen、Exhale、Reach 四段情绪实机验证。",
-          "mechEn": "PorchLight_FACE (145f, 14 L/R Channels, 116 Keys) · 11,977 LOD 1 Vertex Heatmap (0–11 mm) · UE 5.9 Channel Audit (HeroMotionBA.csv)",
-          "mechZh": "PorchLight_FACE（145 帧、14 通道、116 关键帧）· 11,977 顶点 0–11 mm 形变热力图 · UE 5.9 通道实测验证",
-          "media": [
-            {
-              "type": "video",
-              "src": "assets/img/weatherWithin/Hero_refinedhair.mp4",
-              "poster": "assets/img/weatherWithin/Observe_refinedhair.png",
-              "span": 2,
-              "capEn": "Four real-time Unreal Engine 5.9 facial beats: Observe, Listen, Exhale, and Reach",
-              "capZh": "Unreal Engine 5.9 实时四段面部情绪表演：观察、倾听、呼气与伸手"
-            },
-            {
-              "type": "video",
-              "src": "assets/img/weatherWithin/Face.mp4",
-              "poster": "assets/img/weatherWithin/Face.png",
-              "compact": true,
-              "capEn": "Isolated 0–11 mm head-space deformation heatmap across 11,977 LOD 1 vertices",
-              "capZh": "11,977 个 LOD 1 头部顶点的 0–11 mm 头部空间形变热力图"
-            }
-          ],
-          "layout": "wide-2",
-          "tocEn": "Facial · Maya & UE",
-          "tocZh": "面部动画 · Maya & UE",
-          "cats": [
-            "art3d",
-            "tools"
-          ]
-        },
-        {
-          "kickerEn": "04 · BODY ANIMATION · GESTURES & LOCOMOTION (MAYA & UE 5.9)",
-          "kickerZh": "04 · 动作动画 · 姿态与步态精修（Maya & UE 5.9）",
-          "titleEn": "City Gestures & Walk-to-Run Curve Refinement",
-          "titleZh": "城市肢体姿态库与走跑步态曲线精修",
-          "artEn": "Narrative gestures and locomotion cycles are authored and curve-audited in Maya 2026. Eight three-second city gestures are staged in synchronized front and 3/4 views, while the forward jog clip is curve-edited to reduce upper-arm angular excursion (Left 137.7° → 88.1°, Right 124.3° → 79.5° across 54 samples) so shoulders and sleeves stay clean inside the outer raincoat.",
-          "artZh": "叙事肢体动作与玩法移动均在 Maya 2026 中制作并做曲线审计：8 组 3 秒城市生活姿态采用正面与 3/4 双视角同步校验；前进奔跑动作重调了上臂摆动曲线（54 采样点内左臂由 137.7° 降至 88.1°、右臂由 124.3° 降至 79.5°），确保走跑过渡时肩袖在雨衣内顺滑不穿插。",
-          "mechEn": "Maya 2026 24 fps Gesture Library (8 × 72f) · Forward Jog Curve Revision (−36% Arm Excursion) · UE 5.9 BlendSpace (WW_BS_Idle_Walk_Run)",
-          "mechZh": "Maya 2026 24 fps 姿态库（8 组 × 72 帧）· 奔跑上臂曲线精修（摆幅降低约 36%）· UE 5.9 混合空间",
-          "media": [
-            {
-              "type": "video",
-              "src": "assets/img/weatherWithin/CityGestures.mp4",
-              "poster": "assets/img/weatherWithin/CityGestures.png",
-              "capEn": "Eight city gestures authored in Maya 2026 in synchronized front and 3/4 views",
-              "capZh": "Maya 2026 制作的 8 组城市肢体姿态（正面与 3/4 双视角同步）"
-            },
-            {
-              "type": "video",
-              "src": "assets/img/weatherWithin/Stride.mp4",
-              "poster": "assets/img/weatherWithin/Walk.png",
-              "capEn": "Revised walk-to-run transition inside the translucent rain shell (−36% upper-arm excursion, 130-frame cut)",
-              "capZh": "透明雨衣内的走跑过渡精修效果（上臂摆幅收束约 36%，130 帧实机剪辑）"
-            }
-          ],
-          "layout": "wide-2",
-          "tocEn": "Animation · Maya",
-          "tocZh": "动作动画 · Maya",
-          "cats": [
-            "art3d"
-          ]
-        },
-        {
-          "kickerEn": "05 · CHARACTER CLOTHING · PATTERNS, TAILORING & LOOK-DEV (MARVELOUS DESIGNER & MAYA)",
-          "kickerZh": "05 · 角色服装 · 打版、精修与实机视效（Marvelous Designer & Maya）",
-          "titleEn": "Layered Wardrobe From Pattern Simulation to UE 5.9",
-          "titleZh": "三层服装管线：打版模拟、裁缝结构与 UE 5.9 实时穿搭",
-          "artEn": "Haneul’s three-layer wardrobe (knitwear, wool trench, translucent rain shell) is drafted and draped in Marvelous Designer (24,509 vertices / 48,077 triangles on the trench base), then refined in Maya 2026 with fitted panels, continuous center-back seams (139 shared vertices on the trench, 184 on the clear shell), turned neckline, rolled collar, and a skinned two-loop waist belt. Python clearance audits verify a 1.18 cm minimum bind-pose belt-to-shell gap for clean real-time playback in Unreal Engine 5.9.",
-          "artZh": "Haneul 的三层服装（针织内搭、羊毛风衣、透明雨衣）先在 Marvelous Designer 完成 2D 打版与 3D 悬垂模拟（风衣基础网格 24,509 顶点 / 48,077 三角面），再导入 Maya 2026 精修衣片贴合、贯通后中缝（风衣 139 / 雨衣 184 共享顶点）、翻折领口、卷领与可动双环腰带；通过 Python 净空审计保持绑定态最小 1.18 cm 腰带至雨衣间距，最终在 Unreal Engine 5.9 中呈现透明雨衣叠加羊毛风衣的实时层次。",
-          "mechEn": "Marvelous Designer Patterns (24,509 Verts / 48,077 Tris) → Maya 2026 Tailoring & Skinning → UE 5.9 · Continuous Back Seam (139 / 184 Verts) · 1.18 cm Bind-Pose Clearance",
-          "mechZh": "Marvelous Designer 打版 → Maya 2026 裁缝精修与蒙皮 → UE 5.9 · 贯通后中缝（139 / 184 顶点）· 1.18 cm 绑定态净空",
-          "media": [
-            {
-              "type": "video",
-              "src": "assets/img/weatherWithin/GarmentPipeline_refinedhair.mp4",
-              "poster": "assets/img/weatherWithin/GarmentPipeline_refinedhair.png",
-              "span": 2,
-              "capEn": "Three-stage turntable comparing Marvelous Designer drape, Maya tailored mesh, and Unreal Engine 5.9",
-              "capZh": "三阶段旋转对比：Marvelous Designer 模拟、Maya 精修网格与 Unreal Engine 5.9 实机渲染"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/weatherWithin/MDTrenchPatterns.png",
-              "capEn": "Simulated trench base on the dress form alongside the two body panels and two sleeves, with colored sewing marks matching sleeve caps to armholes",
-              "capZh": "Marvelous Designer 风衣 3D 模拟人台与 2D 裁片分屏，彩色缝合线对应袖山与袖窿结构"
-            },
-            {
-              "type": "video",
-              "src": "assets/img/weatherWithin/TrenchConstruction.mp4",
-              "poster": "assets/img/weatherWithin/TrenchConstruction.png",
-              "capEn": "Underlying rolled collar, neckline turn, and two-loop waist belt geometry in Maya",
-              "capZh": "Maya 中卷领、领口折边与双环腰带底层结构展示"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/weatherWithin/WardrobeFront.png",
-              "capEn": "Front look-dev of Haneul’s three-layer silhouette in Unreal Engine 5.9",
-              "capZh": "Unreal Engine 5.9 中 Haneul 三层服装正面视效"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/weatherWithin/WardrobeBack.png",
-              "capEn": "Back silhouette showing continuous center seam, hood drape, and belted waist",
-              "capZh": "背面轮廓：贯通后中缝、连帽垂坠与束腰结构"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/weatherWithin/Collar_refinedhair.png",
-              "capEn": "Close-up of rolled collar, turned neckline, and shoulder layer clearance",
-              "capZh": "卷领、翻折领口与肩部层次间隙特写"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/weatherWithin/RainDetail.png",
-              "capEn": "Close-up of translucent rain shell specular response over the woven trench and skinned two-loop waist tie (1.18 cm bind-pose clearance)",
-              "capZh": "透明雨衣叠加风衣面料与双环蒙皮腰带特写（保持 1.18 cm 绑定态净空）"
-            }
-          ],
-          "layout": "wide-2",
-          "tocEn": "Clothing · MD & Maya",
-          "tocZh": "角色服装 · MD & Maya",
-          "cats": [
-            "art3d",
-            "render",
-            "tools"
-          ]
-        }
-      ],
-      "instruments": "Unreal Engine 5.9 · MetaHuman · Autodesk Maya 2026 · Marvelous Designer · Python · C++ · Unreal MCP",
-      "docStack": "UE 5.9 · MetaHuman DNA · Maya 2026 · Marvelous Designer · Python · C++ · PerfToolset",
-      "viewdocUrl": "viewdoc/weatherWithin.html"
+      "finalImg": "assets/img/dalbit/00-teaser/Teaser.jpg",
+      "windowImg": "assets/img/dalbit/cover-2026.webp",
+      "visionEn": "Rain turns to snow on a walk home through a Korean neighborhood. I built the street in Unreal Engine 5.9 and wrote the C++ that turns each footfall into a print. For gestures as small as pulling a card away from a reader, I paired an AI assistant with Python tools to trace the animation back to Maya and test the revision in Unreal.",
+      "visionZh": "在韩国街区的回家路上，雨渐渐变成了雪。我用虚幻引擎 5.9 搭建了这条街，用 C++ 让落脚的位置留下一串脚印。小到刷卡后收手的一瞬，我也用 Python 和 AI 助手追溯源动画，再回到引擎里逐帧验证修改。",
+      "docStack": "Unreal Engine 5.9 · Maya 2026 · MetaHuman · Marvelous Designer · C++ · Python · MCP"
     },
     "theFeeding": {
       "slug": "theFeeding",
@@ -633,7 +422,8 @@ window.EXHIBITION_DATA = {
               "src": "assets/img/theFeeding/sb_1.jpg",
               "fit": "contain",
               "capEn": "Scene 02 / Town – Storyteller VO, burning town flashback, and pressing past the ‘禁’ warning gate",
-              "capZh": "前期分镜 Scene 02 / Town：说书人旁白、焚城闪回与越过「禁」字山门"
+              "capZh": "前期分镜 Scene 02 / Town：说书人旁白、焚城闪回与越过「禁」字山门",
+              "focusFor": "stage"
             },
             {
               "type": "img",
@@ -653,175 +443,6 @@ window.EXHIBITION_DATA = {
       ],
       "docStack": "Unreal Engine 5.6 · PCG · Gaea · MetaHuman · Live Link · Marvelous Designer · Sequencer / MRQ",
       "viewdocUrl": "viewdoc/theFeeding.html"
-    },
-    "sdMaterialTool": {
-      "slug": "sdMaterialTool",
-      "title": "AI Tiling Material Generator",
-      "year": "2026",
-      "roleEn": "Tools & Pipeline Technical Artist · Tencent TiMi J3",
-      "roleZh": "工具与管线技术美术 · 腾讯天美 J3",
-      "medium": "Substance Designer Plugin · Python & ONNX",
-      "passLabel": "Tangent-Space Normal Pass",
-      "finalImg": "assets/img/sdMaterialTool/sd_hero.jpg",
-      "studiesHeadEn": "Pipeline Architecture & In-Host Workflow",
-      "studiesHeadZh": "管线架构与宿主内工作流拆解",
-      "visionEn": "Most AI tools pull artists out of their software and hand back flat, un-tileable images with baked shadows. I built an in-host instrument inside Substance 3D Designer so generated surfaces stay seamless, de-lit, and physically editable inside the node graph.",
-      "visionZh": "大多数 AI 工具会把美术从工作软件里拽出去，只吐回一张接缝明显、光影烘死的平图。我把生成直接做进了 Substance 3D Designer 内部，让材质从第一秒起就保持无缝、去光照、且可在节点图里继续雕刻。",
-      "studies": [
-        {
-          "layout": "wide-1",
-          "tocEn": "Workflow · Before & After",
-          "tocZh": "流程 · 前后对比",
-          "kickerEn": "01 · PROBLEM · WORKFLOW BEFORE & AFTER",
-          "kickerZh": "01 · 问题 · 流程前后对比",
-          "titleEn": "From Five Tools to One Panel",
-          "titleZh": "从五个工具到一个面板",
-          "artEn": "The old route to a tileable material ran through a scan, manual cleanup, hand-made PBR maps, seam repair and a re-import, across several tools. The plugin folds that journey into one docked panel: the same brick is generated, tiled, mapped and previewed without leaving Designer.",
-          "artZh": "过去做一套可平铺材质，要经过扫描、手工清理、手做 PBR 贴图、修接缝、再导入，辗转多个工具。插件把这段路程收进一个停靠面板：同一块砖的生成、平铺、出图与预览，全程不离开 Designer。",
-          "mechEn": "Before: Scan → Cleanup → Hand-Made Maps → Seam Fixing → Re-Import · After: Prompt → Tile → 5 PBR Maps → Preview, In-Host",
-          "mechZh": "此前：扫描 → 清理 → 手做贴图 → 修接缝 → 再导入 · 现在：提示词 → 平铺 → 五张 PBR 贴图 → 预览，全在宿主内",
-          "media": [
-            {
-              "type": "image",
-              "src": "assets/img/sdMaterialTool/sd_before.jpg",
-              "capEn": "Before – scan, manual cleanup, hand-made maps and seam fixing across several tools",
-              "capZh": "此前：扫描、手工清理、手做贴图与修接缝，辗转多个工具"
-            },
-            {
-              "type": "image",
-              "src": "assets/img/sdMaterialTool/sd_after.jpg",
-              "capEn": "After – the same brick generated, tiled, mapped and previewed inside Designer",
-              "capZh": "现在：同一块砖在 Designer 内完成生成、平铺、出图与预览"
-            }
-          ],
-          "cats": [
-            "tools"
-          ]
-        },
-        {
-          "layout": "wide-1",
-          "tocEn": "Tools · Pipeline Architecture",
-          "tocZh": "工具 · 管线架构",
-          "kickerEn": "02 · TOOLS · PIPELINE ARCHITECTURE",
-          "kickerZh": "02 · 工具 · 管线架构",
-          "titleEn": "Five Stages, One Docked Panel",
-          "titleZh": "五个阶段，一个停靠面板",
-          "artEn": "Authentication, material seeding, seamless tiling, five-channel PBR extraction and optimization run as five stages in one docked PySide panel, so a material never leaves the application it will be used in.",
-          "artZh": "身份验证、材质种子、无缝平铺、五通道 PBR 提取与优化，五个阶段都在同一个 PySide 停靠面板里完成，材质始终留在它将被使用的软件中。",
-          "mechEn": "Plugin Entry → Model Clients → AI Gateway → Image Models · Local DeepBump via ONNX · QThread Async Requests",
-          "mechZh": "插件入口 → 模型客户端 → AI 网关 → 图像模型 · 本地 DeepBump（ONNX）· QThread 异步请求",
-          "media": [
-            {
-              "type": "image",
-              "src": "assets/img/sdMaterialTool/sd_architecture.jpg",
-              "fit": "contain",
-              "capEn": "Five-stage plugin architecture embedded inside Substance 3D Designer",
-              "capZh": "内嵌于 Substance 3D Designer 的五阶段插件管线架构"
-            }
-          ],
-          "cats": [
-            "tools"
-          ]
-        },
-        {
-          "kickerEn": "03 · TEXTURING · TILING & DE-LIGHTING",
-          "kickerZh": "03 · 贴图 · 无缝与去光",
-          "titleEn": "A Surface That Repeats Without a Seam",
-          "titleZh": "铺开千遍也不露接缝的表面",
-          "artEn": "A generated image only becomes a material once it can repeat across a wall and take new light. The tiling pass regenerates the wrap-around border with AI-assisted edge completion, the panel previews the result already tiled, and a de-lighting pass lifts baked shadows out of the albedo so the engine’s lighting has the last word.",
-          "artZh": "一张生成图要成为材质，得先能在墙面上反复平铺，并重新接受光照。无缝环节用 AI 辅助的边缘补全重绘环绕边界，面板直接以平铺状态预览结果；去光照环节再把烘死的阴影从反照率里抽走，把光影交还给引擎。",
-          "mechEn": "AI-Assisted Edge Completion · Tiled In-Panel Preview · Albedo De-Lighting · Upscaling",
-          "mechZh": "AI 辅助边缘补全 · 面板内平铺预览 · 反照率去光照 · 超分放大",
-          "media": [
-            {
-              "type": "img",
-              "src": "assets/img/sdMaterialTool/sd_tile_ba.jpg",
-              "fit": "contain",
-              "capEn": "Before & after AI-assisted wrap-around edge completion removing visible tile seams",
-              "capZh": "AI 辅助环绕边缘补全前后对比：彻底消除平铺接缝"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/sdMaterialTool/sd_delight_ba.jpg",
-              "fit": "contain",
-              "capEn": "Before & after albedo de-lighting lifting baked directional shadows out of Base Color",
-              "capZh": "反照率去光照前后对比：剥离烘死的方向性阴影"
-            }
-          ],
-          "layout": "compare",
-          "tocEn": "Texture · Tiling & De-Lighting",
-          "tocZh": "贴图处理 · 无缝去光",
-          "cats": [
-            "tools"
-          ]
-        },
-        {
-          "kickerEn": "04 · TEXTURING · PBR MAP SYNTHESIS",
-          "kickerZh": "04 · 贴图 · PBR 五通道合成",
-          "titleEn": "Five Maps, One Pass",
-          "titleZh": "一次生成，五张物理贴图",
-          "artEn": "One pass returns Base Color, Normal, Roughness, Height and Metallic, each with its own post-processing. Surface relief is the map artists judge hardest, so the normal map is inferred on the artist’s own machine with a DeepBump model through ONNX Runtime: no round trip, no quota, and the same result every time.",
-          "artZh": "一次处理即可得到 Base Color、Normal、Roughness、Height 与 Metallic 五张贴图，并按通道分别做后处理。表面起伏是美术最挑剔的一张图，所以法线由 DeepBump 模型经 ONNX Runtime 在本机推理：无需往返云端，不占配额，结果稳定可复现。",
-          "mechEn": "5-Channel PBR Extraction · Per-Map Post-Processing · Local DeepBump Normal Inference (ONNX Runtime)",
-          "mechZh": "五通道 PBR 提取 · 逐通道后处理 · 本地 DeepBump 法线推理（ONNX Runtime）",
-          "media": [
-            {
-              "type": "img",
-              "src": "assets/img/sdMaterialTool/sd_step4_pbr.jpg",
-              "fit": "contain",
-              "capEn": "Five PBR channels (Base Color, Normal, Roughness, Height, Metallic) returned directly to the panel",
-              "capZh": "Base Color、Normal、Roughness、Height、Metallic 五通道贴图直接返回面板"
-            },
-            {
-              "type": "image",
-              "src": "assets/img/sdMaterialTool/sd_step5_opt.jpg",
-              "capEn": "Step 5 optimization pass – calibrating roughness, normal strength, and height range",
-              "capZh": "第五步优化通道——自动校准粗糙度、法线强度与高度动态范围"
-            }
-          ],
-          "layout": "split",
-          "tocEn": "Texture · 5-Channel PBR",
-          "tocZh": "PBR 五通道合成",
-          "cats": [
-            "tools"
-          ]
-        },
-        {
-          "kickerEn": "05 · TOOLS · SUBSTANCE DESIGNER PLUGIN",
-          "kickerZh": "05 · 工具 · Substance Designer 插件",
-          "titleEn": "Docked Beside the Node Graph",
-          "titleZh": "停靠在节点图旁的异步面板",
-          "artEn": "Built in Python and PySide against the Substance Designer API, the panel lands every result as graphs and texture maps inside the artist’s own project. Generation runs on background threads so Designer never freezes, and a gateway routes each request to interchangeable image models, so a new model arrives without changing the interface artists already know.",
-          "artZh": "面板以 Python 与 PySide 基于 Substance Designer API 开发，生成结果直接落进美术当前工程的节点图与贴图里。生成在后台线程运行，Designer 不会卡住；统一网关把请求路由到可替换的图像模型，换模型不必改动美术已经熟悉的界面。",
-          "mechEn": "Python · PySide Docked Panel · Substance 3D Designer API · QThread Workers · Model-Agnostic Gateway · Versioned Material Library",
-          "mechZh": "Python · PySide 停靠面板 · Substance 3D Designer API · QThread 异步任务 · 模型无关网关 · 可版本化材质库",
-          "media": [
-            {
-              "type": "img",
-              "src": "assets/img/sdMaterialTool/sd_in_sd_1.jpg",
-              "fit": "contain",
-              "capEn": "PySide plugin docked natively beside Substance Designer’s node graph and 3D viewport",
-              "capZh": "原生停靠在 Substance Designer 节点图与 3D 视口旁的 PySide 插件面板"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/sdMaterialTool/sd_in_sd_2.jpg",
-              "fit": "contain",
-              "capEn": "Prompt, model-gateway routing, and parameter controls integrated into the artist’s workspace",
-              "capZh": "集成模型网关路由与参数控制的宿主内生成界面"
-            }
-          ],
-          "layout": "wide-2",
-          "tocEn": "Tools · Substance Designer UI",
-          "tocZh": "工具 · SD 插件界面",
-          "cats": [
-            "tools"
-          ]
-        }
-      ],
-      "docStack": "Python · PySide · Substance 3D Designer API · ONNX Runtime · PBR Pipeline",
-      "viewdocUrl": "viewdoc/sdMaterialTool.html",
-      "windowImg": "assets/img/sdMaterialTool/thumbnail.webp"
     },
     "headspace": {
       "slug": "headspace",
@@ -1093,6 +714,13 @@ window.EXHIBITION_DATA = {
     },
     "niceShift": {
       "slug": "niceShift",
+      "externalLinks": [
+        {
+          "labelEn": "Download playable build",
+          "labelZh": "下载试玩版",
+          "url": "https://drive.google.com/file/d/14umHPsLkoDL-8SbJM3VAJa46feqJsXnR/view?usp=sharing"
+        }
+      ],
       "title": "The Nice Shift",
       "year": "2026",
       "roleEn": "Gameplay Engineer, Sound Designer & Tools · USC CTIN 541 (Team of 5)",
@@ -1121,7 +749,7 @@ window.EXHIBITION_DATA = {
       "finalImg": "assets/img/littleWorld/ue_hero.jpg",
       "videoType": "mp4",
       "videoUrl": "assets/img/littleWorld/littleworld_ending_web.mp4",
-      "videoPoster": "assets/img/littleWorld/thumbnail.webp",
+      "videoPoster": "assets/img/littleWorld/cover-2026.webp",
       "videoHasAudio": true,
       "studiesHeadEn": "VR Hands, HLSL Singing Faces, Shared Rigging & VR Lighting",
       "studiesHeadZh": "VR 双手、HLSL 歌唱表情、共享骨架与 VR 暗黑骑乘布光",
@@ -1313,7 +941,8 @@ window.EXHIBITION_DATA = {
               "type": "img",
               "src": "assets/img/littleWorld/ue_fx_water.jpg",
               "capEn": "Niagara canal water & cascade FX study built on lightweight VR-safe shaders",
-              "capZh": "适配 VR 帧预算的 Niagara 运河水流特效研究"
+              "capZh": "适配 VR 帧预算的 Niagara 运河水流特效研究",
+              "focusFor": "vfx"
             },
             {
               "type": "img",
@@ -1395,7 +1024,7 @@ window.EXHIBITION_DATA = {
       ],
       "docStack": "Maya Modeling, Rigging & Animation · Unreal Engine 5.8 VR · Material Instances & Custom HLSL · Niagara VFX",
       "viewdocUrl": "viewdoc/littleWorld.html",
-      "windowImg": "assets/img/littleWorld/thumbnail.webp"
+      "windowImg": "assets/img/littleWorld/cover-2026.webp"
     },
     "rhythmEcho": {
       "slug": "rhythmEcho",
@@ -1539,7 +1168,8 @@ window.EXHIBITION_DATA = {
           "tocEn": "Look-Dev · Folk Relics",
           "tocZh": "视觉开发 · 古乐器道具",
           "cats": [
-            "render"
+            "render",
+            "art3d"
           ]
         },
         {
@@ -1575,7 +1205,7 @@ window.EXHIBITION_DATA = {
       ],
       "docStack": "Unreal Engine 5.6 · Quartz Audio Clock · Lumen Real-Time GI · Reactive Blueprint Systems",
       "viewdocUrl": "viewdoc/rhythmEcho.html",
-      "windowImg": "assets/img/rhythmEcho/thumbnail.webp"
+      "windowImg": "assets/img/rhythmEcho/cover-2026.webp"
     },
     "lastCall": {
       "slug": "lastCall",
@@ -1584,15 +1214,15 @@ window.EXHIBITION_DATA = {
       "roleEn": "2D Artist, Python Balance Modeler & Web Engineer",
       "roleZh": "2D 美术、Python 数值建模与网页开发",
       "medium": "Cooperative Tabletop Card Game · 4 Players · 8 Rounds · Figma & Python",
-      "finalImg": "assets/img/lastCall/thumbnail.webp",
+      "finalImg": "assets/img/lastCall/cover-2026.webp",
       "studiesHeadEn": "Character Design, Card & Board Art, Balance Math & Online Table",
       "studiesHeadZh": "角色设计、卡牌与版图美术、数值推演与线上牌桌",
       "visionEn": "Last Call is a 4-player cooperative action-queue tabletop game (25–30 min, 8 rounds) about running a busy bar for one night: earn $26+ Revenue ($28+ to become famous) while keeping room Pressure below 8 and ensuring no customer ends the night at Intoxication 4. Beyond designing the full 2D illustration system, cards, board, and double-sided backs in Figma, I stepped in with Python mathematical modeling to rebalance the entire numerical economy – and built a serverless web companion (online four-player tables and a mobile round timer) so live tables run timed and silent planning phases seamlessly.",
       "visionZh": "《Last Call》是一款 4 人合作行动队列桌游（8 回合，25–30 分钟）：玩家扮演调酒师、服务员、保安与经理，合力经营一夜喧闹酒吧——既要赚够 $26 营收（$28+ 成为网红名店），又必须将全场压力（Pressure）控制在 8 以下且收官时无人醉酒至 4 级。作为团队美术，我在 Figma 中完成了整套 2D 角色、卡牌、最终版图与双面牌背视觉体系；同时主动用 Python 建立数学模型重写了全盘数值平衡，并上线了无需服务器的网页伴随应用（四人线上牌桌与手机回合计时器）。",
       "externalLinks": [
         {
-          "labelEn": "Play Last Call Online / Launch Table Companion →",
-          "labelZh": "在线试玩 Last Call / 启动桌游伴随计时器 →",
+          "labelEn": "Play online or open the timer",
+          "labelZh": "在线试玩或打开桌游计时器",
           "url": "https://yolanda6iu.github.io/Last-Call-Demo/"
         }
       ],
@@ -2263,13 +1893,15 @@ window.EXHIBITION_DATA = {
               "type": "image",
               "src": "assets/img/noWayOut/ae_ui_map.jpg",
               "capEn": "Interactive multi-floor SCI evacuation map",
-              "capZh": "交互式 SCI 多楼层疏散地图"
+              "capZh": "交互式 SCI 多楼层疏散地图",
+              "focusFor": "design"
             },
             {
               "type": "image",
               "src": "assets/img/noWayOut/ae_ui_evidence.jpg",
               "capEn": "Evidence dossier tracking key items and clues",
-              "capZh": "线索与关键道具追踪档案"
+              "capZh": "线索与关键道具追踪档案",
+              "focusFor": "art2d"
             },
             {
               "type": "image",
@@ -2286,186 +1918,6 @@ window.EXHIBITION_DATA = {
       ],
       "docStack": "Unity 6 URP · Maya Rigging & Animation · Blender AI-Assisted Workflow · Real-Time Lighting & VFX",
       "viewdocUrl": "viewdoc/noWayOut.html"
-    },
-    "psAiToolkit": {
-      "slug": "psAiToolkit",
-      "title": "AI Creative Toolkit for Photoshop",
-      "year": "2026",
-      "roleEn": "Tools & Pipeline Technical Artist · Tencent TiMi J3",
-      "roleZh": "工具与管线技术美术 · 腾讯天美 J3",
-      "medium": "Photoshop Extension · 11 AI Concept Tools",
-      "finalImg": "assets/img/psAiToolkit/thumbnail.webp",
-      "studiesHeadEn": "Eleven Concept Workflows Inside One Photoshop Extension",
-      "studiesHeadZh": "集成于同一 Photoshop 插件内的十一项概念美术工作流",
-      "visionEn": "Concept artists previously bounced between Photoshop, web services, and internal utilities – flattening their layers at every handoff. I unified eleven AI-assisted workflows (generation, instruction editing, inpainting, canvas expansion, segmentation, depth, sky, multi-view, and upscaling) inside one Photoshop extension with editable layer output and centralized updates.",
-      "visionZh": "过去概念美术需要在 Photoshop、网页服务和内部小工具之间来回切换，每次导入导出都会打断图层结构。我将文生图、指令修图、局部重绘、扩图、语义分割、深度图、天空替换、多视角与超分等十一项 AI 能力整合进同一个 Photoshop 插件中，输出可直接编辑的分层结果，并支持团队统一更新。",
-      "studies": [
-        {
-          "layout": "wide-1",
-          "tocEn": "Tools · Layer Writeback Pipeline",
-          "tocZh": "工具 · 无损图层回写管线",
-          "kickerEn": "01 · TOOLS · PIPELINE ARCHITECTURE",
-          "kickerZh": "01 · 工具 · 管线架构",
-          "titleEn": "One Loop Behind Eleven Tools",
-          "titleZh": "十一个工具，同一条回路",
-          "artEn": "Every tool in the 11-module suite shares one clean pipeline: capture the active selection or canvas from Photoshop, run inference asynchronously without freezing the brush, and write results directly back as named non-destructive layers.",
-          "artZh": "11 个工具模块共用一套清晰管线：直接读取当前选区与画布、异步推理不卡顿画笔操作，并将生成结果自动以命名无损图层回写回文档。",
-          "mechEn": "Photoshop UXP Panel → Async Python Inference Service → Named Layer Writeback",
-          "mechZh": "Photoshop UXP 面板 → 异步 Python 推理服务 → 命名图层回写",
-          "media": [
-            {
-              "type": "img",
-              "src": "assets/img/psAiToolkit/ps_pipeline.jpg",
-              "fit": "contain",
-              "capEn": "Unified extension architecture routing 11 concept workflows through one gateway",
-              "capZh": "经由统一服务网关调度 11 项概念工具的插件管线架构"
-            }
-          ],
-          "cats": [
-            "tools"
-          ]
-        },
-        {
-          "kickerEn": "02 · 2D TOOLS · INPAINT & EXPAND",
-          "kickerZh": "02 · 2D 工具 · 重绘与扩图",
-          "titleEn": "Results That Come Back as Layers",
-          "titleZh": "结果以图层的方式回来",
-          "artEn": "Every tool reads the active document, selection, and layer stack directly and writes results back as named, masked layers – so artists never lose brush control or undo history while iterating.",
-          "artZh": "所有工具直接读取当前文档、选区与图层堆栈，并将结果以命名遮罩图层写回画布，让美术在高频迭代中始终保有笔刷控制权与完整撤销历史。",
-          "mechEn": "Photoshop UXP Extension · Selection-Driven Inpaint · Outpaint Expansion · Masked Layer Writeback",
-          "mechZh": "Photoshop UXP 插件 · 选区驱动局部重绘 · 画布智能扩展 · 遮罩图层非破坏写回",
-          "media": [
-            {
-              "type": "img",
-              "src": "assets/img/psAiToolkit/ps_inpaint.jpg",
-              "capEn": "Selection-driven inpainting returning directly as an editable masked layer",
-              "capZh": "基于选区的局部重绘，结果直接以可编辑遮罩图层写回"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/psAiToolkit/ps_expand.jpg",
-              "capEn": "Canvas expansion preserving perspective and ambient lighting continuity",
-              "capZh": "保持透视与环境光一致的画布智能扩展"
-            }
-          ],
-          "layout": "wide-2",
-          "tocEn": "2D Tools · Inpaint & Expand",
-          "tocZh": "2D 工具 · 重绘与扩图",
-          "cats": [
-            "tools"
-          ]
-        },
-        {
-          "layout": "wide-3",
-          "tocEn": "Tools · Style & Analysis",
-          "tocZh": "工具 · 风格迁移与解析",
-          "kickerEn": "03 · 2D TOOLS · STYLE TRANSFER & ANALYSIS",
-          "kickerZh": "03 · 2D 工具 · 风格迁移与解析",
-          "titleEn": "Starting From a Paintover, Not a Blank Canvas",
-          "titleZh": "从草图改起，而不是从白纸开始",
-          "artEn": "Concept artists rarely start from a blank canvas – they iterate on rough paintovers and mood boards. These three tools let artists restyle an existing composition, pull cleaner depth separation for fog painting, and reverse-engineer visual traits right inside Photoshop.",
-          "artZh": "概念美术很少从白纸开始，更多是在草图与氛围板基础上快速推演。这三项工具支持在 Photoshop 内直接对现有构图做风格迁移、提取更细腻的景深雾效蒙版，并一键反推画面视觉关键词。",
-          "mechEn": "Image-to-Image Restyle · Multi-Pass Depth · Visual Trait Analysis · Non-Destructive Named Layers · 11-Tool UXP / Python Plugin",
-          "mechZh": "图生图风格转换 · 多通道深度 · 画面特征分析 · 非破坏性命名图层 · 11 款工具的 UXP / Python 插件",
-          "media": [
-            {
-              "type": "image",
-              "src": "assets/img/psAiToolkit/ps_i2i.jpg",
-              "capEn": "Image-to-image style exploration on an existing layer",
-              "capZh": "基于现有图层的图生图风格探索"
-            },
-            {
-              "type": "image",
-              "src": "assets/img/psAiToolkit/ps_depth_2.jpg",
-              "capEn": "High-contrast depth pass for atmospheric fog painting",
-              "capZh": "用于绘制大气雾效的高对比深度通道"
-            },
-            {
-              "type": "image",
-              "src": "assets/img/psAiToolkit/ps_analysis.jpg",
-              "capEn": "Visual prompt analysis assisting art-direction consistency",
-              "capZh": "辅助统一美术风格的画面语义反推"
-            }
-          ],
-          "cats": [
-            "tools"
-          ]
-        },
-        {
-          "kickerEn": "04 · 2D TOOLS · MASKS & DEPTH PASSES",
-          "kickerZh": "04 · 2D 工具 · 蒙版与深度通道",
-          "titleEn": "Instant Masks & Relighting Passes Beside the Brush",
-          "titleZh": "一键抠像遮罩、深度通道与元素拆层",
-          "artEn": "Concept teams lose hours cutting foreground silhouettes and painting rough depth passes. Bundling semantic segmentation, depth estimation, and element extraction right inside the panel lets artists isolate planes and relight scenes in seconds.",
-          "artZh": "概念团队常在抠前景剪影与手绘深度通道上耗费数小时。把语义分割、深度估计与元素提取直接放进侧边栏，让美术几秒内即可拆分景别与重打光。",
-          "mechEn": "Semantic Segmentation Masks · Monocular Depth Estimation · Foreground Element Extraction",
-          "mechZh": "语义分割遮罩 · 单目深度图提取 · 前景元素拆层",
-          "media": [
-            {
-              "type": "img",
-              "src": "assets/img/psAiToolkit/ps_semantic.jpg",
-              "capEn": "Semantic segmentation generating clean matte masks directly in the layer stack",
-              "capZh": "语义分割在图层堆栈中一键生成干净遮罩"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/psAiToolkit/ps_depth_1.jpg",
-              "capEn": "Depth map extraction for atmospheric fog, focus, and relighting passes",
-              "capZh": "用于空气透视、景深与重打光的深度图提取"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/psAiToolkit/ps_extract.jpg",
-              "capEn": "Clean subject extraction isolated onto a transparent Photoshop layer",
-              "capZh": "自动分离至透明图层的目标主体提取"
-            }
-          ],
-          "layout": "wide-3",
-          "tocEn": "Tools · Masks & Depth Passes",
-          "tocZh": "工具 · 抠图与深度通道",
-          "cats": [
-            "tools"
-          ]
-        },
-        {
-          "kickerEn": "05 · 2D TOOLS · SKY, MULTI-VIEW & UPSCALE",
-          "kickerZh": "05 · 2D 工具 · 换天、多视角与超分",
-          "titleEn": "From Rough Sketch to 3D Handoff",
-          "titleZh": "从草图到 3D 交接",
-          "artEn": "To carry a rough sketch through to 3D handoff and key-art review, the toolkit closes with sky replacement, single-concept multi-view turnaround synthesis, and high-resolution upscaling with in-host progress feedback.",
-          "artZh": "为打通从草图到 3D 交接与关键帧评审的最后一公里，工具箱内置天空替换、单图多视角三视图生成与保细节超分，并全程提供宿主内进度反馈。",
-          "mechEn": "Sky Replacement · Multi-View Turnaround Synthesis · Detail-Preserving Upscaler · Centralized Team Updates",
-          "mechZh": "天空替换 · 多视角参考生成 · 细节保留超分 · 团队集中更新分发",
-          "media": [
-            {
-              "type": "img",
-              "src": "assets/img/psAiToolkit/ps_sky.jpg",
-              "capEn": "One-click sky replacement harmonising horizon light with the concept canvas",
-              "capZh": "一键天空替换并与画面地平线光色自然融合"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/psAiToolkit/ps_multiview.jpg",
-              "capEn": "Multi-view turnaround synthesis from a single concept painting for 3D handoff",
-              "capZh": "从单张概念图生成多视角参考以辅助 3D 建模交接"
-            },
-            {
-              "type": "img",
-              "src": "assets/img/psAiToolkit/ps_upscale.jpg",
-              "capEn": "Detail-preserving key-art upscaling executed directly inside Photoshop",
-              "capZh": "在 Photoshop 内直接执行的细节保留关键帧超分"
-            }
-          ],
-          "layout": "wide-3",
-          "tocEn": "Concept · Sky, Views & Upscale",
-          "tocZh": "概念 · 换天与多视角",
-          "cats": [
-            "tools"
-          ]
-        }
-      ],
-      "docStack": "Photoshop Extension · JavaScript / UXP · Python Service Gateway · Editable Layer Pipeline",
-      "viewdocUrl": "viewdoc/psAiToolkit.html"
     },
     "gravitas": {
       "slug": "gravitas",
@@ -2866,7 +2318,7 @@ window.EXHIBITION_DATA = {
       "roleEn": "Lead Developer, Level Designer & Technical Artist",
       "roleZh": "主程序、关卡设计与技术美术",
       "medium": "3D Platformer · Global Game Jam 2025 (48h) · Unity URP",
-      "finalImg": "assets/img/bubbleFactory/thumbnail.webp",
+      "finalImg": "assets/img/bubbleFactory/cover-2026.webp",
       "studiesHeadEn": "URP Shaders, Gameplay Systems & 48-Hour Design",
       "studiesHeadZh": "URP 着色器、玩法系统与 48 小时设计",
       "visionEn": "A candy-pink 3D platformer built in 48 hours for Global Game Jam 2025 (theme: Bubble). Playing a bubble-gum-loving character crossing a whimsical factory, players chew different gums to float, bounce, and traverse hazards – supported by custom translucent bubble and shimmering gum-lake shaders in Unity URP.",
@@ -3011,8 +2463,8 @@ window.EXHIBITION_DATA = {
       "viewdocUrl": "viewdoc/bubbleFactory.html",
       "externalLinks": [
         {
-          "labelEn": "Play the Demo on itch.io (Windows) →",
-          "labelZh": "在 itch.io 试玩 Demo（Windows）→",
+          "labelEn": "Windows demo on itch.io",
+          "labelZh": "在 itch.io 获取 Windows 试玩版",
           "url": "https://yollienarae.itch.io/bubble-factory"
         }
       ]
@@ -3271,193 +2723,171 @@ window.EXHIBITION_DATA = {
   "STAGE_WORKS": [
     {
       "slug": "weatherWithin",
-      "cats": [
-        "art3d",
-        "render",
-        "tools"
-      ],
       "shape": "wide",
       "name": "Weather Within",
-      "kind": "Character TA, Garments & Vertical Slice · UE 5.9",
+      "kind": "AI Tools, Weather & Lighting · UE 5.9",
+      "kindZh": "AI 工具、天气与灯光 · UE 5.9",
       "year": "2026",
-      "statusEn": "Work in Progress",
-      "statusZh": "制作中 · WIP",
-      "img": "assets/img/weatherWithin/cover.png"
+      "img": "assets/img/dalbit/cover-2026.webp",
+      "focus": {
+        "tools": "01-ai-workflow",
+        "render": "04-lighting",
+        "vfx": "02-snow",
+        "art3d": "12-face"
+      }
     },
     {
       "slug": "theFeeding",
-      "cats": [
-        "render",
-        "art3d",
-        "stage"
-      ],
       "shape": "wide",
       "name": "The Feeding",
       "kind": "Solo Short Film · Gaea, PCG & Look-Dev",
       "year": "2025",
-      "img": "assets/img/theFeeding/yt_cover.jpg"
-    },
-    {
-      "slug": "sdMaterialTool",
-      "cats": [
-        "tools"
-      ],
-      "shape": "landscape",
-      "name": "AI Tiling Material Generator",
-      "kind": "Substance Designer AI Plugin · ONNX · Tencent",
-      "year": "2026",
-      "img": "assets/img/sdMaterialTool/thumbnail.webp"
+      "img": "assets/img/theFeeding/yt_cover.jpg",
+      "focus": {
+        "render": "sec-study-0",
+        "art3d": "sec-study-3",
+        "stage": "sec-study-6"
+      }
     },
     {
       "slug": "headspace",
-      "cats": [
-        "tools",
-        "render",
-        "vfx",
-        "art3d"
-      ],
       "shape": "landscape",
       "name": "Headspace",
       "kind": "Substrate, Houdini, Video Mocap & Tools · UE 5.8",
       "year": "2026",
       "statusEn": "Work in Progress",
       "statusZh": "制作中 · WIP",
-      "img": "assets/img/headspace/hs_hero_duet.jpg"
+      "img": "assets/img/headspace/hs_hero_duet.jpg",
+      "focus": {
+        "tools": "sec-study-2",
+        "render": "sec-study-1",
+        "vfx": "sec-study-0",
+        "art3d": "sec-study-4"
+      }
     },
     {
       "slug": "niceShift",
-      "cats": [
-        "tools",
-        "design",
-        "stage"
-      ],
       "shape": "landscape",
       "name": "The Nice Shift",
       "kind": "Horror Game · Engineering, 3D Audio & Tools · Unity 6",
       "year": "2026",
-      "img": "assets/img/niceShift/thumbnail.webp"
+      "img": "assets/img/niceShift/thumbnail.webp",
+      "focus": {
+        "tools": "ns-tools",
+        "design": "ns-play",
+        "stage": "ns-sound"
+      }
     },
     {
       "slug": "littleWorld",
-      "cats": [
-        "tools",
-        "render",
-        "vfx",
-        "art3d"
-      ],
       "shape": "landscape",
       "name": "Little World",
       "kind": "VR Shared Rig, Maya Hands & Look-Dev · UE 5.8",
       "year": "2026",
-      "img": "assets/img/littleWorld/thumbnail.webp"
+      "img": "assets/img/littleWorld/cover-2026.webp",
+      "focus": {
+        "tools": "sec-study-5",
+        "render": "sec-study-3",
+        "vfx": "sec-study-3",
+        "art3d": "sec-study-2"
+      }
     },
     {
       "slug": "rhythmEcho",
-      "cats": [
-        "render",
-        "art3d"
-      ],
       "shape": "wide",
       "name": "Rhythm: Echo of the Disciple",
       "kind": "Audio-Reactive Lumen Lighting · UE 5.6 Quartz",
       "year": "2025",
-      "img": "assets/img/rhythmEcho/thumbnail.webp"
+      "img": "assets/img/rhythmEcho/cover-2026.webp",
+      "focus": {
+        "render": "sec-study-0",
+        "art3d": "sec-study-2"
+      }
     },
     {
       "slug": "lastCall",
-      "cats": [
-        "art2d",
-        "design"
-      ],
       "shape": "landscape",
       "name": "Last Call",
       "kind": "2D Tabletop Art, Python Balance Math & Online Table",
       "year": "2026",
-      "img": "assets/img/lastCall/thumbnail.webp"
-    },
-    {
-      "slug": "psAiToolkit",
-      "cats": [
-        "tools"
-      ],
-      "shape": "landscape",
-      "name": "AI Creative Toolkit",
-      "kind": "Photoshop 2D AI Extension · 11 Tools · Tencent",
-      "year": "2026",
-      "img": "assets/img/psAiToolkit/thumbnail.webp"
+      "img": "assets/img/lastCall/cover-2026.webp",
+      "focus": {
+        "art2d": "sec-study-0",
+        "design": "sec-study-4"
+      }
     },
     {
       "slug": "noWayOut",
-      "cats": [
-        "render",
-        "vfx",
-        "art3d",
-        "art2d",
-        "design"
-      ],
       "shape": "landscape",
       "name": "No Way Out",
       "kind": "Campus Escape · Lighting, Fire VFX & Maya · Unity 6",
       "year": "2026",
-      "img": "assets/img/noWayOut/thumbnail.webp"
+      "img": "assets/img/noWayOut/thumbnail.webp",
+      "focus": {
+        "render": "sec-study-0",
+        "vfx": "sec-inspector",
+        "art3d": "sec-study-2",
+        "art2d": "sec-study-8",
+        "design": "sec-study-8"
+      }
     },
     {
       "slug": "siamBu",
-      "cats": [
-        "stage"
-      ],
       "shape": "landscape",
       "name": "SIAMBU",
       "kind": "Short Documentary · Director & Co-Editor · NUS",
       "year": "2024",
-      "img": "assets/img/siamBu/cover.jpg"
+      "img": "assets/img/siamBu/cover.jpg",
+      "focus": {
+        "stage": "sec-storyboard"
+      }
     },
     {
       "slug": "theVillage",
-      "cats": [
-        "stage"
-      ],
       "shape": "portrait",
       "name": "The Village",
       "kind": "Costume & Makeup Direction · 51-Cast Theatre",
       "year": "2025",
-      "img": "assets/img/theVillage/cover.jpg"
+      "img": "assets/img/theVillage/cover.jpg",
+      "focus": {
+        "stage": "sec-study-1"
+      }
     },
     {
       "slug": "gravitas",
-      "cats": [
-        "stage"
-      ],
       "shape": "landscape",
       "name": "Gravitas",
       "kind": "Original Score, SFX & Narrative · Unity",
       "year": "2024",
-      "img": "assets/img/gravitas/cover.jpg"
+      "img": "assets/img/gravitas/cover.jpg",
+      "focus": {
+        "stage": "sec-audio"
+      }
     },
     {
       "slug": "riverOfForgetting",
-      "cats": [
-        "render",
-        "art3d",
-        "design"
-      ],
       "shape": "landscape",
       "name": "River of Forgetting",
       "kind": "Solo Underworld Narrative · Unity",
       "year": "2024",
-      "img": "assets/img/riverOfForgetting/thumbnail.webp"
+      "img": "assets/img/riverOfForgetting/cover-2026.webp",
+      "focus": {
+        "render": "sec-study-1",
+        "art3d": "sec-study-0",
+        "design": "sec-study-2"
+      }
     },
     {
       "slug": "bubbleFactory",
-      "cats": [
-        "render",
-        "design"
-      ],
       "shape": "landscape",
       "name": "Bubble Factory",
       "kind": "3D Platformer & URP Shaders · GGJ 48h",
       "year": "2025",
-      "img": "assets/img/bubbleFactory/thumbnail.webp"
+      "img": "assets/img/bubbleFactory/cover-2026.webp",
+      "focus": {
+        "render": "sec-study-0",
+        "design": "sec-study-4"
+      }
     }
   ]
 };

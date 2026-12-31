@@ -16,9 +16,8 @@
       toySub: "Real-time GLSL studies behind my worlds – adjust PBR and subsurface parameters on Jade, Porcelain, and Brushed Steel, or interact directly with mountain mist, a rain-ringed koi pond, iridescent soap film, and a burning ink scroll.",
       toyFiveTitle: "Four Interactive GLSL Studies",
       toyFiveKicker: "REAL-TIME FRAGMENT SHADERS · CLICK · DRAG · FULLSCREEN",
-      capWeather: "A rainy night walk home in Unreal 5.9 – MetaHuman look-dev, Marvelous Designer to Maya garment tailoring, facial deformation, and four shifting weather spaces.",
+      capWeather: "I built a rainy night in Unreal and used AI-assisted tools to catch small breaks in motion, from a slipping wrist to a sudden elbow jump.",
       capFeeding: "A mountain village held in damp fog and ritual firelight – procedural terrain and foliage shaped like a brush for atmosphere.",
-      capSd: "Seamless PBR synthesis living directly inside Substance Designer – where a material stays physical, tactile, and editable.",
       capHeadspace: "Fragile memory translated into physical fracture, tear-path shaders, and production tools in Unreal 5.8.",
       capLittle: "Twenty-three singing porcelain dolls sharing one skeletal soul across an eerie VR dark ride.",
       capRhythm: "Dusk shrines that breathe with every drum strike – sound bending sky color and bounce light in real time.",
@@ -39,9 +38,8 @@
       toySub: "实时 GLSL 材质与光学练习——在下方调节青玉、白瓷与拉丝钢的 PBR 和次表面参数，或直接上手交互山雾、锦鲤池雨、虹彩肥皂泡与焚画。",
       toyFiveTitle: "四款实时 GLSL 光学互动作品",
       toyFiveKicker: "实时片元着色器 · 点击与拖拽 · 调参 · 支持全屏",
-      capWeather: "Unreal 5.9 雨夜归途垂直切片——涵盖 MetaHuman 角色视效、Marvelous Designer 至 Maya 层次化服装管线、面部形变与四重天气空间。",
+      capWeather: "我在虚幻引擎中搭建了雨雪交替的街区，用 AI 辅助开发动作检查工具，找出手腕角度正常时仍会出现的手肘跳动。",
       capFeeding: "被祭火与山雾托起的村落——把程序化地形与植被当作营造氛围的画笔。",
-      capSd: "生长在 Substance Designer 里的无缝 PBR 材质生成，让材质始终保持物理质感与可编辑性。",
       capHeadspace: "将脆弱记忆转译为 Unreal 5.8 实时破碎、泪痕着色器与十四人团队工具链。",
       capLittle: "二十三个瓷偶共享同一套骨骼灵魂的暗黑 VR 游船体验。",
       capRhythm: "随鼓点呼吸的暮色神龛，声音实时牵动天光与漫反射。",
@@ -349,42 +347,6 @@
     }
   `;
 
-  const FRAG_SD = COMMON_GLSL + `
-    void main() {
-      vec2 uv = v_uv;
-      vec2 cuv = coverUV(uv, u_res, u_imgRes);
-      vec3 c0 = texture2D(u_texFinal, cuv).rgb;
-      vec2 g = sobelGrad(u_texFinal, cuv, u_res);
-      g *= smoothstep(0.17, 0.24, cuv.y);                       // title strip stays a flat, plain normal
-      vec3 n = normalize(vec3(-g.x * 2.8, -g.y * 2.8, 1.0));
-
-      vec3 l = normalize(vec3(u_mouse.x, u_mouse.y, 0.42) - vec3(uv, 0.0));
-      vec3 h = normalize(l + vec3(0.0, 0.0, 1.0));
-      float diff = max(dot(n, l), 0.0);
-      float spec = pow(max(dot(n, h), 0.0), 48.0);
-
-      vec3 tinted = mix(c0, c0 * u_tint * 1.32, length(u_tint - vec3(1.0)) > 0.01 ? 0.56 : 0.0);
-      vec3 lit = tinted * (0.86 + 0.24 * diff) + vec3(1.0, 0.98, 0.95) * spec * 0.38;
-      vec3 fin = mix(tinted, lit, u_hover * 0.72);
-
-      vec3 normalCol = n * 0.5 + 0.5;
-      vec2 tileGrid = abs(fract(uv * 8.0) - 0.5);
-      float gLine = smoothstep(0.482, 0.5, max(tileGrid.x, tileGrid.y));
-      vec3 und = mix(normalCol, vec3(1.0), gLine * 0.26);
-
-      float aspect = u_res.x / max(u_res.y, 1.0);
-      float d = length((uv - vec2(u_dragX, u_dragY)) * vec2(aspect, 1.0));
-      float lensR = mix(0.0, 0.27, u_reveal);
-      float inside = smoothstep(lensR + 0.008, lensR - 0.008, d);
-      if (u_dragX < 0.01 && u_reveal > 0.5) inside = u_reveal;
-
-      vec3 col = mix(fin, und, inside);
-      float ring = smoothstep(0.0045, 0.0, abs(d - lensR)) * step(0.05, u_reveal) * step(0.01, u_dragX);
-      col = mix(col, vec3(1.0), ring * 0.9);
-      gl_FragColor = vec4(col, 1.0);
-    }
-  `;
-
   const FRAG_HEADSPACE = COMMON_GLSL + `
     /* Hover = the memory tears where you touch it. The frame rips along a ragged seam through the cursor,
        both halves curl away, and behind it the same moment hangs as cold shards of broken glass. */
@@ -463,6 +425,7 @@
       float slack = max(0.0, 0.5 * (1.0 - (u_imgRes.x / max(u_imgRes.y, 1.0)) / aspect));   // how much the frame crops top and bottom
       cuv.y = clamp(cuv.y - slack * 0.85, 0.002, 0.998);                                  // slide the picture down: keep the title, crop the floor
       vec3 fin = texture2D(u_texFinal, cuv).rgb;
+      fin = mix(vec3(dot(fin, vec3(0.213, 0.715, 0.072))), fin, 1.23);
       fin += vec3(0.95, 0.96, 1.0) * exp(-length(uv - u_mouse) * 3.8) * (0.10 * u_hover);
 
       vec2  p  = vec2(uv.x * aspect, uv.y);
@@ -634,8 +597,11 @@
       float rainClear = smoothstep(wipeR * 0.95, wipeR * 0.38, dist) * active;
 
       /* Rain intensity: living beads at rest, richer outside cursor on hover, wiped clean inside cursor */
-      float titleGuard = mix(smoothstep(0.18, 0.55, uv.x), 1.0, active);
-      float rainAmt = mix(0.42 * titleGuard, 1.0, active) * (1.0 - rainClear);
+      // Work in cover coordinates so the type and profile stay clear on a cropped phone screen.
+      vec2 titleD = abs(cuv - vec2(0.276, 0.48));
+      float title = 1.0 - smoothstep(0.0, 0.062, max(titleD.x - 0.157, titleD.y - 0.138));
+      float face = 1.0 - smoothstep(0.65, 1.25, length((cuv - vec2(0.749, 0.50)) / vec2(0.091, 0.18)));
+      float rainAmt = mix(0.42, 1.0, active) * (1.0 - rainClear) * (1.0 - max(title, 0.65 * face));
       vec2 rUV = vec2(uv.x * aspect, uv.y);
 
       /* Analytical 2-tap heightfield gradient for true convex-lens droplet normals */
@@ -657,7 +623,7 @@
 
       /* Nocturnal condensation mist on hover, cleared by cursor hand-wipe AND falling raindrop trails */
       float clearMask = clamp(max(wipe, max(wakeMask * 0.88, dropMask)), 0.0, 1.0);
-      float mist = (1.0 - clearMask) * active;
+      float mist = (1.0 - clearMask) * active * (1.0 - max(0.88 * title, 0.58 * face));
 
       vec3 col = sharpRefr;
       if (mist > 0.005) {
@@ -699,11 +665,14 @@
   const SHADER_MAP = {
     weatherWithin: FRAG_WEATHER,
     theFeeding: FRAG_FEEDING,
-    sdMaterialTool: FRAG_SD,
     headspace: FRAG_HEADSPACE,
     littleWorld: FRAG_LITTLE,
     rhythmEcho: FRAG_RHYTHM
   };
+
+  if (STANDALONE_SLUG && window.EXHIBITION_DATA.projectShader) {
+    SHADER_MAP[STANDALONE_SLUG] = COMMON_GLSL + window.EXHIBITION_DATA.projectShader;
+  }
 
   const TINT_PRESETS = {
     natural: { rgb: [1.0, 1.0, 1.0], label: "Natural" },
@@ -853,16 +822,49 @@
     }
   }, { passive: true });
 
-  /* Opened from "All" or a highlight: start at the top. Opened from a skill filter: ?focus=<skill>
-     jumps to the first section tagged with that skill and marks the related entries in Contents. */
+  // Each listed work chooses a specific destination for each filter. Related chapters
+  // can still be marked in Contents without taking priority over the chosen example.
+  const listed = new Map(STAGE_WORKS.map(item => [item.slug, item]));
   function goToProject(slug, focus) {
-    if (!slug || !PROJECTS[slug]) return;
+    if (!listed.has(slug)) return;
     haltMedia();
-    const q = focus && focus !== 'all' ? `?focus=${encodeURIComponent(focus)}` : '';
+    const q = Object.hasOwn(listed.get(slug).focus, focus) ? `?focus=${encodeURIComponent(focus)}` : '';
     window.location.href = (STANDALONE_SLUG ? '' : 'projects/') + `${slug}.html${q}`;
   }
   const FOCUS = new URLSearchParams(window.location.search).get('focus');
-  let focusJumped = false;
+  let cancelLanding = () => {};
+  let stopTrackingContents = () => {};
+
+  function landOnExample(section, detail) {
+    // A lazy image, video or font above the selected chapter may change its position.
+    // Stop aligning immediately when the reader takes over.
+    const controller = new AbortController();
+    const align = () => {
+      if (controller.signal.aborted || !section.isConnected) return;
+      const top = Math.ceil(document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0) + 16;
+      const target = detail && detail.getBoundingClientRect().top - section.getBoundingClientRect().top > innerHeight * .48
+        ? detail : section;
+      const delta = target.getBoundingClientRect().top - top;
+      if (Math.abs(delta) > 1) window.scrollBy({top: delta, behavior: 'instant'});
+    };
+    const resize = new ResizeObserver(align);
+    const stop = () => {
+      controller.abort();
+      resize.disconnect();
+      clearTimeout(timer);
+    };
+    const timer = setTimeout(stop, 8000);
+    cancelLanding = stop;
+    for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      window.addEventListener(event, stop, {passive: true, signal: controller.signal});
+    }
+    for (const event of ['load', 'loadedmetadata']) {
+      document.addEventListener(event, align, {capture: true, signal: controller.signal});
+    }
+    resize.observe(document.getElementById('project-container'));
+    requestAnimationFrame(align);
+    document.fonts?.ready.then(align);
+  }
 
   Object.keys(windowStates).forEach(slug => {
     const st = windowStates[slug];
@@ -920,7 +922,7 @@
 
   function filteredWorks() {
     if (stageFilter === 'all') return STAGE_WORKS;
-    return STAGE_WORKS.filter(w => Array.isArray(w.cats) ? w.cats.includes(stageFilter) : w.cat === stageFilter);
+    return STAGE_WORKS.filter(w => Object.hasOwn(w.focus, stageFilter));
   }
 
   function updateStagePlacard(idx) {
@@ -934,7 +936,7 @@
     const bg = document.getElementById('stage-bg-img');
     const statusTxt = item.statusEn ? (lang === 'zh' ? (item.statusZh || item.statusEn) : item.statusEn) : '';
     if (t) t.innerHTML = statusTxt ? `${item.name} <span class="wip-badge placard-wip">${statusTxt}</span>` : item.name;
-    if (s) s.textContent = `${item.kind} · ${item.year}`;
+    if (s) s.textContent = `${lang === 'zh' && item.kindZh || item.kind} · ${item.year}`;
     if (c) c.textContent = `${String(stageIdx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
     if (bg) {
       if (item.img) {
@@ -954,7 +956,7 @@
     }
   }
 
-  function renderStageRoom() {
+  function renderStageRoom(selectedSlug) {
     const track = document.getElementById('stage-track');
     if (!track) return;
     const list = filteredWorks();
@@ -981,10 +983,9 @@
       if (img.complete) fit(); else img.addEventListener('load', fit, { once: true });
     });
 
-    stageIdx = 0;
-    stagePos = 0;
-    stageTargetPos = 0;
-    updateStagePlacard(0);
+    stageIdx = Math.max(0, list.findIndex(item => item.slug === selectedSlug));
+    stagePos = stageTargetPos = stageIdx;
+    updateStagePlacard(stageIdx);
   }
 
   const stageViewport = document.getElementById('stage-viewport');
@@ -1086,6 +1087,7 @@
         document.querySelectorAll('.stage-filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         stageFilter = btn.dataset.cat;
+        history.replaceState(null, '', stageFilter === 'all' ? '#work' : '#work?focus=' + stageFilter);
         renderStageRoom();
       });
     });
@@ -1188,7 +1190,7 @@
       gl.uniform1f(st.locs.u_dragX, st.dragX);
       gl.uniform1f(st.locs.u_dragY, st.dragY);
       gl.uniform1f(st.locs.u_hover, st.hover);
-      gl.uniform3fv(st.locs.u_tint, slug === 'sdMaterialTool' ? activeTint : [1.0, 1.0, 1.0]);
+      gl.uniform3fv(st.locs.u_tint, window.EXHIBITION_DATA.projectShader ? activeTint : [1.0, 1.0, 1.0]);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
 
@@ -1240,7 +1242,11 @@
     if (STANDALONE_SLUG) {
       haltMedia();
       if (route === 'home') window.location.href = '../index.html';
-      else if (route === 'work') window.location.href = '../index.html#work';
+      else if (route === 'work') {
+        const fromFilter = Object.hasOwn(listed.get(STANDALONE_SLUG)?.focus || {}, FOCUS);
+        const state = fromFilter ? '?' + new URLSearchParams({focus: FOCUS, project: STANDALONE_SLUG}) : '';
+        window.location.href = '../index.html#work' + state;
+      }
       else if (route === 'about') window.location.href = '../index.html#about';
       else if (route === 'resume') window.location.href = '../index.html#resume';
       else if (route === 'project' && slug) window.location.href = `${slug}.html`;
@@ -1261,8 +1267,12 @@
       if (pushHash) history.replaceState(null, '', '#/');
     } else if (route === 'work') {
       document.getElementById('view-work').classList.add('active');
-      renderStageRoom();
-      if (pushHash) history.replaceState(null, '', '#/work');
+      if (pushHash) history.replaceState(null, '', '#work');
+      const params = new URLSearchParams(location.hash.split('?')[1]);
+      const requested = params.get('focus');
+      stageFilter = STAGE_WORKS.some(w => Object.hasOwn(w.focus, requested)) ? requested : 'all';
+      document.querySelectorAll('.stage-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === stageFilter));
+      renderStageRoom(params.get('project'));
     } else if (route === 'project' && slug && PROJECTS[slug]) {
       goToProject(slug);
       return;
@@ -1284,7 +1294,7 @@
     }
     const h = (location.hash || '#/').replace(/^#\/?/, '');
     if (!h) return showView('home', null, false);
-    if (h === 'work') return showView('work', null, false);
+    if (h === 'work' || h.startsWith('work?')) return showView('work', null, false);
     if (h === 'about') return showView('about', null, false);
     if (h === 'resume') return showView('resume', null, false);
     if (h.startsWith('work/')) {
@@ -1323,7 +1333,9 @@
     const container = document.getElementById('project-container');
     if (!p || !container) return;
 
-    const slugs = Object.keys(PROJECTS);
+    cancelLanding();
+    stopTrackingContents();
+    const slugs = Object.keys(PROJECTS).filter(id => listed.has(id));
     const nextSlug = slugs[(slugs.indexOf(slug) + 1) % slugs.length];
     const nextProj = PROJECTS[nextSlug];
 
@@ -1332,10 +1344,12 @@
     const hasShader = Boolean(SHADER_MAP[slug]);
     const idea = lang === 'zh' ? p.visionZh : p.visionEn;
     const role = lang === 'zh' ? p.roleZh : p.roleEn;
-    const backTarget = hasShader ? 'home' : 'work';
+    const destinations = listed.get(slug)?.focus || {};
+    const focusCat = Object.hasOwn(destinations, FOCUS) ? FOCUS : null;
+    const backTarget = hasShader && !focusCat ? 'home' : 'work';
     const backLbl = lang === 'zh'
-      ? (hasShader ? '← 返回精选' : '← 返回更多作品')
-      : (hasShader ? '← Back to highlights' : '← Back to more works');
+      ? (backTarget === 'home' ? '← 返回精选' : '← 返回更多作品')
+      : (backTarget === 'home' ? '← Back to highlights' : '← Back to more works');
     const ideaLbl = lang === 'zh' ? '体验目标与创作意图' : 'The Vision';
     const instLbl = lang === 'zh' ? '媒介与管线' : 'Instruments';
     const nextLbl = lang === 'zh' ? `下一件作品：${nextProj.title} →` : `Next piece: ${nextProj.title} →`;
@@ -1371,11 +1385,11 @@
       `;
     }
 
-    const extLinksHtml = (p.externalLinks && p.externalLinks.length) ? `
-      <div class="ext-links-row">
-        ${p.externalLinks.map(lk => `<a class="ext-link-pill" href="${lk.url}" target="_blank" rel="noopener">${lang === 'zh' ? lk.labelZh : lk.labelEn}</a>`).join('')}
-      </div>
-    ` : '';
+    const actionRole = role.split(' · ').join('<span class="role-break"> · </span>');
+    const projectActions = (p.externalLinks || []).map(link => `
+      <a class="proj-build" href="${link.url}" target="_blank" rel="noopener noreferrer">
+        ${lang === 'zh' ? link.labelZh : link.labelEn} <span aria-hidden="true">↗</span>
+      </a>`).join('');
 
     let audioHtml = '';
     if (p.audioShowcase) {
@@ -1533,7 +1547,8 @@
 
     /* Bespoke Craft Studies – tailored per-section layout grammar (wide-3, wide-2, wide-1, compare, split, split-rev) */
     const renderMediaItem = (item, st) => {
-      const spanCls = (item.span === 2 ? ' is-span-2' : '') + (item.compact ? ' is-compact' : '');
+      const spanCls = (item.span === 2 ? ' is-span-2' : '') + (item.compact ? ' is-compact' : '')
+        + (focusCat && item.focusFor === focusCat ? ' is-focus-example' : '');
       if (item.type === 'video') {
         const cap = lang === 'zh' ? (item.capZh || '') : (item.capEn || '');
         return `<div class="study-media${spanCls}"><video src="${asset(item.src)}" ${item.poster ? `poster="${asset(item.poster)}"` : ''}${mediaStyle(item)} autoplay muted loop playsinline></video>${cap ? `<div class="study-media-cap">${cap}</div>` : ''}</div>`;
@@ -1621,7 +1636,6 @@
       });
     }
 
-    const focusCat = FOCUS && tocItems.some(it => (it.cats || []).includes(FOCUS)) ? FOCUS : null;
     const isRelated = it => Boolean(focusCat) && (it.cats || []).includes(focusCat);
     const focusLabel = focusCat ? (I18N[lang]['f' + focusCat.charAt(0).toUpperCase() + focusCat.slice(1)] || focusCat) : '';
     const useToc = tocItems.length >= 2;
@@ -1637,7 +1651,6 @@
           <div class="ed-label">${ideaLbl}</div>
           <div class="ed-prose">${idea}</div>
         </div>
-        ${extLinksHtml}
       </section>
       ${wrappedAudio}
       ${wrappedLayer}
@@ -1674,12 +1687,14 @@
     const projStatus = p.statusEn ? (lang === 'zh' ? (p.statusZh || p.statusEn) : p.statusEn) : '';
     container.innerHTML = `
       <button class="back-btn" id="proj-back" type="button">${backLbl}</button>
-      <div class="proj-header">
+      <div class="proj-header${projectActions ? ' has-actions' : ''}">
         <div class="proj-title-wrap">
           <h1 class="proj-title">${p.title}</h1>
           ${projStatus ? `<span class="wip-badge">${projStatus}</span>` : ''}
         </div>
-        <div class="proj-meta-quiet">${role}<br>${p.medium} · ${p.year}</div>
+        <div class="proj-meta-quiet">
+          ${projectActions ? `<div class="proj-role">${actionRole}</div><div class="proj-actions">${projectActions}</div>` : `${role}<br>${lang === 'zh' && p.mediumZh || p.medium} · ${p.year}`}
+        </div>
       </div>
       ${heroStageHtml}
       ${useToc ? `<div class="proj-shell">${tocSidebarHtml}<div class="proj-body-col">${bodyContentHtml}</div></div>` : bodyContentHtml}
@@ -1693,13 +1708,12 @@
       window[p.module].mount(document.getElementById('proj-module-root'), lang);
     }
 
-    /* Arrived from a skill filter: land on the first section that shows that skill */
-    if (focusCat && !focusJumped) {
-      focusJumped = true;
-      const first = tocItems.find(isRelated);
-      const jump = () => { const el = first && document.getElementById(first.id); if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' }); };
-      requestAnimationFrame(jump);
-      window.addEventListener('load', jump, { once: true });      // again once media has sized the page
+    if (focusCat && !location.hash) {
+      const section = document.getElementById(destinations[focusCat]);
+      if (section) {
+        const detail = section.querySelector('.is-focus-example');
+        landOnExample(section, detail);
+      }
     }
 
     /* Sticky TOC smooth scroll + active highlight */
@@ -1709,24 +1723,39 @@
         a.addEventListener('click', (e) => {
           e.preventDefault();
           const target = document.getElementById(a.dataset.tocTarget);
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          tocLinks.forEach(l => l.classList.toggle('active', l === a));
+          if (target) target.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
         });
       });
-      if ('IntersectionObserver' in window) {
-        const obs = new IntersectionObserver((entries) => {
-          entries.forEach(ent => {
-            if (ent.isIntersecting) {
-              const id = ent.target.id;
-              tocLinks.forEach(l => l.classList.toggle('active', l.dataset.tocTarget === id));
-            }
-          });
-        }, { rootMargin: '-22% 0px -65% 0px', threshold: 0 });
-        tocItems.forEach(it => {
-          const el = document.getElementById(it.id);
-          if (el) obs.observe(el);
+      // Multiple chapters can be visible. Track the last heading past the reading
+      // line rather than the order in which sections entered the viewport.
+      const chapters = tocItems.map(it => document.getElementById(it.id)).filter(Boolean);
+      const menu = container.querySelector('.db-jump');
+      let frame = 0, current;
+      const markChapter = () => {
+        frame = 0;
+        const line = Math.max(145, innerHeight * .2);
+        const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+        const active = atEnd ? chapters.at(-1) : chapters.findLast(el => el.getBoundingClientRect().top <= line) || chapters[0];
+        if (!active || active === current) return;
+        current = active;
+        tocLinks.forEach(link => {
+          const selected = link.dataset.tocTarget === current.id;
+          link.classList.toggle('active', selected);
+          if (selected) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
         });
-      }
+        if (menu) menu.value = current.id;
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(markChapter); };
+      const resize = new ResizeObserver(schedule);
+      resize.observe(container);
+      window.addEventListener('scroll', schedule, {passive: true});
+      schedule();
+      stopTrackingContents = () => {
+        resize.disconnect();
+        window.removeEventListener('scroll', schedule);
+        cancelAnimationFrame(frame);
+      };
     }
 
     /* Storyboard Flipbook wiring */
@@ -1948,5 +1977,5 @@
   }
 
   applyI18n();
-  routeFromHash();
+  if (!STANDALONE_SLUG) routeFromHash();
 })();
